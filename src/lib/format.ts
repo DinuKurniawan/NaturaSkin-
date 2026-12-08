@@ -16,3 +16,7 @@ const dateTime = new Intl.DateTimeFormat("id-ID", {
 });
 
 export const formatDateTime = (value: Date) => dateTime.format(value);
+
+const dateOnly = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" });
+
+export const formatDate = (value: Date) => dateOnly.format(value);

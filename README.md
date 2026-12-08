@@ -1,8 +1,8 @@
 # NaturaSkin
 
-Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan Next.js App Router, Prisma, dan PostgreSQL, lengkap dengan panel admin untuk mengelola produk, paket bundling, ulasan, media, pesan, dan pengaturan situs.
+Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan Next.js App Router, Prisma, dan PostgreSQL, lengkap dengan panel admin untuk mengelola produk, paket bundling, skin guide, ulasan, media, pesan, konsultasi, dan pengaturan situs.
 
-> **Situs demo.** Produk, harga, foto, ulasan, liputan media, nomor BPOM, dan nomor halal di repositori ini adalah data contoh. Tidak ada izin edar atau sertifikasi halal yang nyata, dan tautan toko bukan penawaran aktif. Ganti seluruh data sebelum dipakai publik.
+> **Situs demo.** Produk, harga, foto, ulasan, liputan media, nomor BPOM, nomor halal, dan artikel di repositori ini adalah data contoh. Tidak ada izin edar atau sertifikasi halal yang nyata, dan tautan toko bukan penawaran aktif. Ganti seluruh data sebelum dipakai publik.
 
 ## Fitur
 
@@ -12,18 +12,28 @@ Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan N
 - `/produk`: katalog dengan filter kategori, skin concern, dan rentang harga, plus paginasi.
 - `/produk/[id]`: galeri foto dan tekstur, harga, stok, bahan utama, komposisi, cara pakai, nomor BPOM dan halal contoh, ulasan terkait, serta tombol WhatsApp dan toko.
 - `/paket`: daftar paket hemat dan starter kit, isi paket, harga satuan, harga paket, dan selisih hemat.
+- `/panduan`: daftar panduan dan artikel edukasi, dipisah menurut jenis tulisan.
+- `/panduan/[slug]`: isi artikel, tanggal, estimasi waktu baca, tautan terkait, dan structured data `Article`.
+- `/testimoni`: ulasan terbit, galeri foto sebelum dan sesudah (bila diunggah), ulasan beauty creator, dan liputan media.
+- `/tentang`: profil perusahaan demo, cerita merek, visi dan misi, alur formulasi, serta profil tim contoh.
+- `/konsultasi`: formulir konsultasi kulit yang masuk ke Inbox Konsultasi di dashboard. Isinya edukasi umum, bukan diagnosis.
 - `/kontak`: formulir pesan yang masuk ke dashboard.
+- Header punya tombol Official Store yang membuka tautan Shopee, Tokopedia, TikTok Shop, dan WhatsApp dari dashboard.
 - `/login`: masuk admin dengan email dan kata sandi.
 
 Tidak ada checkout. Pembelian diarahkan ke tautan toko atau WhatsApp yang diatur di dashboard.
+
+SEO: setiap halaman publik punya metadata sendiri, `/sitemap.xml` memuat halaman statis, produk, dan artikel, `/robots.txt` menutup dashboard dan API.
 
 ### Dashboard
 
 - Ringkasan kunjungan halaman, tampilan produk, klik toko per platform, pesan belum dibaca, stok habis, dan jumlah konten.
 - Produk: tambah, ubah, hapus, stok, kategori, skin concern, bahan, cara pakai, nomor BPOM dan halal, serta tekstur.
-- Kategori, testimoni (terbit dan terhubung ke produk), media, dan paket bundling (`HEMAT` atau `STARTER_KIT`).
+- Kategori, testimoni (terbit dan terhubung ke produk), media, paket bundling (`HEMAT` atau `STARTER_KIT`), dan skin guide.
+- Skin guide: tulis panduan atau artikel, atur slug, unggah gambar sampul, simpan sebagai draft, lalu terbitkan.
 - Toko: tautan Shopee, Tokopedia, TikTok Shop, dan WhatsApp, global atau per produk.
 - Pesan masuk dari formulir kontak.
+- Inbox Konsultasi: daftar, detail, tandai dibaca, balas lewat email, dan hapus kiriman formulir konsultasi.
 - Pengaturan kontak, SEO, ID analytics, dan akun admin.
 
 Peran yang tersedia:
@@ -31,8 +41,8 @@ Peran yang tersedia:
 | Peran | Akses |
 | --- | --- |
 | `super_admin` | Semua menu, termasuk pengaturan dan akun admin |
-| `admin_katalog` | Produk, kategori, paket bundling, dan tautan toko |
-| `content_writer` | Testimoni dan media |
+| `admin_katalog` | Produk, kategori, paket bundling, tautan toko, pesan, dan konsultasi |
+| `content_writer` | Testimoni, media, dan skin guide |
 
 ## Stack
 
@@ -65,11 +75,13 @@ DATABASE_URL="postgresql://pengguna:kata-sandi@host:5432/nama_database?schema=pu
 AUTH_SECRET="string-acak-panjang"
 ADMIN_EMAIL="admin@contoh.test"
 ADMIN_PASSWORD="kata-sandi-minimal-8-karakter"
+NEXT_PUBLIC_SITE_URL="https://contoh.test"
 ```
 
 - `DATABASE_URL`: koneksi PostgreSQL.
 - `AUTH_SECRET`: kunci NextAuth. Pakai nilai acak yang kuat dan jangan diubah setelah dipakai produksi.
 - `ADMIN_EMAIL` dan `ADMIN_PASSWORD`: akun admin yang dibuat atau diperbarui oleh seed. Kata sandi 8 sampai 72 karakter.
+- `NEXT_PUBLIC_SITE_URL`: URL publik tanpa garis miring di akhir. Dipakai untuk metadata, sitemap, robots, dan URL kanonis. Bila kosong, dipakai `http://localhost:3000`.
 
 `.env` sudah diabaikan Git. Jangan commit nilainya.
 
@@ -91,8 +103,11 @@ Buka `http://localhost:3000`. Masuk ke `http://localhost:3000/dashboard` memakai
 Catatan seed:
 
 - Akun admin di-`upsert`, jadi menjalankan seed lagi akan mengembalikan kata sandinya ke nilai `ADMIN_PASSWORD`.
-- Data demo hanya dibuat saat tabelnya masih kosong. Seed tidak menimpa produk, ulasan, atau tautan toko yang sudah diisi pengguna.
+- Data demo hanya dibuat saat tabelnya masih kosong. Seed tidak menimpa produk, ulasan, atau tautan toko yang sudah diisi pengguna. Entri media contoh yang belum ada akan ditambahkan tanpa menghapus entri lain.
 - Nomor BPOM dan halal pada seed sengaja memakai format contoh.
+- Artikel seed adalah materi edukasi umum. Tidak ada klaim medis atau hasil uji. Ganti sebelum dipakai publik.
+- Konsultasi yang dikirim lewat formulir publik hanya tersimpan di database demo. Tidak ada notifikasi email dan tidak ada janji waktu balasan.
+- Format isi artikel di dashboard: `## ` untuk subjudul, `- ` untuk daftar butir, `1. ` untuk daftar bernomor, dan baris kosong sebagai pemisah paragraf.
 
 ## Skrip
 
@@ -133,9 +148,14 @@ Rute utama:
 | `/` | Beranda |
 | `/produk`, `/produk/[id]` | Katalog dan detail produk |
 | `/paket` | Paket hemat dan starter kit |
+| `/panduan`, `/panduan/[slug]` | Skin guide dan isi artikel |
+| `/testimoni` | Ulasan, galeri sebelum-sesudah, beauty creator, dan media |
+| `/konsultasi` | Formulir konsultasi kulit |
+| `/tentang` | Profil perusahaan demo |
 | `/kontak` | Formulir kontak |
 | `/login` | Masuk admin |
 | `/dashboard/*` | Panel admin, wajib masuk |
+| `/sitemap.xml`, `/robots.txt` | Sitemap dan aturan crawler |
 | `/api/track` | Pelacakan `page_view`, `product_view`, `store_click` |
 | `/api/auth/[...nextauth]` | Handler NextAuth |
 
@@ -143,13 +163,17 @@ Rute utama:
 
 - Foto di `public/images/stock/` adalah foto stok pengganti. Ganti dengan foto produk sendiri sebelum produksi.
 - Ulasan, media, dan angka pada data demo tidak boleh dipakai sebagai bukti sosial nyata.
+- Artikel contoh bukan nasihat medis. Jangan terbitkan klaim kesehatan tanpa sumber dan peninjauan yang jelas.
+- Kiriman formulir konsultasi adalah pertanyaan umum, bukan rekam medis. Jangan meminta atau menyimpan diagnosis, resep, atau foto kondisi kulit sensitif.
+- Galeri sebelum-sesudah hanya boleh memuat foto yang sudah mendapat izin. Hasil per orang berbeda dan bukan jaminan.
+- Gambar artikel memakai foto stok. Ganti dengan aset sendiri sebelum produksi.
 - Tautan toko contoh mengarah ke beranda platform, bukan halaman produk. Isi tautan produk lewat dashboard.
 - `/api/track` menyimpan `visitorId` berupa UUID acak dari `localStorage`, bukan identitas orang. Tidak ada cookie pelacakan.
 - Endpoint `/api/track` belum memiliki rate limit. Tambahkan pembatas di depan endpoint jika situs sudah publik.
 
 ## Deploy
 
-1. Siapkan PostgreSQL produksi. Isi `DATABASE_URL` dan `AUTH_SECRET` sebagai variabel runtime, plus `ADMIN_EMAIL` dan `ADMIN_PASSWORD` untuk seed pertama.
+1. Siapkan PostgreSQL produksi. Isi `DATABASE_URL`, `AUTH_SECRET`, dan `NEXT_PUBLIC_SITE_URL` sebagai variabel runtime, plus `ADMIN_EMAIL` dan `ADMIN_PASSWORD` untuk seed pertama.
 2. Jalankan `npm ci`, lalu `npm run build`.
 3. Jalankan `npm run db:push` sebagai langkah rilis saat schema berubah.
 4. Jalankan `npm run db:seed` sekali untuk membuat akun admin pertama. Setelah itu kelola akun lewat dashboard.

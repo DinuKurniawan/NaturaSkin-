@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { updateTag } from "next/cache";
 import type { StorePlatform } from "@/generated/prisma/client";
 import { requireRole } from "@/lib/auth-guard";
 import { getPrisma } from "@/lib/prisma";
@@ -63,6 +64,7 @@ export async function createStoreLink(
   if ("error" in parsed) return parsed;
 
   await getPrisma().storeLink.create({ data: parsed });
+  updateTag("store-links");
   redirect("/dashboard/toko");
 }
 
@@ -81,6 +83,7 @@ export async function updateStoreLink(
   if ("error" in parsed) return parsed;
 
   await prisma.storeLink.update({ where: { id }, data: parsed });
+  updateTag("store-links");
   redirect("/dashboard/toko");
 }
 
@@ -88,5 +91,6 @@ export async function deleteStoreLink(id: string) {
   await requireRole("super_admin", "admin_katalog");
 
   await getPrisma().storeLink.deleteMany({ where: { id } });
+  updateTag("store-links");
   redirect("/dashboard/toko");
 }

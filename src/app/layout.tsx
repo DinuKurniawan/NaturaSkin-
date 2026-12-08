@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 import PageViewTracker from "@/components/page-view-tracker";
 import "./globals.css";
@@ -25,6 +26,7 @@ const cormorant = Cormorant_Garamond({
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return {
+    metadataBase: new URL(SITE_URL),
     title: settings.seoTitle,
     description: settings.seoDescription,
   };

@@ -194,6 +194,125 @@ const BUNDLES = [
   },
 ];
 
+const ARTICLES = [
+  {
+    slug: "urutan-skincare-pagi-malam",
+    title: "Urutan skincare pagi dan malam untuk pemula",
+    kind: "PANDUAN" as const,
+    excerpt:
+      "Empat langkah pagi dan tiga langkah malam yang cukup untuk memulai, tanpa menumpuk produk.",
+    imageUrl: "/images/stock/slide-01.jpg",
+    createdAt: new Date("2026-12-06T09:00:00Z"),
+    content: `Rutinitas yang konsisten lebih berguna daripada banyak produk yang dipakai bergantian. Untuk memulai, cukup empat langkah pagi dan tiga langkah malam.
+
+## Pagi
+
+1. Pembersih wajah. Bilas dengan air hangat, gunakan pembersih lembut, lalu keringkan dengan handuk bersih.
+2. Serum. Tekan perlahan ke kulit, jangan digosok.
+3. Pelembap. Tunggu sekitar satu menit sebelum langkah berikutnya.
+4. Tabir surya. Ini langkah terakhir, bukan opsional saat cuaca mendung.
+
+## Malam
+
+1. Pembersih. Bila memakai tabir surya atau makeup, bersihkan dua tahap.
+2. Perawatan tambahan. Satu produk saja, misalnya serum atau pelembap malam.
+3. Pelembap malam. Oleskan tipis dan ratakan sampai batas leher.
+
+## Tiga aturan yang jarang ditulis di kemasan
+
+- Tambahkan satu produk baru setiap dua sampai empat minggu, supaya jelas produk mana yang cocok.
+- Hentikan produk yang membuat kulit perih, gatal, atau memerah, lalu konsultasikan.
+- Simpan produk di tempat sejuk dan jauh dari sinar matahari langsung.
+
+Urutan di atas adalah panduan umum, bukan resep medis. Kulit setiap orang berbeda. Bila punya kondisi kulit tertentu atau sedang memakai obat, tanyakan ke dokter kulit.`,
+  },
+  {
+    slug: "membaca-daftar-bahan",
+    title: "Cara membaca daftar bahan tanpa bingung",
+    kind: "ARTIKEL" as const,
+    excerpt:
+      "Nama INCI, urutan bahan, dan klaim kemasan: apa yang benar-benar bisa dibaca dari daftar komposisi.",
+    imageUrl: "/images/stock/lifestyle-marble.jpg",
+    createdAt: new Date("2026-12-02T09:00:00Z"),
+    content: `Daftar bahan pada kemasan disusun dari konsentrasi tertinggi ke terendah. Nama yang sulit dibaca bukan tanda bahaya; banyak bahan memakai nama INCI, sebutan resmi yang dipakai lintas negara.
+
+## Mulai dari lima bahan pertama
+
+- Air (aqua) biasanya ada di urutan awal pada produk berbasis air.
+- Humektan seperti glycerin dan sodium hyaluronate membantu menjaga kelembapan.
+- Emolien seperti squalane dan caprylic/capric triglyceride membuat tekstur terasa lembut.
+- Surfaktan seperti cocamidopropyl betaine membantu pembersih mengangkat minyak.
+- Pengawet seperti phenoxyethanol menjaga produk tetap aman dipakai.
+
+## Yang perlu dicatat
+
+- Urutan bukan ukuran mutlak. Bahan di bawah 1 persen boleh ditulis tanpa urutan tertentu.
+- Wangi dan pewarna biasanya ada di akhir daftar, bukan berarti tidak berpotensi mengiritasi.
+- "Fragrance free" dan "unscented" tidak selalu sama. Baca komposisi, bukan hanya klaim depan kemasan.
+- Jika kulit sensitif, catat bahan yang pernah memicu reaksi dan bandingkan sebelum membeli.
+
+## Cara memakai daftar ini
+
+Cocokkan bahan dengan kebutuhan, bukan dengan tren. Produk dengan banyak bahan aktif belum tentu lebih baik. Mulailah dari satu produk baru, pakai dua sampai empat minggu, lalu nilai hasilnya.
+
+Daftar bahan adalah alat bantu, bukan diagnosis. Bila reaksi kulit menetap, hentikan produk dan konsultasikan.`,
+  },
+  {
+    slug: "kapan-tabir-surya-diulang",
+    title: "Kapan tabir surya perlu diulang?",
+    kind: "ARTIKEL" as const,
+    excerpt:
+      "SPF bukan lama waktu perlindungan. Ini tanda tabir surya perlu diaplikasikan ulang dan jumlah yang sering kurang.",
+    imageUrl: "/images/stock/cat-suncare.jpg",
+    createdAt: new Date("2026-11-26T09:00:00Z"),
+    content: `Tabir surya bekerja selama lapisan di kulit masih cukup. Angka SPF menunjukkan perlindungan terhadap sinar UVB, bukan lama waktu yang bisa dijanjikan.
+
+## Kapan diulang
+
+- Setiap dua jam saat berada di luar ruangan, terlebih bila berkeringat atau berenang.
+- Setelah membasuh wajah, berolahraga berat, atau menyeka wajah dengan handuk.
+- Pagi hari sebelum keluar, sekitar 15 menit setelah pelembap.
+
+## Jumlah yang sering kurang
+
+Untuk wajah dan leher, sekitar dua ruas jari produk cair. Sedikit demi sedikit, ratakan sampai batas telinga dan leher. Bila memakai makeup di atasnya, ulangi dengan produk tabir surya berbentuk cair atau semprot.
+
+## Di dalam ruangan
+
+Paparan tetap ada dari jendela, meskipun tidak setara sinar matahari langsung. Bila sering duduk dekat jendela, tabir surya pagi tetap berguna. Tidak perlu panik mengulang setiap dua jam bila tidak terpapar langsung.
+
+SPF tinggi bukan izin untuk lebih lama di bawah matahari. Lindungi juga dengan topi, pakaian tertutup, dan waktu di tempat teduh.`,
+  },
+  {
+    slug: "rutinitas-malam-kulit-kering",
+    title: "Rutinitas malam untuk kulit kering",
+    kind: "PANDUAN" as const,
+    excerpt:
+      "Tiga langkah malam yang singkat, plus kebiasaan yang sebaiknya dihindari saat kulit terasa ketat.",
+    imageUrl: "/images/stock/cat-moisturizer.jpg",
+    createdAt: new Date("2026-11-18T09:00:00Z"),
+    content: `Kulit kering di malam hari bisa terasa lebih ketat setelah mencuci wajah. Rutinitas malam yang singkat dan pelembap yang cukup sering lebih membantu daripada banyak produk yang saling menumpuk.
+
+## Tiga langkah
+
+1. Bersihkan dengan pembersih lembut. Hindari air terlalu panas dan gosokan kuat.
+2. Oleskan pelembap saat kulit masih sedikit lembap, lalu ratakan sampai leher.
+3. Tambahkan satu perawatan bila perlu, misalnya pelembap yang lebih padat di area kering.
+
+## Yang perlu dihindari
+
+- Menggosok wajah dengan handuk sampai perih.
+- Memakai produk eksfoliasi setiap hari saat kulit sedang kering atau mengelupas.
+- Menumpuk beberapa produk aktif dalam satu malam.
+
+## Pagi tetap perlu perlindungan
+
+Kulit kering tetap butuh tabir surya. Pilih tekstur yang nyaman, lalu aplikasikan ulang bila berada lama di luar ruangan.
+
+Bila kulit kering disertai gatal hebat, kemerahan, atau mengelupas, hentikan produk baru dan konsultasikan ke dokter kulit.`,
+  },
+];
+
 const MEDIA = [
   {
     outlet: "Jurnal Kulit",
@@ -223,6 +342,18 @@ const MEDIA = [
     outlet: "Kanal Cantik",
     title: "Wawancara: menulis komposisi tanpa disamarkan",
     kind: "MEDIA" as const,
+    year: 2025,
+  },
+  {
+    outlet: "Rani Rahmadani",
+    title: "Ulasan jujur: tiga produk untuk rutinitas pagi",
+    kind: "INFLUENCER" as const,
+    year: 2026,
+  },
+  {
+    outlet: "Bagas Prasetya",
+    title: "Mencoba pelembap malam selama dua minggu",
+    kind: "INFLUENCER" as const,
     year: 2025,
   },
 ];
@@ -324,9 +455,19 @@ async function seedDemo(prisma: PrismaClient) {
     }
   }
 
-  if ((await prisma.mediaMention.count()) === 0) {
-    await prisma.mediaMention.createMany({
-      data: MEDIA.map((item) => ({ ...item, published: true })),
+  for (const item of MEDIA) {
+    const exists = await prisma.mediaMention.findFirst({
+      where: { outlet: item.outlet, title: item.title },
+      select: { id: true },
+    });
+    if (!exists) {
+      await prisma.mediaMention.create({ data: { ...item, published: true } });
+    }
+  }
+
+  if ((await prisma.article.count()) === 0) {
+    await prisma.article.createMany({
+      data: ARTICLES.map((item) => ({ ...item, published: true })),
     });
   }
 }
@@ -365,12 +506,15 @@ async function main() {
 
   await seedDemo(prisma);
 
-  const [products, testimonials, media] = await Promise.all([
+  const [products, testimonials, media, articles] = await Promise.all([
     prisma.product.count(),
     prisma.testimonial.count(),
     prisma.mediaMention.count(),
+    prisma.article.count(),
   ]);
-  console.log(`Data demo: ${products} produk, ${testimonials} testimoni, ${media} media.`);
+  console.log(
+    `Data demo: ${products} produk, ${testimonials} testimoni, ${media} media, ${articles} artikel.`,
+  );
 
   await prisma.$disconnect();
 }

@@ -262,6 +262,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumArticleKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleKind | Prisma.EnumArticleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleKindFilter<$PrismaModel> | $Enums.ArticleKind
+}
+
+export type EnumArticleKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleKind | Prisma.EnumArticleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleKindWithAggregatesFilter<$PrismaModel> | $Enums.ArticleKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArticleKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArticleKindFilter<$PrismaModel>
+}
+
 export type EnumMediaKindFilter<$PrismaModel = never> = {
   equals?: $Enums.MediaKind | Prisma.EnumMediaKindFieldRefInput<$PrismaModel>
   in?: $Enums.MediaKind[] | Prisma.ListEnumMediaKindFieldRefInput<$PrismaModel>
@@ -538,6 +555,23 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumArticleKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleKind | Prisma.EnumArticleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleKindFilter<$PrismaModel> | $Enums.ArticleKind
+}
+
+export type NestedEnumArticleKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleKind | Prisma.EnumArticleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleKind[] | Prisma.ListEnumArticleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleKindWithAggregatesFilter<$PrismaModel> | $Enums.ArticleKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArticleKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArticleKindFilter<$PrismaModel>
 }
 
 export type NestedEnumMediaKindFilter<$PrismaModel = never> = {

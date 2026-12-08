@@ -103,6 +103,21 @@ model ContactMessage {
   @@index([read, createdAt])
 }
 
+/// Permintaan konsultasi kulit dari formulir publik.
+model Consultation {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  skinType  String
+  concern   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
+}
+
 /// Kunjungan halaman publik. visitorId adalah UUID acak dari localStorage, bukan identitas orang.
 model PageView {
   id        String   @id @default(cuid())
@@ -147,6 +162,27 @@ model Testimonial {
   product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([productId])
+}
+
+/// Artikel edukasi publik. Slug dipakai di URL dan wajib unik.
+model Article {
+  id        String      @id @default(cuid())
+  slug      String      @unique
+  title     String
+  excerpt   String
+  content   String
+  kind      ArticleKind @default(ARTIKEL)
+  imageUrl  String?
+  published Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([published, kind])
+}
+
+enum ArticleKind {
+  PANDUAN
+  ARTIKEL
 }
 
 model MediaMention {

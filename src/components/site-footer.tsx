@@ -6,8 +6,11 @@ const links = [
   { href: "/#beranda", label: "Beranda" },
   { href: "/produk", label: "Produk" },
   { href: "/paket", label: "Paket" },
-  { href: "/#testimoni", label: "Testimoni" },
-  { href: "/#media", label: "Media" },
+  { href: "/panduan", label: "Panduan" },
+  { href: "/testimoni", label: "Testimoni" },
+  { href: "/testimoni#media", label: "Media" },
+  { href: "/tentang", label: "Tentang" },
+  { href: "/konsultasi", label: "Konsultasi" },
   { href: "/kontak", label: "Kontak" },
 ];
 

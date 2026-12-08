@@ -58,6 +58,11 @@ export type StoreLink = Prisma.StoreLinkModel
  */
 export type ContactMessage = Prisma.ContactMessageModel
 /**
+ * Model Consultation
+ * Permintaan konsultasi kulit dari formulir publik.
+ */
+export type Consultation = Prisma.ConsultationModel
+/**
  * Model PageView
  * Kunjungan halaman publik. visitorId adalah UUID acak dari localStorage, bukan identitas orang.
  */
@@ -72,6 +77,11 @@ export type ProductEvent = Prisma.ProductEventModel
  * 
  */
 export type Testimonial = Prisma.TestimonialModel
+/**
+ * Model Article
+ * Artikel edukasi publik. Slug dipakai di URL dan wajib unik.
+ */
+export type Article = Prisma.ArticleModel
 /**
  * Model MediaMention
  * 

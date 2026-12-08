@@ -25,6 +25,14 @@ export const ProductEventKind = {
 export type ProductEventKind = (typeof ProductEventKind)[keyof typeof ProductEventKind]
 
 
+export const ArticleKind = {
+  PANDUAN: 'PANDUAN',
+  ARTIKEL: 'ARTIKEL'
+} as const
+
+export type ArticleKind = (typeof ArticleKind)[keyof typeof ArticleKind]
+
+
 export const StockStatus = {
   READY: 'READY',
   SOLD_OUT: 'SOLD_OUT'

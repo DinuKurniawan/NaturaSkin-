@@ -61,6 +61,18 @@ const items = [
     ),
   },
   {
+    href: "/dashboard/panduan",
+    path: "/dashboard/panduan",
+    roles: ["super_admin", "content_writer"],
+    label: "Skin guide",
+    icon: (
+      <>
+        <path d="M5 4h13v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" />
+        <path d="M9 8h6M9 12h6" />
+      </>
+    ),
+  },
+  {
     href: "/dashboard/testimoni",
     path: "/dashboard/testimoni",
     roles: ["super_admin", "content_writer"],
@@ -88,6 +100,18 @@ const items = [
       <>
         <path d="M3 6h18v12H3z" />
         <path d="m3 7 9 6 9-6" />
+      </>
+    ),
+  },
+  {
+    href: "/dashboard/konsultasi",
+    path: "/dashboard/konsultasi",
+    roles: ["super_admin", "admin_katalog"],
+    label: "Konsultasi",
+    icon: (
+      <>
+        <path d="M4 5h16v11H9l-5 4V5Z" />
+        <path d="M8 10h8M8 13h4" />
       </>
     ),
   },

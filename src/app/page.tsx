@@ -10,7 +10,7 @@ import SiteHeader from "@/components/site-header";
 import { getCatalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "NaturaSkin — Perawatan kulit harian",
+  title: "NaturaSkin · Perawatan kulit harian",
   description:
     "Halaman demo NaturaSkin: katalog contoh pembersih, serum, pelembap, dan tabir surya, plus ulasan dan liputan media contoh.",
 };

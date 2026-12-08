@@ -268,6 +268,16 @@ export async function getProductIds(): Promise<string[]> {
   }
 }
 
+export async function getProductSitemap() {
+  try {
+    return await getPrisma().product.findMany({
+      select: { id: true, updatedAt: true },
+    });
+  } catch {
+    return [];
+  }
+}
+
 export const CATALOG_PAGE_SIZE = 6;
 
 export type CatalogFilter = {

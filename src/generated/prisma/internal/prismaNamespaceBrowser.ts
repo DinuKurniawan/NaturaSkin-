@@ -59,9 +59,11 @@ export const ModelName = {
   Bundle: 'Bundle',
   StoreLink: 'StoreLink',
   ContactMessage: 'ContactMessage',
+  Consultation: 'Consultation',
   PageView: 'PageView',
   ProductEvent: 'ProductEvent',
   Testimonial: 'Testimonial',
+  Article: 'Article',
   MediaMention: 'MediaMention'
 } as const
 
@@ -180,6 +182,21 @@ export const ContactMessageScalarFieldEnum = {
 export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
 
 
+export const ConsultationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  skinType: 'skinType',
+  concern: 'concern',
+  message: 'message',
+  read: 'read',
+  createdAt: 'createdAt'
+} as const
+
+export type ConsultationScalarFieldEnum = (typeof ConsultationScalarFieldEnum)[keyof typeof ConsultationScalarFieldEnum]
+
+
 export const PageViewScalarFieldEnum = {
   id: 'id',
   path: 'path',
@@ -216,6 +233,22 @@ export const TestimonialScalarFieldEnum = {
 } as const
 
 export type TestimonialScalarFieldEnum = (typeof TestimonialScalarFieldEnum)[keyof typeof TestimonialScalarFieldEnum]
+
+
+export const ArticleScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  excerpt: 'excerpt',
+  content: 'content',
+  kind: 'kind',
+  imageUrl: 'imageUrl',
+  published: 'published',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
 
 
 export const MediaMentionScalarFieldEnum = {
