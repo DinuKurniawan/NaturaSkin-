@@ -126,19 +126,92 @@ Catatan seed:
 
 Proyek ini memakai `prisma db push`, belum memakai folder `prisma/migrations`.
 
+## Alur aplikasi
+
+```mermaid
+flowchart TD
+  subgraph Publik["Pengunjung publik"]
+    A["Halaman publik<br/>beranda, produk, paket,<br/>panduan, testimoni, tentang"]
+    B["Formulir kontak<br/>/kontak"]
+    C["Formulir konsultasi<br/>/konsultasi"]
+  end
+
+  subgraph Tracking["Pelacakan /api/track"]
+    D["PageView"]
+    E["ProductEvent<br/>VIEW / STORE_CLICK"]
+  end
+
+  subgraph Auth["Autentikasi"]
+    F["/login"]
+    G["NextAuth credentials<br/>JWT session"]
+    H{"Peran diizinkan?"}
+  end
+
+  subgraph Dash["Dashboard /dashboard"]
+    I["Produk, kategori,<br/>paket, testimoni, media"]
+    J["Panduan dan artikel"]
+    K["Pesan dan Inbox Konsultasi"]
+    L["Toko, pengaturan,<br/>akun admin"]
+  end
+
+  DB[("PostgreSQL<br/>via Prisma")]
+  U["Penyimpanan gambar<br/>public/uploads"]
+
+  A -->|"page view"| D
+  A -->|"product view /<br/>store click"| E
+  B -->|"server action"| K
+  C -->|"server action"| K
+  A -->|"tombol toko"| X["Shopee, Tokopedia,<br/>TikTok Shop, WhatsApp"]
+  F --> G --> H
+  H -->|"ya"| Dash
+  H -->|"tidak"| F
+  I --> U
+  J --> U
+  I --> DB
+  J --> DB
+  K --> DB
+  L --> DB
+  D --> DB
+  E --> DB
+```
+
+Alur singkat:
+
+1. Pengunjung membuka halaman publik. `page-view-tracker` mengirim `page_view` ke `/api/track`, `product-view-tracker` mengirim `product_view`, dan `store-buttons` mengirim `store_click`.
+2. Formulir kontak dan konsultasi dikirim lewat server action, lalu muncul di menu Pesan dan Inbox Konsultasi.
+3. Admin masuk di `/login`. NextAuth memeriksa email dan kata sandi dengan bcrypt, lalu membuat sesi JWT berisi peran.
+4. `dashboard/layout.tsx` menolak sesi tanpa peran yang sah. Setiap aksi dashboard memeriksa peran lagi lewat `src/lib/auth-guard.ts`.
+5. Semua data dibaca dan ditulis lewat Prisma ke PostgreSQL. Gambar yang diunggah disimpan di `public/uploads`.
+
 ## Struktur
 
 ```text
 prisma/
-  schema.prisma        Model dan enum
-  seed.ts              Akun admin dan data demo
+  schema.prisma          Model, enum, dan relasi
+  seed.ts                Akun admin dan data demo
 src/
-  app/                 Rute publik, dashboard, dan API
-  components/          Komponen publik dan dashboard
-  lib/                 Akses data, pengaturan, auth, format, peran
-  generated/prisma/    Prisma Client hasil generate, ikut di repositori
-public/images/stock/   Foto stok pengganti, bukan foto produk asli
-DESIGN.md              Arah visual dan alasan token desain
+  app/
+    page.tsx             Beranda
+    produk/ paket/       Katalog, detail produk, paket bundling
+    panduan/ testimoni/  Skin guide, artikel, ulasan
+    tentang/ konsultasi/ Profil, formulir konsultasi
+    kontak/ login/       Formulir kontak, masuk admin
+    dashboard/           Panel admin: produk, kategori, bundling, panduan,
+                         testimoni, media, toko, pesan, konsultasi,
+                         pengaturan, akun admin
+    api/auth/            Handler NextAuth
+    api/track/           Pelacakan kunjungan dan klik toko
+    sitemap.ts           Sitemap dinamis
+    robots.ts            Aturan crawler
+  components/            Komponen publik dan dashboard
+  lib/                   Prisma, auth, peran, akses data, format, upload
+  generated/prisma/      Prisma Client hasil generate, ikut di repositori
+public/
+  assets/                Aset desain: layout, moments, motion, ui,
+                         home.css, system.css, system.js
+  images/stock/          Foto stok pengganti, bukan foto produk asli
+  uploads/               Gambar unggahan dashboard, tidak di-commit
+DESIGN.md                Arah visual dan alasan token desain
 ```
 
 Rute utama:
@@ -158,6 +231,167 @@ Rute utama:
 | `/sitemap.xml`, `/robots.txt` | Sitemap dan aturan crawler |
 | `/api/track` | Pelacakan `page_view`, `product_view`, `store_click` |
 | `/api/auth/[...nextauth]` | Handler NextAuth |
+
+## Model data (ERD)
+
+```mermaid
+erDiagram
+  CATEGORY ||--o{ PRODUCT : "memiliki"
+  PRODUCT }o--o{ SKINCONCERN : "concerns"
+  BUNDLE }o--o{ PRODUCT : "isi paket"
+  PRODUCT ||--o{ STORELINK : "tautan toko"
+  PRODUCT ||--o{ PRODUCTEVENT : "event"
+  PRODUCT ||--o{ TESTIMONIAL : "ulasan"
+
+  CATEGORY {
+    string id PK
+    string name UK
+    datetime createdAt
+  }
+
+  SKINCONCERN {
+    string id PK
+    string name UK
+    datetime createdAt
+  }
+
+  PRODUCT {
+    string id PK
+    string name
+    string description
+    int price
+    enum stock "READY, SOLD_OUT"
+    string imageUrl
+    string categoryId FK
+    string bpomNumber
+    string halalNumber
+    string howToUse
+    string ingredients "array"
+    string textureUrls "array"
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  BUNDLE {
+    string id PK
+    string name
+    string description
+    enum kind "HEMAT, STARTER_KIT"
+    int price
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  STORELINK {
+    string id PK
+    enum platform "SHOPEE, TOKOPEDIA, TIKTOK_SHOP, WHATSAPP"
+    string label
+    string url
+    string productId FK
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  PRODUCTEVENT {
+    string id PK
+    string productId FK
+    enum kind "VIEW, STORE_CLICK"
+    enum platform "SHOPEE, TOKOPEDIA, TIKTOK_SHOP, WHATSAPP"
+    datetime createdAt
+  }
+
+  TESTIMONIAL {
+    string id PK
+    string name
+    string detail
+    string quote
+    int rating
+    string beforeUrl
+    string afterUrl
+    boolean published
+    string productId FK
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  ARTICLE {
+    string id PK
+    string slug UK
+    string title
+    string excerpt
+    string content
+    enum kind "PANDUAN, ARTIKEL"
+    string imageUrl
+    boolean published
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  MEDIAMENTION {
+    string id PK
+    string title
+    string outlet
+    enum kind "MEDIA, AWARD, INFLUENCER"
+    int year
+    string url
+    string logoUrl
+    boolean published
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  CONTACTMESSAGE {
+    string id PK
+    string name
+    string email
+    string phone
+    string message
+    boolean read
+    datetime createdAt
+  }
+
+  CONSULTATION {
+    string id PK
+    string name
+    string email
+    string phone
+    string skinType
+    string concern
+    string message
+    boolean read
+    datetime createdAt
+  }
+
+  PAGEVIEW {
+    string id PK
+    string path
+    string visitorId
+    datetime createdAt
+  }
+
+  USER {
+    string id PK
+    string email UK
+    string name
+    string passwordHash
+    string role
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  SETTING {
+    string key PK
+    string value
+    datetime updatedAt
+  }
+```
+
+Catatan:
+
+- `Product` dan `Bundle`, serta `Product` dan `SkinConcern`, memakai relasi banyak ke banyak implisit Prisma. Tabel penghubungnya `_BundleToProduct` dan `_ProductToSkinConcern`, tidak ditulis di `schema.prisma`.
+- `User`, `Setting`, `Article`, `MediaMention`, `ContactMessage`, `Consultation`, dan `PageView` tidak punya relasi ke model lain.
+- Semua `id` memakai `cuid()`. Hapus `Product` ikut menghapus `StoreLink` dan `ProductEvent` (`onDelete: Cascade`); `Testimonial.productId` menjadi `NULL` (`onDelete: SetNull`).
+- Indeks tambahan: `Product.categoryId`, `StoreLink.productId`, `Testimonial.productId`, `ContactMessage(read, createdAt)`, `Consultation(read, createdAt)`, `PageView(createdAt)` dan `PageView(visitorId, createdAt)`, `ProductEvent(productId, kind, createdAt)` dan `ProductEvent(kind, createdAt)`, `Article(published, kind)`.
 
 ## Data dan privasi
 
