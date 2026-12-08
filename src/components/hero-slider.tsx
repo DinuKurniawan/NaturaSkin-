@@ -81,7 +81,7 @@ export default function HeroSlider() {
                     {slide.body}
                   </p>
                   <Link
-                    href="/#produk"
+                    href="/produk"
                     className="mt-8 inline-flex h-12 items-center rounded-full bg-skin-olive px-7 text-[12px] font-medium uppercase tracking-[0.14em] text-skin-cream transition-colors hover:bg-skin-olive-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
                   >
                     {slide.cta}
@@ -159,7 +159,7 @@ export default function HeroSlider() {
             src={slides[index].image}
             alt={slides[index].alt}
             fill
-            preload={index === 0}
+            preload
             sizes="(min-width: 1024px) 44vw, 100vw"
             className="skin-fade object-cover"
           />

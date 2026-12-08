@@ -3,7 +3,15 @@ import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
 import { formatRupiah } from "@/lib/format";
 
-export default function ProductCard({ product }: { product: CatalogProduct }) {
+export default function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: CatalogProduct;
+  priority?: boolean;
+}) {
+  const ready = product.stock === "READY";
+
   return (
     <Link
       href={`/produk/${product.id}`}
@@ -13,18 +21,14 @@ export default function ProductCard({ product }: { product: CatalogProduct }) {
         {product.imageUrl ? (
           <Image
             src={product.imageUrl}
-            alt={`${product.name} — foto contoh`}
+            alt={`${product.name}, foto contoh`}
             fill
-            sizes="(min-width: 1024px) 25vw, 50vw"
+            preload={priority}
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
             className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
           />
         ) : (
           <div className="size-full bg-skin-mist" />
-        )}
-        {product.stock === "SOLD_OUT" && (
-          <span className="absolute top-3 left-3 rounded-full bg-skin-cream px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-skin-danger">
-            Habis
-          </span>
         )}
       </div>
 
@@ -34,6 +38,15 @@ export default function ProductCard({ product }: { product: CatalogProduct }) {
         </p>
         <h3 className="mt-1.5 font-display text-xl leading-snug text-skin-ink">{product.name}</h3>
         <p className="mt-1 text-sm font-medium text-skin-olive">{formatRupiah(product.price)}</p>
+        <p className="mt-2 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em]">
+          <span
+            aria-hidden="true"
+            className={`size-1.5 rounded-full ${ready ? "bg-skin-olive" : "bg-skin-danger"}`}
+          />
+          <span className={ready ? "text-skin-body" : "text-skin-danger"}>
+            {ready ? "Ready" : "Sold Out"}
+          </span>
+        </p>
       </div>
     </Link>
   );

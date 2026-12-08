@@ -98,14 +98,14 @@ export default async function Home() {
                 {categories.slice(0, 4).map((category) => (
                   <li key={category.id}>
                     <Link
-                      href="/#produk"
+                      href={`/produk?kategori=${encodeURIComponent(category.name)}`}
                       className="group block overflow-hidden rounded-xl border border-skin-line bg-skin-shell transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
                     >
                       <div className="relative aspect-[3/4] overflow-hidden bg-skin-sand">
                         {category.imageUrl && (
                           <Image
                             src={category.imageUrl}
-                            alt={`Kategori ${category.name} — foto contoh`}
+                            alt={`Kategori ${category.name}, foto contoh`}
                             fill
                             sizes="(min-width: 1024px) 25vw, 50vw"
                             className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
@@ -146,7 +146,13 @@ export default async function Home() {
                   Produk terlaris
                 </h2>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/produk"
+                  className="text-[11px] font-medium uppercase tracking-[0.12em] text-skin-olive underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
+                >
+                  Lihat semua produk
+                </Link>
                 <span className={demoTag}>Data contoh</span>
                 <span className="text-xs text-skin-muted">{products.length} produk</span>
               </div>

@@ -4,7 +4,7 @@ import { getSiteSettings } from "@/lib/settings";
 
 const links = [
   { href: "/#beranda", label: "Beranda" },
-  { href: "/#produk", label: "Produk" },
+  { href: "/produk", label: "Produk" },
   { href: "/#testimoni", label: "Testimoni" },
   { href: "/#media", label: "Media" },
   { href: "/kontak", label: "Kontak" },

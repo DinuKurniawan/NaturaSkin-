@@ -1,3 +1,4 @@
+import type { Prisma } from "@/generated/prisma/client";
 import { getPrisma } from "@/lib/prisma";
 
 export type CatalogProduct = {
@@ -8,6 +9,7 @@ export type CatalogProduct = {
   imageUrl: string | null;
   stock: "READY" | "SOLD_OUT";
   category: string;
+  concerns: string[];
 };
 
 export type CatalogCategory = {
@@ -60,7 +62,10 @@ export async function getCatalog(): Promise<Catalog> {
       prisma.product.findMany({
         orderBy: { createdAt: "asc" },
         take: 12,
-        include: { category: { select: { name: true } } },
+        include: {
+          category: { select: { name: true } },
+          concerns: { select: { name: true } },
+        },
       }),
       prisma.testimonial.findMany({
         where: { published: true },
@@ -82,6 +87,7 @@ export async function getCatalog(): Promise<Catalog> {
       imageUrl: product.imageUrl,
       stock: product.stock,
       category: product.category.name,
+      concerns: product.concerns.map((concern) => concern.name),
     }));
 
     const categories = new Map<string, CatalogCategory>();
@@ -122,7 +128,10 @@ export async function getPublicProduct(id: string): Promise<PublicProduct | null
   try {
     const product = await getPrisma().product.findUnique({
       where: { id },
-      include: { category: { select: { name: true } } },
+      include: {
+        category: { select: { name: true } },
+        concerns: { select: { name: true } },
+      },
     });
     if (!product) return null;
     return {
@@ -133,6 +142,7 @@ export async function getPublicProduct(id: string): Promise<PublicProduct | null
       imageUrl: product.imageUrl,
       stock: product.stock,
       category: product.category.name,
+      concerns: product.concerns.map((concern) => concern.name),
       ingredients: product.ingredients,
       howToUse: product.howToUse,
       bpomNumber: product.bpomNumber,
@@ -149,5 +159,92 @@ export async function getProductIds(): Promise<string[]> {
     return rows.map((row) => row.id);
   } catch {
     return [];
+  }
+}
+
+export const CATALOG_PAGE_SIZE = 6;
+
+export type CatalogFilter = {
+  category?: string;
+  concern?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  page?: number;
+};
+
+export type CatalogPageData = {
+  products: CatalogProduct[];
+  categories: string[];
+  concerns: string[];
+  total: number;
+  page: number;
+  pageCount: number;
+  failed: boolean;
+};
+
+export async function getCatalogPage(filter: CatalogFilter = {}): Promise<CatalogPageData> {
+  try {
+    const prisma = getPrisma();
+    const where: Prisma.ProductWhereInput = {
+      ...(filter.category ? { category: { name: filter.category } } : {}),
+      ...(filter.concern ? { concerns: { some: { name: filter.concern } } } : {}),
+      ...(filter.minPrice !== undefined || filter.maxPrice !== undefined
+        ? {
+            price: {
+              ...(filter.minPrice !== undefined ? { gte: filter.minPrice } : {}),
+              ...(filter.maxPrice !== undefined ? { lt: filter.maxPrice } : {}),
+            },
+          }
+        : {}),
+    };
+
+    const [categories, concerns, total] = await Promise.all([
+      prisma.category.findMany({ orderBy: { createdAt: "asc" }, select: { name: true } }),
+      prisma.skinConcern.findMany({ orderBy: { createdAt: "asc" }, select: { name: true } }),
+      prisma.product.count({ where }),
+    ]);
+
+    const pageCount = Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE));
+    const page = Math.min(Math.max(1, filter.page ?? 1), pageCount);
+
+    const products = await prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "asc" },
+      skip: (page - 1) * CATALOG_PAGE_SIZE,
+      take: CATALOG_PAGE_SIZE,
+      include: {
+        category: { select: { name: true } },
+        concerns: { select: { name: true } },
+      },
+    });
+
+    return {
+      categories: categories.map((row) => row.name),
+      concerns: concerns.map((row) => row.name),
+      products: products.map((product) => ({
+        id: product.id,
+        name: product.name,
+        description: product.description,
+        price: product.price,
+        imageUrl: product.imageUrl,
+        stock: product.stock,
+        category: product.category.name,
+        concerns: product.concerns.map((concern) => concern.name),
+      })),
+      total,
+      page,
+      pageCount,
+      failed: false,
+    };
+  } catch {
+    return {
+      products: [],
+      categories: [],
+      concerns: [],
+      total: 0,
+      page: 1,
+      pageCount: 1,
+      failed: true,
+    };
   }
 }

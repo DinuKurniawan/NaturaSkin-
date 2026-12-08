@@ -55,7 +55,7 @@ export default async function ProdukPage({ params }: Params) {
               <li aria-hidden="true">/</li>
               <li>
                 <Link
-                  href="/#produk"
+                  href="/produk"
                   className="underline-offset-4 hover:text-skin-olive hover:underline"
                 >
                   Produk
@@ -73,7 +73,7 @@ export default async function ProdukPage({ params }: Params) {
               {product.imageUrl ? (
                 <Image
                   src={product.imageUrl}
-                  alt={`${product.name} — foto contoh`}
+                  alt={`${product.name}, foto contoh`}
                   fill
                   preload
                   sizes="(min-width: 1024px) 46vw, 100vw"
@@ -93,8 +93,13 @@ export default async function ProdukPage({ params }: Params) {
               </h1>
               <p className="mt-4 text-xl font-medium text-skin-ink">{formatRupiah(product.price)}</p>
               <p className="mt-2 text-xs uppercase tracking-[0.14em] text-skin-muted">
-                {product.stock === "SOLD_OUT" ? "Stok habis" : "Stok tersedia"}
+                {product.stock === "SOLD_OUT" ? "Sold Out" : "Ready"}
               </p>
+              {product.concerns.length > 0 && (
+                <p className="mt-2 text-xs uppercase tracking-[0.14em] text-skin-muted">
+                  {product.concerns.join(" · ")}
+                </p>
+              )}
 
               {product.description && (
                 <p className="mt-6 max-w-prose text-sm leading-relaxed text-skin-body">
@@ -110,7 +115,7 @@ export default async function ProdukPage({ params }: Params) {
                   Tanya stok &amp; pemesanan
                 </Link>
                 <Link
-                  href="/#produk"
+                  href="/produk"
                   className="inline-flex h-12 items-center rounded-full border border-skin-olive/30 px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-olive transition-colors hover:bg-skin-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
                 >
                   Lihat produk lain

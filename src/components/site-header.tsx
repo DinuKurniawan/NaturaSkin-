@@ -6,7 +6,7 @@ import BrandMark from "@/components/brand-mark";
 
 const links = [
   { href: "/#beranda", label: "Beranda" },
-  { href: "/#produk", label: "Produk" },
+  { href: "/produk", label: "Produk" },
   { href: "/#testimoni", label: "Testimoni" },
   { href: "/#media", label: "Media" },
 ];
