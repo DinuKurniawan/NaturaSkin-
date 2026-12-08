@@ -19,6 +19,9 @@ type DemoProduct = {
   howToUse: string;
   concerns: string[];
   stock?: "READY" | "SOLD_OUT";
+  bpomNumber: string;
+  halalNumber: string;
+  textureUrls: string[];
 };
 
 const PRODUCTS: DemoProduct[] = [
@@ -32,6 +35,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Glycerin", "Cocamidopropyl Betaine", "Panthenol"],
     howToUse: "Basahi wajah, pijat perlahan, lalu bilas. Pakai pagi dan malam.",
     concerns: ["Basic Care", "Acne"],
+    bpomNumber: "NA00000000001",
+    halalNumber: "ID000000000001",
+    textureUrls: ["/images/stock/slide-01.jpg", "/images/stock/promo-wide.jpg"],
   },
   {
     name: "Serum Hidrasi",
@@ -42,6 +48,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Glycerin", "Sodium Hyaluronate", "Niacinamide", "Panthenol"],
     howToUse: "Teteskan 2–3 tetes ke telapak tangan, lalu tepuk perlahan ke wajah.",
     concerns: ["Basic Care", "Brightening"],
+    bpomNumber: "NA00000000002",
+    halalNumber: "ID000000000002",
+    textureUrls: ["/images/stock/cat-serum.jpg", "/images/stock/lifestyle-marble.jpg"],
   },
   {
     name: "Pelembap Malam",
@@ -54,6 +63,9 @@ const PRODUCTS: DemoProduct[] = [
     howToUse: "Oleskan tipis sebagai langkah terakhir sebelum tidur.",
     concerns: ["Basic Care", "Anti-Aging"],
     stock: "SOLD_OUT",
+    bpomNumber: "NA00000000003",
+    halalNumber: "ID000000000003",
+    textureUrls: ["/images/stock/slide-03.jpg", "/images/stock/promo-wide.jpg"],
   },
   {
     name: "Tabir Surya SPF 50",
@@ -64,6 +76,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Zinc Oxide", "Glycerin", "Tocopherol"],
     howToUse: "Oleskan 15 menit sebelum keluar ruangan, ulangi setiap dua jam.",
     concerns: ["Basic Care", "Anti-Aging"],
+    bpomNumber: "NA00000000004",
+    halalNumber: "ID000000000004",
+    textureUrls: ["/images/stock/lifestyle-marble.jpg", "/images/stock/slide-02.jpg"],
   },
   {
     name: "Serum Pagi",
@@ -74,6 +89,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Glycerin", "Niacinamide", "Sodium Hyaluronate"],
     howToUse: "Pakai setelah membersihkan wajah, sebelum pelembap dan tabir surya.",
     concerns: ["Brightening", "Basic Care"],
+    bpomNumber: "NA00000000005",
+    halalNumber: "ID000000000005",
+    textureUrls: ["/images/stock/slide-02.jpg", "/images/stock/promo-wide.jpg"],
   },
   {
     name: "Susu Pembersih",
@@ -85,6 +103,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Glycerin", "Caprylic/Capric Triglyceride"],
     howToUse: "Tuang secukupnya, usap perlahan, lalu bilas atau lanjutkan dengan pembersih gel.",
     concerns: ["Basic Care", "Acne"],
+    bpomNumber: "NA00000000006",
+    halalNumber: "ID000000000006",
+    textureUrls: ["/images/stock/cat-cleanser.jpg", "/images/stock/lifestyle-marble.jpg"],
   },
   {
     name: "Pelembap Pagi",
@@ -95,6 +116,9 @@ const PRODUCTS: DemoProduct[] = [
     ingredients: ["Aqua", "Glycerin", "Squalane", "Panthenol"],
     howToUse: "Oleskan setelah serum, tunggu sebentar sebelum tabir surya.",
     concerns: ["Basic Care", "Brightening"],
+    bpomNumber: "NA00000000007",
+    halalNumber: "ID000000000007",
+    textureUrls: ["/images/stock/cat-moisturizer.jpg", "/images/stock/promo-wide.jpg"],
   },
   {
     name: "Tabir Surya Ringan SPF 35",
@@ -106,6 +130,9 @@ const PRODUCTS: DemoProduct[] = [
     howToUse: "Oleskan merata ke wajah dan leher sebelum beraktivitas di luar ruangan.",
     concerns: ["Basic Care", "Acne"],
     stock: "SOLD_OUT",
+    bpomNumber: "NA00000000008",
+    halalNumber: "ID000000000008",
+    textureUrls: ["/images/stock/cat-suncare.jpg", "/images/stock/slide-01.jpg"],
   },
 ];
 
@@ -116,6 +143,7 @@ const TESTIMONIALS = [
     quote:
       "Teksturnya ringan dan tidak lengket setelah dipakai. Urutan pemakaian di halaman produk gampang diikuti.",
     rating: 5,
+    product: "Serum Hidrasi",
   },
   {
     name: "Damar S.",
@@ -123,6 +151,7 @@ const TESTIMONIALS = [
     quote:
       "Saya suka kemasannya bisa dipakai ulang. Botol serumnya tidak meninggalkan sisa di meja kamar mandi.",
     rating: 4,
+    product: "Pelembap Malam",
   },
   {
     name: "Nadia K.",
@@ -130,6 +159,38 @@ const TESTIMONIALS = [
     quote:
       "Halaman produknya jelas: bahan, ukuran, dan cara pakai ada semua. Tidak perlu menebak.",
     rating: 5,
+    product: "Pembersih Wajah Lembut",
+  },
+];
+
+const STORE_LINKS = [
+  { platform: "SHOPEE" as const, url: "https://shopee.co.id/" },
+  { platform: "TOKOPEDIA" as const, url: "https://www.tokopedia.com/" },
+  { platform: "TIKTOK_SHOP" as const, url: "https://www.tiktok.com/shop" },
+];
+
+const BUNDLES = [
+  {
+    name: "Starter Kit Pemula",
+    kind: "STARTER_KIT" as const,
+    description:
+      "Rangkaian pembersih, serum, dan pelembap untuk memulai rutinitas pagi.",
+    price: 359000,
+    products: ["Pembersih Wajah Lembut", "Serum Hidrasi", "Pelembap Pagi"],
+  },
+  {
+    name: "Paket Hemat Pagi",
+    kind: "HEMAT" as const,
+    description: "Tiga langkah pagi: pembersih, serum, lalu tabir surya.",
+    price: 349000,
+    products: ["Susu Pembersih", "Serum Pagi", "Tabir Surya SPF 50"],
+  },
+  {
+    name: "Paket Hemat Malam",
+    kind: "HEMAT" as const,
+    description: "Pembersih, serum, dan pelembap malam untuk rutinitas sebelum tidur.",
+    price: 369000,
+    products: ["Pembersih Wajah Lembut", "Serum Hidrasi", "Pelembap Malam"],
   },
 ];
 
@@ -185,39 +246,82 @@ async function seedDemo(prisma: PrismaClient) {
     });
   }
 
+  const productIds = new Map<string, string>();
+
   if ((await prisma.product.count()) === 0) {
     for (const { category, concerns, stock = "READY", ...product } of PRODUCTS) {
-      await prisma.product.create({
+      const created = await prisma.product.create({
         data: {
           ...product,
           stock,
           categoryId: categories.get(category)!,
           concerns: { connect: concerns.map((name) => ({ name })) },
         },
+        select: { id: true },
       });
+      productIds.set(product.name, created.id);
     }
   } else {
     // Lengkapi baris demo lama yang belum punya skin concern; jangan sentuh baris lain.
-    for (const { name, concerns, stock = "READY" } of PRODUCTS) {
+    for (const { name, concerns, stock = "READY", bpomNumber, halalNumber, textureUrls } of PRODUCTS) {
       const demo = await prisma.product.findFirst({
-        where: { name, concerns: { none: {} } },
-        select: { id: true },
+        where: { name },
+        select: { id: true, concerns: { select: { id: true } } },
       });
       if (!demo) continue;
-      await prisma.product.update({
-        where: { id: demo.id },
-        data: {
-          stock,
-          concerns: { connect: concerns.map((concernName) => ({ name: concernName })) },
-        },
+      productIds.set(name, demo.id);
+
+      if (demo.concerns.length === 0) {
+        await prisma.product.update({
+          where: { id: demo.id },
+          data: {
+            stock,
+            concerns: { connect: concerns.map((concernName) => ({ name: concernName })) },
+          },
+        });
+      }
+
+      // Hanya isi dokumen yang masih kosong; jangan menimpa isian pengguna.
+      await prisma.product.updateMany({
+        where: { id: demo.id, bpomNumber: null, halalNumber: null },
+        data: { bpomNumber, halalNumber, textureUrls },
       });
     }
   }
 
   if ((await prisma.testimonial.count()) === 0) {
     await prisma.testimonial.createMany({
-      data: TESTIMONIALS.map((item) => ({ ...item, published: true })),
+      data: TESTIMONIALS.map(({ product, ...item }) => ({
+        ...item,
+        published: true,
+        productId: productIds.get(product) ?? null,
+      })),
     });
+  } else {
+    for (const { name, product } of TESTIMONIALS) {
+      const productId = productIds.get(product);
+      if (!productId) continue;
+      await prisma.testimonial.updateMany({
+        where: { name, productId: null },
+        data: { productId },
+      });
+    }
+  }
+
+  if ((await prisma.storeLink.count()) === 0) {
+    await prisma.storeLink.createMany({ data: STORE_LINKS });
+  }
+
+  if ((await prisma.bundle.count()) === 0) {
+    for (const { products, ...bundle } of BUNDLES) {
+      const ids = products
+        .map((name) => productIds.get(name))
+        .filter((id): id is string => Boolean(id));
+      if (ids.length < 2) continue;
+      await prisma.bundle.create({
+        data: { ...bundle, products: { connect: ids.map((id) => ({ id })) } },
+      });
+    }
   }
 
   if ((await prisma.mediaMention.count()) === 0) {

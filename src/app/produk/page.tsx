@@ -202,7 +202,10 @@ export default async function ProductCatalogPage({
           <nav aria-label="Remah roti" className="text-[11px] uppercase tracking-[0.14em] text-skin-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="underline-offset-4 hover:text-skin-olive hover:underline">
+                <Link
+                  href="/"
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:text-skin-olive hover:underline"
+                >
                   Beranda
                 </Link>
               </li>

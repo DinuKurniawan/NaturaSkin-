@@ -30,6 +30,7 @@ export default async function BundlingEditPage({
         id: true,
         name: true,
         description: true,
+        kind: true,
         price: true,
         products: { select: { id: true } },
       },
@@ -46,6 +47,7 @@ export default async function BundlingEditPage({
     id: bundle.id,
     name: bundle.name,
     description: bundle.description,
+    kind: bundle.kind,
     price: bundle.price,
     productIds: bundle.products.map((product) => product.id),
   };

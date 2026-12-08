@@ -45,6 +45,7 @@ export type TestimonialMinAggregateOutputType = {
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  productId: string | null
 }
 
 export type TestimonialMaxAggregateOutputType = {
@@ -58,6 +59,7 @@ export type TestimonialMaxAggregateOutputType = {
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  productId: string | null
 }
 
 export type TestimonialCountAggregateOutputType = {
@@ -71,6 +73,7 @@ export type TestimonialCountAggregateOutputType = {
   published: number
   createdAt: number
   updatedAt: number
+  productId: number
   _all: number
 }
 
@@ -94,6 +97,7 @@ export type TestimonialMinAggregateInputType = {
   published?: true
   createdAt?: true
   updatedAt?: true
+  productId?: true
 }
 
 export type TestimonialMaxAggregateInputType = {
@@ -107,6 +111,7 @@ export type TestimonialMaxAggregateInputType = {
   published?: true
   createdAt?: true
   updatedAt?: true
+  productId?: true
 }
 
 export type TestimonialCountAggregateInputType = {
@@ -120,6 +125,7 @@ export type TestimonialCountAggregateInputType = {
   published?: true
   createdAt?: true
   updatedAt?: true
+  productId?: true
   _all?: true
 }
 
@@ -220,6 +226,7 @@ export type TestimonialGroupByOutputType = {
   published: boolean
   createdAt: Date
   updatedAt: Date
+  productId: string | null
   _count: TestimonialCountAggregateOutputType | null
   _avg: TestimonialAvgAggregateOutputType | null
   _sum: TestimonialSumAggregateOutputType | null
@@ -256,6 +263,8 @@ export type TestimonialWhereInput = {
   published?: Prisma.BoolFilter<"Testimonial"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
+  productId?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
 }
 
 export type TestimonialOrderByWithRelationInput = {
@@ -269,6 +278,8 @@ export type TestimonialOrderByWithRelationInput = {
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  product?: Prisma.ProductOrderByWithRelationInput
 }
 
 export type TestimonialWhereUniqueInput = Prisma.AtLeast<{
@@ -285,6 +296,8 @@ export type TestimonialWhereUniqueInput = Prisma.AtLeast<{
   published?: Prisma.BoolFilter<"Testimonial"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
+  productId?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
 }, "id">
 
 export type TestimonialOrderByWithAggregationInput = {
@@ -298,6 +311,7 @@ export type TestimonialOrderByWithAggregationInput = {
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TestimonialCountOrderByAggregateInput
   _avg?: Prisma.TestimonialAvgOrderByAggregateInput
   _max?: Prisma.TestimonialMaxOrderByAggregateInput
@@ -319,6 +333,7 @@ export type TestimonialScalarWhereWithAggregatesInput = {
   published?: Prisma.BoolWithAggregatesFilter<"Testimonial"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Testimonial"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Testimonial"> | Date | string
+  productId?: Prisma.StringNullableWithAggregatesFilter<"Testimonial"> | string | null
 }
 
 export type TestimonialCreateInput = {
@@ -332,6 +347,7 @@ export type TestimonialCreateInput = {
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  product?: Prisma.ProductCreateNestedOneWithoutTestimonialsInput
 }
 
 export type TestimonialUncheckedCreateInput = {
@@ -345,6 +361,7 @@ export type TestimonialUncheckedCreateInput = {
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  productId?: string | null
 }
 
 export type TestimonialUpdateInput = {
@@ -358,6 +375,7 @@ export type TestimonialUpdateInput = {
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  product?: Prisma.ProductUpdateOneWithoutTestimonialsNestedInput
 }
 
 export type TestimonialUncheckedUpdateInput = {
@@ -371,6 +389,7 @@ export type TestimonialUncheckedUpdateInput = {
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TestimonialCreateManyInput = {
@@ -384,6 +403,7 @@ export type TestimonialCreateManyInput = {
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  productId?: string | null
 }
 
 export type TestimonialUpdateManyMutationInput = {
@@ -410,6 +430,17 @@ export type TestimonialUncheckedUpdateManyInput = {
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type TestimonialListRelationFilter = {
+  every?: Prisma.TestimonialWhereInput
+  some?: Prisma.TestimonialWhereInput
+  none?: Prisma.TestimonialWhereInput
+}
+
+export type TestimonialOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type TestimonialCountOrderByAggregateInput = {
@@ -423,6 +454,7 @@ export type TestimonialCountOrderByAggregateInput = {
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
 }
 
 export type TestimonialAvgOrderByAggregateInput = {
@@ -440,6 +472,7 @@ export type TestimonialMaxOrderByAggregateInput = {
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
 }
 
 export type TestimonialMinOrderByAggregateInput = {
@@ -453,10 +486,53 @@ export type TestimonialMinOrderByAggregateInput = {
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
 }
 
 export type TestimonialSumOrderByAggregateInput = {
   rating?: Prisma.SortOrder
+}
+
+export type TestimonialCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput> | Prisma.TestimonialCreateWithoutProductInput[] | Prisma.TestimonialUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.TestimonialCreateOrConnectWithoutProductInput | Prisma.TestimonialCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.TestimonialCreateManyProductInputEnvelope
+  connect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+}
+
+export type TestimonialUncheckedCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput> | Prisma.TestimonialCreateWithoutProductInput[] | Prisma.TestimonialUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.TestimonialCreateOrConnectWithoutProductInput | Prisma.TestimonialCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.TestimonialCreateManyProductInputEnvelope
+  connect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+}
+
+export type TestimonialUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput> | Prisma.TestimonialCreateWithoutProductInput[] | Prisma.TestimonialUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.TestimonialCreateOrConnectWithoutProductInput | Prisma.TestimonialCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.TestimonialUpsertWithWhereUniqueWithoutProductInput | Prisma.TestimonialUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.TestimonialCreateManyProductInputEnvelope
+  set?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  disconnect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  delete?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  connect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  update?: Prisma.TestimonialUpdateWithWhereUniqueWithoutProductInput | Prisma.TestimonialUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.TestimonialUpdateManyWithWhereWithoutProductInput | Prisma.TestimonialUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.TestimonialScalarWhereInput | Prisma.TestimonialScalarWhereInput[]
+}
+
+export type TestimonialUncheckedUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput> | Prisma.TestimonialCreateWithoutProductInput[] | Prisma.TestimonialUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.TestimonialCreateOrConnectWithoutProductInput | Prisma.TestimonialCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.TestimonialUpsertWithWhereUniqueWithoutProductInput | Prisma.TestimonialUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.TestimonialCreateManyProductInputEnvelope
+  set?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  disconnect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  delete?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  connect?: Prisma.TestimonialWhereUniqueInput | Prisma.TestimonialWhereUniqueInput[]
+  update?: Prisma.TestimonialUpdateWithWhereUniqueWithoutProductInput | Prisma.TestimonialUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.TestimonialUpdateManyWithWhereWithoutProductInput | Prisma.TestimonialUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.TestimonialScalarWhereInput | Prisma.TestimonialScalarWhereInput[]
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -465,6 +541,127 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type TestimonialCreateWithoutProductInput = {
+  id?: string
+  name: string
+  detail?: string | null
+  quote: string
+  rating?: number | null
+  beforeUrl?: string | null
+  afterUrl?: string | null
+  published?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TestimonialUncheckedCreateWithoutProductInput = {
+  id?: string
+  name: string
+  detail?: string | null
+  quote: string
+  rating?: number | null
+  beforeUrl?: string | null
+  afterUrl?: string | null
+  published?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TestimonialCreateOrConnectWithoutProductInput = {
+  where: Prisma.TestimonialWhereUniqueInput
+  create: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput>
+}
+
+export type TestimonialCreateManyProductInputEnvelope = {
+  data: Prisma.TestimonialCreateManyProductInput | Prisma.TestimonialCreateManyProductInput[]
+  skipDuplicates?: boolean
+}
+
+export type TestimonialUpsertWithWhereUniqueWithoutProductInput = {
+  where: Prisma.TestimonialWhereUniqueInput
+  update: Prisma.XOR<Prisma.TestimonialUpdateWithoutProductInput, Prisma.TestimonialUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.TestimonialCreateWithoutProductInput, Prisma.TestimonialUncheckedCreateWithoutProductInput>
+}
+
+export type TestimonialUpdateWithWhereUniqueWithoutProductInput = {
+  where: Prisma.TestimonialWhereUniqueInput
+  data: Prisma.XOR<Prisma.TestimonialUpdateWithoutProductInput, Prisma.TestimonialUncheckedUpdateWithoutProductInput>
+}
+
+export type TestimonialUpdateManyWithWhereWithoutProductInput = {
+  where: Prisma.TestimonialScalarWhereInput
+  data: Prisma.XOR<Prisma.TestimonialUpdateManyMutationInput, Prisma.TestimonialUncheckedUpdateManyWithoutProductInput>
+}
+
+export type TestimonialScalarWhereInput = {
+  AND?: Prisma.TestimonialScalarWhereInput | Prisma.TestimonialScalarWhereInput[]
+  OR?: Prisma.TestimonialScalarWhereInput[]
+  NOT?: Prisma.TestimonialScalarWhereInput | Prisma.TestimonialScalarWhereInput[]
+  id?: Prisma.StringFilter<"Testimonial"> | string
+  name?: Prisma.StringFilter<"Testimonial"> | string
+  detail?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+  quote?: Prisma.StringFilter<"Testimonial"> | string
+  rating?: Prisma.IntNullableFilter<"Testimonial"> | number | null
+  beforeUrl?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+  afterUrl?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+  published?: Prisma.BoolFilter<"Testimonial"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Testimonial"> | Date | string
+  productId?: Prisma.StringNullableFilter<"Testimonial"> | string | null
+}
+
+export type TestimonialCreateManyProductInput = {
+  id?: string
+  name: string
+  detail?: string | null
+  quote: string
+  rating?: number | null
+  beforeUrl?: string | null
+  afterUrl?: string | null
+  published?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TestimonialUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  detail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quote?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  beforeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afterUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TestimonialUncheckedUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  detail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quote?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  beforeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afterUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TestimonialUncheckedUpdateManyWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  detail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quote?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  beforeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  afterUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -480,6 +677,8 @@ export type TestimonialSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  productId?: boolean
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
 }, ExtArgs["result"]["testimonial"]>
 
 export type TestimonialSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -493,6 +692,8 @@ export type TestimonialSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  productId?: boolean
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
 }, ExtArgs["result"]["testimonial"]>
 
 export type TestimonialSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -506,6 +707,8 @@ export type TestimonialSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  productId?: boolean
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
 }, ExtArgs["result"]["testimonial"]>
 
 export type TestimonialSelectScalar = {
@@ -519,13 +722,25 @@ export type TestimonialSelectScalar = {
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  productId?: boolean
 }
 
-export type TestimonialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "detail" | "quote" | "rating" | "beforeUrl" | "afterUrl" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["testimonial"]>
+export type TestimonialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "detail" | "quote" | "rating" | "beforeUrl" | "afterUrl" | "published" | "createdAt" | "updatedAt" | "productId", ExtArgs["result"]["testimonial"]>
+export type TestimonialInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
+}
+export type TestimonialIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
+}
+export type TestimonialIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  product?: boolean | Prisma.Testimonial$productArgs<ExtArgs>
+}
 
 export type $TestimonialPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Testimonial"
-  objects: {}
+  objects: {
+    product: Prisma.$ProductPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -537,6 +752,7 @@ export type $TestimonialPayload<ExtArgs extends runtime.Types.Extensions.Interna
     published: boolean
     createdAt: Date
     updatedAt: Date
+    productId: string | null
   }, ExtArgs["result"]["testimonial"]>
   composites: {}
 }
@@ -931,6 +1147,7 @@ readonly fields: TestimonialFieldRefs;
  */
 export interface Prisma__TestimonialClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  product<T extends Prisma.Testimonial$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Testimonial$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -970,6 +1187,7 @@ export interface TestimonialFieldRefs {
   readonly published: Prisma.FieldRef<"Testimonial", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Testimonial", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Testimonial", 'DateTime'>
+  readonly productId: Prisma.FieldRef<"Testimonial", 'String'>
 }
     
 
@@ -986,6 +1204,10 @@ export type TestimonialFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
   /**
    * Filter, which Testimonial to fetch.
    */
@@ -1005,6 +1227,10 @@ export type TestimonialFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
+  /**
    * Filter, which Testimonial to fetch.
    */
   where: Prisma.TestimonialWhereUniqueInput
@@ -1022,6 +1248,10 @@ export type TestimonialFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
   /**
    * Filter, which Testimonial to fetch.
    */
@@ -1071,6 +1301,10 @@ export type TestimonialFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
+  /**
    * Filter, which Testimonial to fetch.
    */
   where?: Prisma.TestimonialWhereInput
@@ -1118,6 +1352,10 @@ export type TestimonialFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
   /**
    * Filter, which Testimonials to fetch.
    */
@@ -1167,6 +1405,10 @@ export type TestimonialCreateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
+  /**
    * The data needed to create a Testimonial.
    */
   data: Prisma.XOR<Prisma.TestimonialCreateInput, Prisma.TestimonialUncheckedCreateInput>
@@ -1200,6 +1442,10 @@ export type TestimonialCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.TestimonialCreateManyInput | Prisma.TestimonialCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1214,6 +1460,10 @@ export type TestimonialUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
   /**
    * The data needed to update a Testimonial.
    */
@@ -1266,6 +1516,10 @@ export type TestimonialUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many Testimonials to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1280,6 +1534,10 @@ export type TestimonialUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
   /**
    * The filter to search for the Testimonial to update in case it exists.
    */
@@ -1307,6 +1565,10 @@ export type TestimonialDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
+  /**
    * Filter which Testimonial to delete.
    */
   where: Prisma.TestimonialWhereUniqueInput
@@ -1327,6 +1589,25 @@ export type TestimonialDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Testimonial.product
+ */
+export type Testimonial$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
+}
+
+/**
  * Testimonial without action
  */
 export type TestimonialDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1338,4 +1619,8 @@ export type TestimonialDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Testimonial
    */
   omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
 }

@@ -1,4 +1,4 @@
-import type { Prisma } from "@/generated/prisma/client";
+import type { BundleKind, Prisma, StorePlatform } from "@/generated/prisma/client";
 import { getPrisma } from "@/lib/prisma";
 
 export type CatalogProduct = {
@@ -41,11 +41,28 @@ export type Catalog = {
   media: CatalogMedia[];
 };
 
+export type PublicReview = {
+  id: string;
+  name: string;
+  detail: string | null;
+  quote: string;
+  rating: number | null;
+};
+
+export type PublicStoreLink = {
+  platform: StorePlatform;
+  label: string | null;
+  url: string;
+};
+
 export type PublicProduct = CatalogProduct & {
   ingredients: string[];
   howToUse: string | null;
   bpomNumber: string | null;
   halalNumber: string | null;
+  textureUrls: string[];
+  reviews: PublicReview[];
+  storeLinks: PublicStoreLink[];
 };
 
 const EMPTY: Catalog = {
@@ -54,6 +71,65 @@ const EMPTY: Catalog = {
   testimonials: [],
   media: [],
 };
+
+export type PublicBundleProduct = {
+  id: string;
+  name: string;
+  price: number;
+  imageUrl: string | null;
+  stock: "READY" | "SOLD_OUT";
+};
+
+export type PublicBundle = {
+  id: string;
+  name: string;
+  description: string | null;
+  kind: BundleKind;
+  price: number;
+  total: number;
+  savings: number;
+  products: PublicBundleProduct[];
+};
+
+export type BundleList = {
+  bundles: PublicBundle[];
+  failed: boolean;
+};
+
+export async function getBundles(): Promise<BundleList> {
+  try {
+    const rows = await getPrisma().bundle.findMany({
+      orderBy: { createdAt: "asc" },
+      include: {
+        products: {
+          orderBy: { name: "asc" },
+          select: { id: true, name: true, price: true, imageUrl: true, stock: true },
+        },
+      },
+    });
+
+    return {
+      failed: false,
+      bundles: rows
+        .filter((bundle) => bundle.products.length >= 2)
+        .map((bundle) => {
+          const total = bundle.products.reduce((sum, product) => sum + product.price, 0);
+          return {
+            id: bundle.id,
+            name: bundle.name,
+            description: bundle.description,
+            kind: bundle.kind,
+            price: bundle.price,
+            total,
+            savings: Math.max(0, total - bundle.price),
+            products: bundle.products,
+          };
+        }),
+    };
+  } catch {
+    return { bundles: [], failed: true };
+  }
+}
 
 export async function getCatalog(): Promise<Catalog> {
   try {
@@ -126,14 +202,41 @@ export async function getCatalog(): Promise<Catalog> {
 
 export async function getPublicProduct(id: string): Promise<PublicProduct | null> {
   try {
-    const product = await getPrisma().product.findUnique({
-      where: { id },
-      include: {
-        category: { select: { name: true } },
-        concerns: { select: { name: true } },
-      },
-    });
+    const prisma = getPrisma();
+    const [product, links] = await Promise.all([
+      prisma.product.findUnique({
+        where: { id },
+        include: {
+          category: { select: { name: true } },
+          concerns: { select: { name: true } },
+          testimonials: {
+            where: { published: true },
+            orderBy: { createdAt: "asc" },
+            take: 3,
+            select: { id: true, name: true, detail: true, quote: true, rating: true },
+          },
+        },
+      }),
+      prisma.storeLink.findMany({
+        where: { OR: [{ productId: id }, { productId: null }] },
+        orderBy: { createdAt: "asc" },
+        select: { platform: true, label: true, url: true, productId: true },
+      }),
+    ]);
     if (!product) return null;
+
+    // Tautan khusus produk menang atas tautan umum untuk platform yang sama.
+    const byPlatform = new Map<StorePlatform, PublicStoreLink>();
+    for (const link of links) {
+      if (link.productId !== id) continue;
+      byPlatform.set(link.platform, { platform: link.platform, label: link.label, url: link.url });
+    }
+    for (const link of links) {
+      if (link.productId !== null) continue;
+      if (byPlatform.has(link.platform)) continue;
+      byPlatform.set(link.platform, { platform: link.platform, label: link.label, url: link.url });
+    }
+
     return {
       id: product.id,
       name: product.name,
@@ -147,6 +250,9 @@ export async function getPublicProduct(id: string): Promise<PublicProduct | null
       howToUse: product.howToUse,
       bpomNumber: product.bpomNumber,
       halalNumber: product.halalNumber,
+      textureUrls: product.textureUrls,
+      reviews: product.testimonials,
+      storeLinks: [...byPlatform.values()],
     };
   } catch {
     return null;

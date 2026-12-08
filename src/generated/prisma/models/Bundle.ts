@@ -38,6 +38,7 @@ export type BundleMinAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  kind: $Enums.BundleKind | null
   price: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -47,6 +48,7 @@ export type BundleMaxAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  kind: $Enums.BundleKind | null
   price: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -56,6 +58,7 @@ export type BundleCountAggregateOutputType = {
   id: number
   name: number
   description: number
+  kind: number
   price: number
   createdAt: number
   updatedAt: number
@@ -75,6 +78,7 @@ export type BundleMinAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  kind?: true
   price?: true
   createdAt?: true
   updatedAt?: true
@@ -84,6 +88,7 @@ export type BundleMaxAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  kind?: true
   price?: true
   createdAt?: true
   updatedAt?: true
@@ -93,6 +98,7 @@ export type BundleCountAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  kind?: true
   price?: true
   createdAt?: true
   updatedAt?: true
@@ -189,6 +195,7 @@ export type BundleGroupByOutputType = {
   id: string
   name: string
   description: string | null
+  kind: $Enums.BundleKind
   price: number
   createdAt: Date
   updatedAt: Date
@@ -221,6 +228,7 @@ export type BundleWhereInput = {
   id?: Prisma.StringFilter<"Bundle"> | string
   name?: Prisma.StringFilter<"Bundle"> | string
   description?: Prisma.StringNullableFilter<"Bundle"> | string | null
+  kind?: Prisma.EnumBundleKindFilter<"Bundle"> | $Enums.BundleKind
   price?: Prisma.IntFilter<"Bundle"> | number
   createdAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
@@ -231,6 +239,7 @@ export type BundleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -244,6 +253,7 @@ export type BundleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.BundleWhereInput | Prisma.BundleWhereInput[]
   name?: Prisma.StringFilter<"Bundle"> | string
   description?: Prisma.StringNullableFilter<"Bundle"> | string | null
+  kind?: Prisma.EnumBundleKindFilter<"Bundle"> | $Enums.BundleKind
   price?: Prisma.IntFilter<"Bundle"> | number
   createdAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
@@ -254,6 +264,7 @@ export type BundleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -271,6 +282,7 @@ export type BundleScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
   name?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Bundle"> | string | null
+  kind?: Prisma.EnumBundleKindWithAggregatesFilter<"Bundle"> | $Enums.BundleKind
   price?: Prisma.IntWithAggregatesFilter<"Bundle"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bundle"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Bundle"> | Date | string
@@ -280,6 +292,7 @@ export type BundleCreateInput = {
   id?: string
   name: string
   description?: string | null
+  kind?: $Enums.BundleKind
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -290,6 +303,7 @@ export type BundleUncheckedCreateInput = {
   id?: string
   name: string
   description?: string | null
+  kind?: $Enums.BundleKind
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -300,6 +314,7 @@ export type BundleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -310,6 +325,7 @@ export type BundleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -320,6 +336,7 @@ export type BundleCreateManyInput = {
   id?: string
   name: string
   description?: string | null
+  kind?: $Enums.BundleKind
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -329,6 +346,7 @@ export type BundleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -338,6 +356,7 @@ export type BundleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -357,6 +376,7 @@ export type BundleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -370,6 +390,7 @@ export type BundleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,6 +400,7 @@ export type BundleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -426,10 +448,15 @@ export type BundleUncheckedUpdateManyWithoutProductsNestedInput = {
   deleteMany?: Prisma.BundleScalarWhereInput | Prisma.BundleScalarWhereInput[]
 }
 
+export type EnumBundleKindFieldUpdateOperationsInput = {
+  set?: $Enums.BundleKind
+}
+
 export type BundleCreateWithoutProductsInput = {
   id?: string
   name: string
   description?: string | null
+  kind?: $Enums.BundleKind
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -439,6 +466,7 @@ export type BundleUncheckedCreateWithoutProductsInput = {
   id?: string
   name: string
   description?: string | null
+  kind?: $Enums.BundleKind
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -472,6 +500,7 @@ export type BundleScalarWhereInput = {
   id?: Prisma.StringFilter<"Bundle"> | string
   name?: Prisma.StringFilter<"Bundle"> | string
   description?: Prisma.StringNullableFilter<"Bundle"> | string | null
+  kind?: Prisma.EnumBundleKindFilter<"Bundle"> | $Enums.BundleKind
   price?: Prisma.IntFilter<"Bundle"> | number
   createdAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bundle"> | Date | string
@@ -481,6 +510,7 @@ export type BundleUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +520,7 @@ export type BundleUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -499,6 +530,7 @@ export type BundleUncheckedUpdateManyWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumBundleKindFieldUpdateOperationsInput | $Enums.BundleKind
   price?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -539,6 +571,7 @@ export type BundleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   name?: boolean
   description?: boolean
+  kind?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -550,6 +583,7 @@ export type BundleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   name?: boolean
   description?: boolean
+  kind?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -559,6 +593,7 @@ export type BundleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   name?: boolean
   description?: boolean
+  kind?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -568,12 +603,13 @@ export type BundleSelectScalar = {
   id?: boolean
   name?: boolean
   description?: boolean
+  kind?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BundleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "createdAt" | "updatedAt", ExtArgs["result"]["bundle"]>
+export type BundleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "kind" | "price" | "createdAt" | "updatedAt", ExtArgs["result"]["bundle"]>
 export type BundleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.Bundle$productsArgs<ExtArgs>
   _count?: boolean | Prisma.BundleCountOutputTypeDefaultArgs<ExtArgs>
@@ -590,6 +626,7 @@ export type $BundlePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     name: string
     description: string | null
+    kind: $Enums.BundleKind
     price: number
     createdAt: Date
     updatedAt: Date
@@ -1020,6 +1057,7 @@ export interface BundleFieldRefs {
   readonly id: Prisma.FieldRef<"Bundle", 'String'>
   readonly name: Prisma.FieldRef<"Bundle", 'String'>
   readonly description: Prisma.FieldRef<"Bundle", 'String'>
+  readonly kind: Prisma.FieldRef<"Bundle", 'BundleKind'>
   readonly price: Prisma.FieldRef<"Bundle", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Bundle", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Bundle", 'DateTime'>

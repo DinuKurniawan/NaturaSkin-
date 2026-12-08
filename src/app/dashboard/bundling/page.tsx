@@ -20,6 +20,7 @@ export default async function BundlingPage() {
       select: {
         id: true,
         name: true,
+        kind: true,
         price: true,
         products: { select: { id: true, name: true, price: true } },
       },
@@ -101,6 +102,7 @@ export default async function BundlingPage() {
                         {bundle.name}
                       </span>
                       <span className="block truncate text-xs text-dash-muted">
+                        {bundle.kind === "STARTER_KIT" ? "Starter kit" : "Paket hemat"} ·{" "}
                         {bundle.products.length} produk ·{" "}
                         {bundle.products.map((product) => product.name).join(", ")}
                       </span>

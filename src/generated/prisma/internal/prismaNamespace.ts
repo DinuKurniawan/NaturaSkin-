@@ -1419,6 +1419,7 @@ export const BundleScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  kind: 'kind',
   price: 'price',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1484,7 +1485,8 @@ export const TestimonialScalarFieldEnum = {
   afterUrl: 'afterUrl',
   published: 'published',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  productId: 'productId'
 } as const
 
 export type TestimonialScalarFieldEnum = (typeof TestimonialScalarFieldEnum)[keyof typeof TestimonialScalarFieldEnum]
@@ -1589,6 +1591,20 @@ export type EnumStockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'StockStatus[]'
  */
 export type ListEnumStockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BundleKind'
+ */
+export type EnumBundleKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BundleKind'>
+    
+
+
+/**
+ * Reference to a field of type 'BundleKind[]'
+ */
+export type ListEnumBundleKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BundleKind[]'>
     
 
 

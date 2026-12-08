@@ -38,37 +38,44 @@ model SkinConcern {
 }
 
 model Product {
-  id          String        @id @default(cuid())
-  name        String
-  description String?
-  price       Int
-  stock       StockStatus   @default(READY)
-  imageUrl    String?
-  categoryId  String
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  bpomNumber  String?
-  halalNumber String?
-  howToUse    String?
-  ingredients String[]      @default([])
-  textureUrls String[]      @default([])
-  category    Category      @relation(fields: [categoryId], references: [id])
-  storeLinks  StoreLink[]
-  bundles     Bundle[]      @relation("BundleToProduct")
-  concerns    SkinConcern[] @relation("ProductToSkinConcern")
-  events      ProductEvent[]
+  id           String         @id @default(cuid())
+  name         String
+  description  String?
+  price        Int
+  stock        StockStatus    @default(READY)
+  imageUrl     String?
+  categoryId   String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  bpomNumber   String?
+  halalNumber  String?
+  howToUse     String?
+  ingredients  String[]       @default([])
+  textureUrls  String[]       @default([])
+  category     Category       @relation(fields: [categoryId], references: [id])
+  storeLinks   StoreLink[]
+  bundles      Bundle[]       @relation("BundleToProduct")
+  concerns     SkinConcern[]  @relation("ProductToSkinConcern")
+  events       ProductEvent[]
+  testimonials Testimonial[]
 
   @@index([categoryId])
 }
 
 model Bundle {
-  id          String    @id @default(cuid())
+  id          String     @id @default(cuid())
   name        String
   description String?
+  kind        BundleKind @default(HEMAT)
   price       Int
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  products    Product[] @relation("BundleToProduct")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  products    Product[]  @relation("BundleToProduct")
+}
+
+enum BundleKind {
+  HEMAT
+  STARTER_KIT
 }
 
 model StoreLink {
@@ -136,6 +143,10 @@ model Testimonial {
   published Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([productId])
 }
 
 model MediaMention {

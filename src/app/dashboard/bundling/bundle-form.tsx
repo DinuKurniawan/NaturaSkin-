@@ -16,6 +16,7 @@ type BundleDefaults = {
   id: string;
   name: string;
   description: string | null;
+  kind: "HEMAT" | "STARTER_KIT";
   price: number;
   productIds: string[];
 };
@@ -73,6 +74,25 @@ export default function BundleForm({
           placeholder="Contoh: Acne Starter Kit"
           className={field}
         />
+      </div>
+
+      <div className="space-y-2">
+        <label htmlFor="kind" className={label}>
+          Jenis paket
+        </label>
+        <select
+          id="kind"
+          name="kind"
+          required
+          defaultValue={bundle?.kind ?? "HEMAT"}
+          className={field}
+        >
+          <option value="HEMAT">Paket hemat</option>
+          <option value="STARTER_KIT">Starter kit</option>
+        </select>
+        <p className="text-xs text-dash-muted">
+          Paket hemat dan starter kit ditampilkan di halaman publik /paket.
+        </p>
       </div>
 
       <div className="space-y-2">

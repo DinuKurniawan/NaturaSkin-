@@ -154,6 +154,23 @@ export type EnumStockStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStockStatusFilter<$PrismaModel>
 }
 
+export type EnumBundleKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.BundleKind | Prisma.EnumBundleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBundleKindFilter<$PrismaModel> | $Enums.BundleKind
+}
+
+export type EnumBundleKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BundleKind | Prisma.EnumBundleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBundleKindWithAggregatesFilter<$PrismaModel> | $Enums.BundleKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBundleKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBundleKindFilter<$PrismaModel>
+}
+
 export type EnumStorePlatformFilter<$PrismaModel = never> = {
   equals?: $Enums.StorePlatform | Prisma.EnumStorePlatformFieldRefInput<$PrismaModel>
   in?: $Enums.StorePlatform[] | Prisma.ListEnumStorePlatformFieldRefInput<$PrismaModel>
@@ -413,6 +430,23 @@ export type NestedEnumStockStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStockStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStockStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumBundleKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.BundleKind | Prisma.EnumBundleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBundleKindFilter<$PrismaModel> | $Enums.BundleKind
+}
+
+export type NestedEnumBundleKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BundleKind | Prisma.EnumBundleKindFieldRefInput<$PrismaModel>
+  in?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BundleKind[] | Prisma.ListEnumBundleKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBundleKindWithAggregatesFilter<$PrismaModel> | $Enums.BundleKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBundleKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBundleKindFilter<$PrismaModel>
 }
 
 export type NestedEnumStorePlatformFilter<$PrismaModel = never> = {

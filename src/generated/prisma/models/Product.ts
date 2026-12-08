@@ -285,6 +285,7 @@ export type ProductWhereInput = {
   bundles?: Prisma.BundleListRelationFilter
   concerns?: Prisma.SkinConcernListRelationFilter
   events?: Prisma.ProductEventListRelationFilter
+  testimonials?: Prisma.TestimonialListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -307,6 +308,7 @@ export type ProductOrderByWithRelationInput = {
   bundles?: Prisma.BundleOrderByRelationAggregateInput
   concerns?: Prisma.SkinConcernOrderByRelationAggregateInput
   events?: Prisma.ProductEventOrderByRelationAggregateInput
+  testimonials?: Prisma.TestimonialOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -332,6 +334,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   bundles?: Prisma.BundleListRelationFilter
   concerns?: Prisma.SkinConcernListRelationFilter
   events?: Prisma.ProductEventListRelationFilter
+  testimonials?: Prisma.TestimonialListRelationFilter
 }, "id">
 
 export type ProductOrderByWithAggregationInput = {
@@ -395,6 +398,7 @@ export type ProductCreateInput = {
   bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -416,6 +420,7 @@ export type ProductUncheckedCreateInput = {
   bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -437,6 +442,7 @@ export type ProductUpdateInput = {
   bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -458,6 +464,7 @@ export type ProductUncheckedUpdateInput = {
   bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -775,6 +782,22 @@ export type ProductUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutEventsInput, Prisma.ProductUpdateWithoutEventsInput>, Prisma.ProductUncheckedUpdateWithoutEventsInput>
 }
 
+export type ProductCreateNestedOneWithoutTestimonialsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTestimonialsInput, Prisma.ProductUncheckedCreateWithoutTestimonialsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTestimonialsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneWithoutTestimonialsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTestimonialsInput, Prisma.ProductUncheckedCreateWithoutTestimonialsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTestimonialsInput
+  upsert?: Prisma.ProductUpsertWithoutTestimonialsInput
+  disconnect?: Prisma.ProductWhereInput | boolean
+  delete?: Prisma.ProductWhereInput | boolean
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutTestimonialsInput, Prisma.ProductUpdateWithoutTestimonialsInput>, Prisma.ProductUncheckedUpdateWithoutTestimonialsInput>
+}
+
 export type ProductCreateWithoutCategoryInput = {
   id?: string
   name: string
@@ -793,6 +816,7 @@ export type ProductCreateWithoutCategoryInput = {
   bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -813,6 +837,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -879,6 +904,7 @@ export type ProductCreateWithoutConcernsInput = {
   storeLinks?: Prisma.StoreLinkCreateNestedManyWithoutProductInput
   bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutConcernsInput = {
@@ -899,6 +925,7 @@ export type ProductUncheckedCreateWithoutConcernsInput = {
   storeLinks?: Prisma.StoreLinkUncheckedCreateNestedManyWithoutProductInput
   bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutConcernsInput = {
@@ -940,6 +967,7 @@ export type ProductCreateWithoutBundlesInput = {
   storeLinks?: Prisma.StoreLinkCreateNestedManyWithoutProductInput
   concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutBundlesInput = {
@@ -960,6 +988,7 @@ export type ProductUncheckedCreateWithoutBundlesInput = {
   storeLinks?: Prisma.StoreLinkUncheckedCreateNestedManyWithoutProductInput
   concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutBundlesInput = {
@@ -1001,6 +1030,7 @@ export type ProductCreateWithoutStoreLinksInput = {
   bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutStoreLinksInput = {
@@ -1021,6 +1051,7 @@ export type ProductUncheckedCreateWithoutStoreLinksInput = {
   bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
   events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutStoreLinksInput = {
@@ -1057,6 +1088,7 @@ export type ProductUpdateWithoutStoreLinksInput = {
   bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutStoreLinksInput = {
@@ -1077,6 +1109,7 @@ export type ProductUncheckedUpdateWithoutStoreLinksInput = {
   bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutEventsInput = {
@@ -1097,6 +1130,7 @@ export type ProductCreateWithoutEventsInput = {
   storeLinks?: Prisma.StoreLinkCreateNestedManyWithoutProductInput
   bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
+  testimonials?: Prisma.TestimonialCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutEventsInput = {
@@ -1117,6 +1151,7 @@ export type ProductUncheckedCreateWithoutEventsInput = {
   storeLinks?: Prisma.StoreLinkUncheckedCreateNestedManyWithoutProductInput
   bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
   concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
+  testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutEventsInput = {
@@ -1153,6 +1188,7 @@ export type ProductUpdateWithoutEventsInput = {
   storeLinks?: Prisma.StoreLinkUpdateManyWithoutProductNestedInput
   bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutEventsInput = {
@@ -1173,6 +1209,107 @@ export type ProductUncheckedUpdateWithoutEventsInput = {
   storeLinks?: Prisma.StoreLinkUncheckedUpdateManyWithoutProductNestedInput
   bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutTestimonialsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  price: number
+  stock?: $Enums.StockStatus
+  imageUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bpomNumber?: string | null
+  halalNumber?: string | null
+  howToUse?: string | null
+  ingredients?: Prisma.ProductCreateingredientsInput | string[]
+  textureUrls?: Prisma.ProductCreatetextureUrlsInput | string[]
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  storeLinks?: Prisma.StoreLinkCreateNestedManyWithoutProductInput
+  bundles?: Prisma.BundleCreateNestedManyWithoutProductsInput
+  concerns?: Prisma.SkinConcernCreateNestedManyWithoutProductsInput
+  events?: Prisma.ProductEventCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutTestimonialsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  price: number
+  stock?: $Enums.StockStatus
+  imageUrl?: string | null
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bpomNumber?: string | null
+  halalNumber?: string | null
+  howToUse?: string | null
+  ingredients?: Prisma.ProductCreateingredientsInput | string[]
+  textureUrls?: Prisma.ProductCreatetextureUrlsInput | string[]
+  storeLinks?: Prisma.StoreLinkUncheckedCreateNestedManyWithoutProductInput
+  bundles?: Prisma.BundleUncheckedCreateNestedManyWithoutProductsInput
+  concerns?: Prisma.SkinConcernUncheckedCreateNestedManyWithoutProductsInput
+  events?: Prisma.ProductEventUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutTestimonialsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTestimonialsInput, Prisma.ProductUncheckedCreateWithoutTestimonialsInput>
+}
+
+export type ProductUpsertWithoutTestimonialsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutTestimonialsInput, Prisma.ProductUncheckedUpdateWithoutTestimonialsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTestimonialsInput, Prisma.ProductUncheckedCreateWithoutTestimonialsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutTestimonialsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutTestimonialsInput, Prisma.ProductUncheckedUpdateWithoutTestimonialsInput>
+}
+
+export type ProductUpdateWithoutTestimonialsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bpomNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  halalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  howToUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingredients?: Prisma.ProductUpdateingredientsInput | string[]
+  textureUrls?: Prisma.ProductUpdatetextureUrlsInput | string[]
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  storeLinks?: Prisma.StoreLinkUpdateManyWithoutProductNestedInput
+  bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
+  concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
+  events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutTestimonialsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bpomNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  halalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  howToUse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingredients?: Prisma.ProductUpdateingredientsInput | string[]
+  textureUrls?: Prisma.ProductUpdatetextureUrlsInput | string[]
+  storeLinks?: Prisma.StoreLinkUncheckedUpdateManyWithoutProductNestedInput
+  bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
+  concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
+  events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyCategoryInput = {
@@ -1209,6 +1346,7 @@ export type ProductUpdateWithoutCategoryInput = {
   bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -1229,6 +1367,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
   concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -1265,6 +1404,7 @@ export type ProductUpdateWithoutConcernsInput = {
   storeLinks?: Prisma.StoreLinkUpdateManyWithoutProductNestedInput
   bundles?: Prisma.BundleUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutConcernsInput = {
@@ -1285,6 +1425,7 @@ export type ProductUncheckedUpdateWithoutConcernsInput = {
   storeLinks?: Prisma.StoreLinkUncheckedUpdateManyWithoutProductNestedInput
   bundles?: Prisma.BundleUncheckedUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutConcernsInput = {
@@ -1322,6 +1463,7 @@ export type ProductUpdateWithoutBundlesInput = {
   storeLinks?: Prisma.StoreLinkUpdateManyWithoutProductNestedInput
   concerns?: Prisma.SkinConcernUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutBundlesInput = {
@@ -1342,6 +1484,7 @@ export type ProductUncheckedUpdateWithoutBundlesInput = {
   storeLinks?: Prisma.StoreLinkUncheckedUpdateManyWithoutProductNestedInput
   concerns?: Prisma.SkinConcernUncheckedUpdateManyWithoutProductsNestedInput
   events?: Prisma.ProductEventUncheckedUpdateManyWithoutProductNestedInput
+  testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutBundlesInput = {
@@ -1371,6 +1514,7 @@ export type ProductCountOutputType = {
   bundles: number
   concerns: number
   events: number
+  testimonials: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1378,6 +1522,7 @@ export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   bundles?: boolean | ProductCountOutputTypeCountBundlesArgs
   concerns?: boolean | ProductCountOutputTypeCountConcernsArgs
   events?: boolean | ProductCountOutputTypeCountEventsArgs
+  testimonials?: boolean | ProductCountOutputTypeCountTestimonialsArgs
 }
 
 /**
@@ -1418,6 +1563,13 @@ export type ProductCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ProductEventWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountTestimonialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TestimonialWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1439,6 +1591,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bundles?: boolean | Prisma.Product$bundlesArgs<ExtArgs>
   concerns?: boolean | Prisma.Product$concernsArgs<ExtArgs>
   events?: boolean | Prisma.Product$eventsArgs<ExtArgs>
+  testimonials?: boolean | Prisma.Product$testimonialsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1502,6 +1655,7 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   bundles?: boolean | Prisma.Product$bundlesArgs<ExtArgs>
   concerns?: boolean | Prisma.Product$concernsArgs<ExtArgs>
   events?: boolean | Prisma.Product$eventsArgs<ExtArgs>
+  testimonials?: boolean | Prisma.Product$testimonialsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1519,6 +1673,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     bundles: Prisma.$BundlePayload<ExtArgs>[]
     concerns: Prisma.$SkinConcernPayload<ExtArgs>[]
     events: Prisma.$ProductEventPayload<ExtArgs>[]
+    testimonials: Prisma.$TestimonialPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1934,6 +2089,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   bundles<T extends Prisma.Product$bundlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$bundlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BundlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   concerns<T extends Prisma.Product$concernsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$concernsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkinConcernPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.Product$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  testimonials<T extends Prisma.Product$testimonialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$testimonialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TestimonialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2471,6 +2627,30 @@ export type Product$eventsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ProductEventScalarFieldEnum | Prisma.ProductEventScalarFieldEnum[]
+}
+
+/**
+ * Product.testimonials
+ */
+export type Product$testimonialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Testimonial
+   */
+  select?: Prisma.TestimonialSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Testimonial
+   */
+  omit?: Prisma.TestimonialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonialInclude<ExtArgs> | null
+  where?: Prisma.TestimonialWhereInput
+  orderBy?: Prisma.TestimonialOrderByWithRelationInput | Prisma.TestimonialOrderByWithRelationInput[]
+  cursor?: Prisma.TestimonialWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TestimonialScalarFieldEnum | Prisma.TestimonialScalarFieldEnum[]
 }
 
 /**

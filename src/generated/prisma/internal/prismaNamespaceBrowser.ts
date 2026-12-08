@@ -145,6 +145,7 @@ export const BundleScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  kind: 'kind',
   price: 'price',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -210,7 +211,8 @@ export const TestimonialScalarFieldEnum = {
   afterUrl: 'afterUrl',
   published: 'published',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  productId: 'productId'
 } as const
 
 export type TestimonialScalarFieldEnum = (typeof TestimonialScalarFieldEnum)[keyof typeof TestimonialScalarFieldEnum]

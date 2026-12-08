@@ -7,6 +7,7 @@ import BrandMark from "@/components/brand-mark";
 const links = [
   { href: "/#beranda", label: "Beranda" },
   { href: "/produk", label: "Produk" },
+  { href: "/paket", label: "Paket" },
   { href: "/#testimoni", label: "Testimoni" },
   { href: "/#media", label: "Media" },
 ];
@@ -38,7 +39,7 @@ export default function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[11px] font-medium uppercase tracking-[0.16em] text-skin-ink underline-offset-8 transition-colors hover:text-skin-olive hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-skin-olive"
+                className="inline-flex min-h-11 items-center text-[11px] font-medium uppercase tracking-[0.16em] text-skin-ink underline-offset-8 transition-colors hover:text-skin-olive hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-skin-olive"
               >
                 {link.label}
               </Link>

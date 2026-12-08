@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const BundleKind = {
+  HEMAT: 'HEMAT',
+  STARTER_KIT: 'STARTER_KIT'
+} as const
+
+export type BundleKind = (typeof BundleKind)[keyof typeof BundleKind]
+
+
 export const ProductEventKind = {
   VIEW: 'VIEW',
   STORE_CLICK: 'STORE_CLICK'
