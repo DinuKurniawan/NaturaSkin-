@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Setting {
+  key       String   @id
+  value     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model SkinConcern {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[] @relation("ProductToSkinConcern")
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  name        String
+  description String?
+  price       Int
+  stock       StockStatus   @default(READY)
+  imageUrl    String?
+  categoryId  String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  bpomNumber  String?
+  halalNumber String?
+  howToUse    String?
+  ingredients String[]      @default([])
+  textureUrls String[]      @default([])
+  category    Category      @relation(fields: [categoryId], references: [id])
+  storeLinks  StoreLink[]
+  bundles     Bundle[]      @relation("BundleToProduct")
+  concerns    SkinConcern[] @relation("ProductToSkinConcern")
+  events      ProductEvent[]
+
+  @@index([categoryId])
+}
+
+model Bundle {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  price       Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[] @relation("BundleToProduct")
+}
+
+model StoreLink {
+  id        String        @id @default(cuid())
+  platform  StorePlatform
+  label     String?
+  url       String
+  productId String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  product   Product?      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
+}
+
+/// Kunjungan halaman publik. visitorId adalah UUID acak dari localStorage, bukan identitas orang.
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  visitorId String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+}
+
+/// Satu baris per view produk atau klik tombol toko di halaman publik.
+model ProductEvent {
+  id        String           @id @default(cuid())
+  productId String
+  kind      ProductEventKind
+  platform  StorePlatform?
+  createdAt DateTime         @default(now())
+  product   Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, kind, createdAt])
+  @@index([kind, createdAt])
+}
+
+enum ProductEventKind {
+  VIEW
+  STORE_CLICK
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  detail    String?
+  quote     String
+  rating    Int?
+  beforeUrl String?
+  afterUrl  String?
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MediaMention {
+  id        String    @id @default(cuid())
+  title     String
+  outlet    String
+  kind      MediaKind @default(MEDIA)
+  year      Int?
+  url       String?
+  logoUrl   String?
+  published Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+enum StockStatus {
+  READY
+  SOLD_OUT
+}
+
+enum StorePlatform {
+  SHOPEE
+  TOKOPEDIA
+  TIKTOK_SHOP
+  WHATSAPP
+}
+
+enum MediaKind {
+  MEDIA
+  AWARD
+  INFLUENCER
+}

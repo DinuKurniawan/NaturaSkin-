@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
+}
+
+@theme {
+  /* Halaman publik: putih hangat, sage, dan hijau zaitun dari referensi Purelis. */
+  --color-skin-cream: #fafaf5;
+  --color-skin-shell: #ffffff;
+  --color-skin-sage: #e2e6d4;
+  --color-skin-mist: #e8ecde;
+  --color-skin-sand: #f2f3ea;
+  --color-skin-olive: #24430f;
+  --color-skin-olive-deep: #1a3804;
+  --color-skin-ink: #202a18;
+  --color-skin-body: #4c5244;
+  --color-skin-muted: #666b5e;
+  --color-skin-line: #e4e5da;
+  --color-skin-danger: #9a3b2f;
+
+  --color-pub-indigo-50: #eeeff6;
+  --color-pub-indigo-100: #d9daeb;
+  --color-pub-indigo-200: #b6b7d9;
+  --color-pub-indigo-300: #8c8ec3;
+  --color-pub-indigo-400: #5c5faa;
+  --color-pub-indigo-500: #2e3292;
+  --color-pub-indigo-600: #272a7c;
+  --color-pub-indigo-700: #1f2263;
+  --color-pub-indigo-800: #171949;
+  --color-pub-indigo-900: #0f102f;
+  --color-pub-lavender: #eaeaf6;
+  --color-pub-text: #151615;
+  --color-pub-body: #6b6f80;
+  --color-pub-border: #e4e5ea;
+  --color-pub-surface: #fafafa;
+  --color-pub-price-aa: #c4393b;
+
+  --color-dash-teal-50: #ecf1f3;
+  --color-dash-teal-500: #0c5464;
+  --color-dash-teal-600: #0a4755;
+  --color-dash-teal-700: #083944;
+  --color-dash-subpanel: #f4f8fb;
+  --color-dash-canvas: #f4f7f3;
+  --color-dash-mint: #e9f3ee;
+  --color-dash-mint-strong: #d7ebe1;
+  --color-dash-sky: #27a2cb;
+  --color-dash-neutral: #c3c8cb;
+  --color-dash-warning-bg: #fdf3dd;
+  --color-dash-border: #e2ebf2;
+  --color-dash-text: #121619;
+  --color-dash-strong: #090d0c;
+  --color-dash-body: #52575b;
+  --color-dash-muted: #6b7782;
+  --color-dash-success: #44b795;
+  --color-dash-success-bg: #ddf2ec;
+  --color-dash-chip-bg: #c4f4fc;
+  --color-dash-chip-text: #0e6c8f;
+  --color-dash-danger-bg: #fff2f0;
+  --color-dash-danger-text: #8f2f31;
+}
+
+body {
+  background: var(--color-skin-cream);
+  color: var(--color-skin-ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes skin-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skin-fade {
+  animation: skin-fade 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-fade {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.promo-dialog::backdrop {
+  background: rgb(30 36 24 / 0.45);
+}
+
+@layer base {
+  button:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  a[href]:active,
+  button:not(:disabled):active {
+    filter: brightness(0.94);
+  }
+}
