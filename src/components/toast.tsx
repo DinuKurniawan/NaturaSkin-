@@ -15,13 +15,13 @@ export default function Toast({ message, onClose, duration = 6000 }: ToastProps)
   }, [onClose, duration]);
 
   return (
-    <div className="fixed inset-x-4 bottom-6 z-50 flex items-start gap-3 rounded-lg border border-pub-border bg-white p-4 shadow-lg sm:inset-x-auto sm:right-6 sm:w-96">
-      <p className="flex-1 text-sm leading-relaxed text-pub-text">{message}</p>
+    <div className="fixed inset-x-4 bottom-6 z-50 flex items-start gap-3 rounded-2xl border border-skin-line bg-white p-4 shadow-lg sm:inset-x-auto sm:right-6 sm:w-96">
+      <p className="flex-1 text-sm leading-relaxed text-skin-ink">{message}</p>
       <button
         type="button"
         onClick={onClose}
         aria-label="Tutup notifikasi"
-        className="-m-1 flex size-8 shrink-0 items-center justify-center rounded-md text-pub-body transition-colors hover:bg-pub-indigo-50 hover:text-pub-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pub-indigo-500"
+        className="-m-1 flex size-8 shrink-0 items-center justify-center rounded-full text-skin-body transition-colors hover:bg-skin-sand hover:text-skin-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
       >
         <svg
           aria-hidden="true"

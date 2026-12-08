@@ -1,0 +1,276 @@
+.use__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  height: min(520px, var(--ly-fit));
+  background: var(--surface);
+}
+
+.use__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cat-grid,
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.routine-diagram {
+  margin: var(--s-5) 0 0;
+}
+
+.routine-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--r-lg);
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.cat-pill:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--r-lg);
+  transition: transform 200ms var(--ease);
+}
+
+.home-card:hover {
+  transform: translateY(-2px);
+}
+
+.home-card__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  aspect-ratio: 4 / 5;
+}
+
+.home-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms var(--ease);
+}
+
+.home-card:hover .home-card__media img {
+  transform: scale(1.025);
+}
+
+.home-card__body {
+  padding-top: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.home-card__meta {
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.home-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.3vw, 24px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.home-card__price {
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0;
+}
+
+html:not([data-motion="off"]) .rows .link {
+  transition: none;
+}
+
+.rows .rows__name small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.home-drawer {
+  position: fixed;
+  inset: var(--nav) 0 0 0;
+  z-index: 30;
+  background: var(--bg);
+  padding: var(--s-6) var(--gut);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+.home-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: var(--t-lead);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-drawer a:last-of-type {
+  border-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .prod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .home-card__media {
+    aspect-ratio: 16 / 10;
+  }
+  .use__photo {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: var(--s-5);
+  }
+  #rutinitas .mo-pc__visual img {
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    height: auto;
+  }
+  #rutinitas {
+    --padb: var(--s-5);
+  }
+  #produk {
+    --padt: var(--s-6);
+    --padb: var(--s-6);
+  }
+  #catatan .routine-diagram {
+    margin-bottom: var(--s-5);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero--product h1 {
+    font-size: clamp(32px, 8.8vw, 38px);
+  }
+  .hero--product .hero__stage {
+    aspect-ratio: 4 / 3;
+  }
+  #rutinitas {
+    --padt: var(--s-5);
+    --padb: var(--s-5);
+    min-height: 200lvh;
+    justify-content: space-between;
+  }
+  #produk,
+  #paket-hemat,
+  #catatan,
+  footer.closing {
+    --padt: var(--s-5);
+    --padb: var(--s-5);
+  }
+  footer.closing {
+    min-height: 100lvh;
+    --padt: var(--s-4);
+    --padb: var(--s-4);
+  }
+  footer.closing .closing__cta {
+    margin-bottom: var(--s-4);
+  }
+  footer.closing .closing__links {
+    padding-top: var(--s-4);
+  }
+  footer.closing .closing__links .grid {
+    gap: var(--s-4);
+  }
+  #rutinitas .mo-pc__visual img {
+    aspect-ratio: 1 / 1;
+  }
+  #rutinitas .mo-pc__step {
+    padding-block: var(--s-4);
+  }
+  #produk .section-head,
+  #paket-hemat .section-head,
+  #catatan .section-head {
+    margin-bottom: var(--s-4);
+  }
+  .cat-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-1) var(--s-4);
+    margin-bottom: var(--s-3);
+  }
+  .cat-pill {
+    min-height: 44px;
+  }
+  .prod-grid {
+    gap: var(--s-3);
+  }
+  .home-card__media {
+    aspect-ratio: 4 / 3;
+  }
+  .home-card__body {
+    padding-top: var(--s-2);
+    gap: 2px;
+  }
+  .use__photo {
+    margin-top: var(--s-3);
+  }
+  #catatan .routine-diagram {
+    margin: var(--s-3) 0;
+  }
+  #catatan .routine-diagram svg {
+    max-height: 150px;
+  }
+  #catatan .rows li {
+    padding-block: var(--s-2);
+  }
+}

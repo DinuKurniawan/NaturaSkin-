@@ -14,7 +14,14 @@ export const metadata: Metadata = {
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive";
 
-const eyebrow = "text-[11px] font-medium uppercase tracking-[0.22em] text-skin-body";
+const sectionLabel = "font-display text-2xl italic leading-none text-skin-body";
+
+const contents = [
+  { href: "#cerita", number: "01", label: "Cerita" },
+  { href: "#prinsip", number: "02", label: "Prinsip" },
+  { href: "#proses", number: "03", label: "Proses" },
+  { href: "#tim", number: "04", label: "Tim" },
+];
 
 const values = [
   {
@@ -54,6 +61,13 @@ const steps = [
   },
 ];
 
+const mission = [
+  "Menulis komposisi dan kadar bahan utama di setiap halaman produk.",
+  "Menyusun urutan pemakaian yang bisa diikuti pemula tanpa istilah rumit.",
+  "Membuka jalur tanya lewat formulir konsultasi umum, dengan batas yang jelas.",
+  "Memakai kemasan yang bisa dipakai ulang selama biayanya masuk akal.",
+];
+
 const team = [
   {
     name: "Alya Prameswari",
@@ -72,18 +86,22 @@ const team = [
   },
 ];
 
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("");
+
 export default function TentangPage() {
   return (
     <div className="flex min-h-screen flex-col bg-skin-cream font-sans text-skin-ink">
       <SiteHeader />
 
       <main className="flex-1">
-        <section className="px-4 py-10 sm:px-6 lg:py-16">
-          <div className="mx-auto max-w-7xl">
-            <nav
-              aria-label="Remah roti"
-              className="text-[11px] uppercase tracking-[0.14em] text-skin-muted"
-            >
+        <section className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-skin-line py-4">
+            <nav aria-label="Remah roti" className="text-[11px] text-skin-muted">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
                   <Link
@@ -99,181 +117,213 @@ export default function TentangPage() {
                 </li>
               </ol>
             </nav>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-skin-muted">
+              Profil perusahaan · Situs demo
+            </p>
+          </div>
 
-            <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="skin-fade grid gap-12 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:pt-14 lg:pb-24">
+            <div className="flex flex-col justify-between">
               <div>
-                <p className={eyebrow}>Tentang kami</p>
-                <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight text-skin-olive sm:text-5xl lg:text-6xl">
-                  Perawatan harian, ditulis dengan jelas.
+                <h1 className="font-display text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.86] tracking-[-0.02em] text-skin-olive">
+                  Tentang
+                  <br />
+                  <span className="italic">NaturaSkin.</span>
                 </h1>
-                <p className="mt-5 max-w-xl text-sm leading-relaxed text-skin-body sm:text-base">
+                <p className="mt-9 max-w-xl border-l-2 border-skin-olive pl-5 text-lg leading-relaxed text-skin-body sm:text-xl">
                   NaturaSkin adalah perusahaan profil dan katalog demo. Kami menulis bahan,
                   ukuran, dan cara pakai secara terbuka, lalu membiarkan pembaca memutuskan
                   sendiri produk yang masuk rutinitasnya.
                 </p>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-skin-body sm:text-base">
-                  Nama, tokoh, angka, dan foto di halaman ini adalah data contoh untuk
-                  memperlihatkan bentuk situs. Tidak ada sertifikasi, izin edar, atau hasil uji
-                  nyata di baliknya.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-2">
-                  <Link
-                    href="/produk"
-                    className={`inline-flex min-h-11 items-center rounded-full bg-skin-olive px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-cream transition-colors hover:bg-skin-olive-deep ${focus}`}
-                  >
-                    Lihat katalog
-                  </Link>
-                  <Link
-                    href="/konsultasi"
-                    className={`inline-flex min-h-11 items-center rounded-full border border-skin-olive/30 px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-olive transition-colors hover:bg-skin-sage ${focus}`}
-                  >
-                    Tulis konsultasi
-                  </Link>
-                </div>
               </div>
 
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-skin-sand lg:aspect-auto lg:h-[560px]">
-                <Image
-                  src="/images/stock/lifestyle-marble.jpg"
-                  alt="Ilustrasi meja marmer dengan botol serum, foto stok contoh"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-skin-shell/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-skin-body">
-                  Foto contoh
-                </span>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <Link
+                  href="/produk"
+                  className={`inline-flex min-h-11 items-center rounded-full bg-skin-olive px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-cream transition-colors hover:bg-skin-olive-deep ${focus}`}
+                >
+                  Lihat katalog
+                </Link>
+                <Link
+                  href="/konsultasi"
+                  className={`inline-flex min-h-11 items-center border-b border-skin-olive/30 text-sm text-skin-olive underline-offset-4 transition-colors hover:border-skin-olive hover:text-skin-olive-deep hover:underline ${focus}`}
+                >
+                  Tulis konsultasi
+                </Link>
               </div>
             </div>
+
+            <figure className="mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none lg:pt-8">
+              <Image
+                src="/images/stock/lifestyle-marble.jpg"
+                alt="Foto stok contoh: botol serum di atas meja marmer dengan seseorang di latar belakang"
+                width={1200}
+                height={1800}
+                priority
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 24rem, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-skin-line pt-2.5 text-[11px] uppercase tracking-[0.14em] text-skin-muted">
+                <span>Rutinitas di meja rias</span>
+                <span>Foto stok contoh</span>
+              </figcaption>
+            </figure>
           </div>
+
+          <nav aria-label="Isi halaman" className="border-t border-skin-line">
+            <ol className="grid grid-cols-2 lg:grid-cols-4">
+              {contents.map((item) => (
+                <li
+                  key={item.href}
+                  className="border-r border-b border-skin-line lg:border-b-0"
+                >
+                  <Link
+                    href={item.href}
+                    className={`flex min-h-16 items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-skin-shell ${focus}`}
+                  >
+                    <span className="font-display text-lg italic text-skin-muted">
+                      {item.number}
+                    </span>
+                    <span className="text-sm font-medium text-skin-ink">{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </section>
 
-        <section aria-labelledby="cerita" className="border-y border-skin-line bg-skin-shell">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
-            <div>
-              <p className={eyebrow}>Cerita</p>
+        <section
+          id="cerita"
+          aria-labelledby="cerita-judul"
+          className="mt-16 scroll-mt-36 border-y border-skin-line bg-skin-shell lg:mt-24"
+        >
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-24">
+            <div className="lg:col-span-5">
+              <p className={sectionLabel}>Cerita</p>
               <h2
-                id="cerita"
-                className="mt-3 font-display text-3xl leading-tight text-skin-olive sm:text-4xl"
+                id="cerita-judul"
+                className="mt-4 max-w-md font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl"
               >
                 Bermula dari daftar bahan yang sulit dibaca.
               </h2>
+
+              <figure className="mt-10 max-w-[280px]">
+                <Image
+                  src="/images/stock/slide-01.jpg"
+                  alt="Foto stok contoh: tiga botol kaca kecokelatan dengan pompa dan pipet"
+                  width={1200}
+                  height={1800}
+                  sizes="280px"
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-3 border-t border-skin-line pt-2.5 text-[11px] uppercase tracking-[0.14em] text-skin-muted">
+                  Kemasan contoh · Foto stok
+                </figcaption>
+              </figure>
             </div>
-            <div className="space-y-4 text-sm leading-relaxed text-skin-body sm:text-base">
-              <p>
+
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className="font-display text-2xl leading-snug text-skin-olive first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[5rem] first-letter:leading-[0.72] sm:text-3xl">
                 Cerita demo ini dimulai dari satu keluhan sederhana: daftar bahan di kemasan
                 terlalu kecil, terlalu panjang, dan terlalu banyak singkatan. Pembeli akhirnya
                 menebak-nebak sendiri produk mana yang cocok.
               </p>
-              <p>
-                NaturaSkin mengambil arah sebaliknya. Komposisi ditulis utuh, kadar utama
-                dicantumkan, dan setiap produk punya halaman cara pakai sendiri. Bahasa pemasaran
-                dibuat seminimal mungkin agar informasi yang tersisa bisa diperiksa.
-              </p>
-              <p>
-                Sampai di sini, semuanya masih berupa situs contoh. Tidak ada pabrik, tim, atau
-                produk nyata di balik nama NaturaSkin. Ganti seluruh isi halaman ini dengan
-                profil perusahaan yang sebenarnya sebelum dipakai publik.
+
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-skin-body sm:text-base">
+                <p>
+                  NaturaSkin mengambil arah sebaliknya. Komposisi ditulis utuh, kadar utama
+                  dicantumkan, dan setiap produk punya halaman cara pakai sendiri. Bahasa
+                  pemasaran dibuat seminimal mungkin agar informasi yang tersisa bisa diperiksa.
+                </p>
+                <p>
+                  Sampai di sini, semuanya masih berupa situs contoh. Tidak ada pabrik, tim,
+                  atau produk nyata di balik nama NaturaSkin. Ganti seluruh isi halaman ini
+                  dengan profil perusahaan yang sebenarnya sebelum dipakai publik.
+                </p>
+              </div>
+
+              <p className="mt-8 border-t border-skin-line pt-4 text-xs leading-relaxed text-skin-muted">
+                Nama, tokoh, angka, dan foto di halaman ini adalah data contoh untuk
+                memperlihatkan bentuk situs. Tidak ada sertifikasi, izin edar, atau hasil uji
+                nyata di baliknya.
               </p>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="nilai" className="px-4 py-14 sm:px-6 lg:py-20">
-          <div className="mx-auto max-w-7xl">
-            <p className={eyebrow}>Yang kami jaga</p>
-            <h2
-              id="nilai"
-              className="mt-3 max-w-2xl font-display text-3xl leading-tight text-skin-olive sm:text-4xl"
-            >
-              Tiga hal yang tidak kami tawar.
-            </h2>
+        <section
+          id="prinsip"
+          aria-labelledby="prinsip-judul"
+          className="scroll-mt-36 bg-skin-olive text-skin-cream"
+        >
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <h2
+                id="prinsip-judul"
+                className="font-display text-4xl leading-[0.98] sm:text-5xl lg:col-span-8 lg:text-6xl"
+              >
+                Tiga hal yang
+                <br />
+                <span className="italic">tidak kami tawar.</span>
+              </h2>
+              <p className="max-w-sm text-sm leading-relaxed text-skin-cream/70 lg:col-span-3 lg:col-start-10">
+                Prinsip ini yang kami pakai untuk memutuskan produk mana yang dibuat dan
+                kalimat mana yang tidak perlu dimuat.
+              </p>
+            </div>
 
-            <ul className="mt-9 grid gap-5 md:grid-cols-3">
+            <ol className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3">
               {values.map((value, index) => (
-                <li
-                  key={value.title}
-                  className="rounded-xl border border-skin-line bg-skin-shell p-6"
-                >
-                  <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-skin-muted">
+                <li key={value.title} className="border-t border-skin-cream/25 pt-5">
+                  <span className="font-display text-3xl italic text-skin-cream/45">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-4 font-display text-2xl leading-snug text-skin-olive">
+                  <h3 className="mt-6 font-display text-2xl leading-snug sm:text-3xl">
                     {value.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-skin-body">{value.body}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-skin-cream/75 sm:text-base">
+                    {value.body}
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
-        <section aria-labelledby="visi-misi" className="bg-skin-sand px-4 py-14 sm:px-6 lg:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-            <div className="rounded-xl bg-skin-olive p-7 text-skin-cream sm:p-9">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-skin-cream/70">
-                Visi
-              </p>
-              <h2 id="visi-misi" className="mt-4 font-display text-3xl leading-tight">
+        <section aria-labelledby="visi-judul" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-4">
+                <p className={sectionLabel}>Visi</p>
+                <span aria-hidden="true" className="h-px flex-1 bg-skin-line" />
+              </div>
+              <h2
+                id="visi-judul"
+                className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.02] text-skin-olive"
+              >
                 Perawatan kulit yang bisa dipahami sebelum dibeli.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-skin-cream/85">
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-skin-body sm:text-base">
                 Kami ingin informasi produk yang lengkap menjadi standar, bukan keunggulan.
                 Pembeli tidak perlu menebak isi kemasan atau cara pakai.
               </p>
             </div>
 
-            <div className="rounded-xl border border-skin-line bg-skin-shell p-7 sm:p-9">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-skin-body">
-                Misi
-              </p>
-              <ul className="mt-4 space-y-4 text-sm leading-relaxed text-skin-body">
-                {[
-                  "Menulis komposisi dan kadar bahan utama di setiap halaman produk.",
-                  "Menyusun urutan pemakaian yang bisa diikuti pemula tanpa istilah rumit.",
-                  "Membuka jalur tanya lewat formulir konsultasi umum, dengan batas yang jelas.",
-                  "Memakai kemasan yang bisa dipakai ulang selama biayanya masuk akal.",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-skin-olive"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="cara-kerja" className="px-4 py-14 sm:px-6 lg:py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
-                <p className={eyebrow}>Cara kerja</p>
-                <h2
-                  id="cara-kerja"
-                  className="mt-3 font-display text-3xl leading-tight text-skin-olive sm:text-4xl"
-                >
-                  Dari brief sampai petunjuk pakai.
-                </h2>
-                <p className="mt-4 max-w-sm text-sm leading-relaxed text-skin-body">
-                  Alur di bawah menggambarkan proses yang ingin kami tampilkan. Angka dan tahapan
-                  adalah contoh, bukan catatan produksi nyata.
-                </p>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <div className="flex items-center gap-4">
+                <p className={sectionLabel}>Misi</p>
+                <span aria-hidden="true" className="h-px flex-1 bg-skin-line" />
               </div>
-
-              <ol className="divide-y divide-skin-line border-y border-skin-line">
-                {steps.map((step) => (
-                  <li key={step.step} className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr]">
-                    <span className="font-display text-2xl text-skin-olive/50">{step.step}</span>
-                    <div>
-                      <h3 className="text-base font-medium text-skin-ink">{step.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-skin-body">{step.body}</p>
-                    </div>
+              <ol className="mt-6">
+                {mission.map((item, index) => (
+                  <li
+                    key={item}
+                    className="grid grid-cols-[2.25rem_1fr] gap-3 border-t border-skin-line py-4 text-sm leading-relaxed text-skin-body"
+                  >
+                    <span className="font-display text-lg italic text-skin-muted">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ol>
@@ -281,74 +331,138 @@ export default function TentangPage() {
           </div>
         </section>
 
-        <section aria-labelledby="tim" className="border-t border-skin-line bg-skin-shell">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className={eyebrow}>Tim</p>
+        <figure className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+          <Image
+            src="/images/stock/promo-wide.jpg"
+            alt="Foto stok contoh: botol kaca dan wadah perawatan kulit di atas kain linen"
+            width={1600}
+            height={1067}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            loading="eager"
+            className="h-auto w-full bg-skin-sand"
+          />
+          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-skin-line py-3 text-[11px] uppercase tracking-[0.14em] text-skin-muted">
+            <span>Botol kaca dan wadah isi ulang</span>
+            <span>Foto stok contoh</span>
+          </figcaption>
+        </figure>
+
+        <section
+          id="proses"
+          aria-labelledby="proses-judul"
+          className="scroll-mt-36 border-y border-skin-line bg-skin-sand"
+        >
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-24">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+              <p className={sectionLabel}>Cara kerja</p>
+              <h2
+                id="proses-judul"
+                className="mt-4 font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl"
+              >
+                Dari brief sampai petunjuk pakai.
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-skin-body">
+                Alur di bawah menggambarkan proses yang ingin kami tampilkan. Angka dan
+                tahapan adalah contoh, bukan catatan produksi nyata.
+              </p>
+            </div>
+
+            <ol className="lg:col-span-7 lg:col-start-6">
+              {steps.map((step) => (
+                <li
+                  key={step.step}
+                  className="group grid gap-3 border-t border-skin-line py-6 sm:grid-cols-[4rem_1fr] sm:gap-6 lg:py-8"
+                >
+                  <span className="font-display text-2xl italic text-skin-muted transition-colors group-hover:text-skin-olive">
+                    {step.step}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl leading-snug text-skin-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-skin-body">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="tim" aria-labelledby="tim-judul" className="scroll-mt-36">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <p className={sectionLabel}>Tim</p>
                 <h2
-                  id="tim"
-                  className="mt-3 font-display text-3xl leading-tight text-skin-olive sm:text-4xl"
+                  id="tim-judul"
+                  className="mt-4 font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl"
                 >
                   Orang di balik formulasi.
                 </h2>
               </div>
-              <p className="max-w-sm rounded-lg bg-skin-sand px-4 py-3 text-xs leading-relaxed text-skin-body">
+              <p className="max-w-sm border-l border-skin-line pl-4 text-xs leading-relaxed text-skin-body lg:col-span-4 lg:col-start-9">
                 Nama, peran, dan latar belakang di bawah adalah profil contoh. Ganti dengan tim
                 nyata sebelum situs dipakai publik.
               </p>
             </div>
 
-            <ul className="mt-9 grid gap-5 md:grid-cols-3">
-              {team.map((person) => (
+            <ol className="mt-12 border-b border-skin-line">
+              {team.map((person, index) => (
                 <li
                   key={person.name}
-                  className="rounded-xl border border-skin-line bg-skin-cream p-6"
+                  className="group border-t border-skin-line transition-colors hover:bg-skin-shell"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="flex size-12 items-center justify-center rounded-full bg-skin-sage font-display text-xl text-skin-olive"
-                  >
-                    {person.name
-                      .split(" ")
-                      .slice(0, 2)
-                      .map((part) => part[0])
-                      .join("")}
-                  </span>
-                  <h3 className="mt-5 text-base font-medium text-skin-ink">{person.name}</h3>
-                  <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-skin-muted">
-                    {person.role}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-skin-body">{person.bio}</p>
-                  <p className="mt-4 text-[10px] uppercase tracking-[0.12em] text-skin-muted">
-                    Profil contoh
-                  </p>
+                  <div className="grid gap-5 px-2 py-7 sm:px-4 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.2fr)_4rem] md:items-start md:gap-8">
+                    <span className="font-display text-xl italic text-skin-muted">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-3xl leading-none text-skin-olive">
+                        {person.name}
+                      </h3>
+                      <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-skin-muted">
+                        {person.role}
+                      </p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-skin-body">{person.bio}</p>
+                    <div className="md:justify-self-end">
+                      <span
+                        aria-hidden="true"
+                        className="flex size-14 items-center justify-center border border-skin-line bg-skin-cream font-display text-xl text-skin-olive"
+                      >
+                        {initials(person.name)}
+                      </span>
+                    </div>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:py-20">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-xl bg-skin-sage p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <section className="px-4 pt-4 pb-16 sm:px-6 lg:pb-24">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 bg-skin-sage p-7 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="font-display text-3xl leading-tight text-skin-olive">
+              <p className={sectionLabel}>Lanjut</p>
+              <h2 className="mt-4 font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl">
                 Kenali produknya dulu.
               </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-skin-body">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-skin-body">
                 Baca komposisi dan cara pakai, lalu tulis pertanyaan yang masih tersisa.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <Link
                 href="/produk"
-                className={`inline-flex min-h-11 items-center rounded-full bg-skin-olive px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-cream transition-colors hover:bg-skin-olive-deep ${focus}`}
+                className={`inline-flex min-h-11 items-center rounded-full bg-skin-olive px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-cream transition-colors hover:bg-skin-olive-deep ${focus}`}
               >
                 Lihat produk
               </Link>
               <Link
                 href="/kontak"
-                className={`inline-flex min-h-11 items-center rounded-full border border-skin-olive/30 px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-skin-olive transition-colors hover:bg-skin-shell ${focus}`}
+                className={`inline-flex min-h-11 items-center border-b border-skin-olive/30 text-sm text-skin-olive underline-offset-4 transition-colors hover:border-skin-olive hover:text-skin-olive-deep hover:underline ${focus}`}
               >
                 Hubungi kami
               </Link>

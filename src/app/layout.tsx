@@ -29,6 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: settings.seoTitle,
     description: settings.seoDescription,
+    other: {
+      "site-kind": "other",
+      "page-type": "product",
+    },
   };
 }
 
@@ -40,6 +44,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      data-type="product"
+      data-radius="soft"
+      data-buttons="solid"
+      data-motion=""
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >

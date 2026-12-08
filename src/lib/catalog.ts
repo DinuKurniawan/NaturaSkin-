@@ -39,6 +39,7 @@ export type Catalog = {
   products: CatalogProduct[];
   testimonials: CatalogTestimonial[];
   media: CatalogMedia[];
+  failed?: boolean;
 };
 
 export type PublicReview = {
@@ -70,6 +71,7 @@ const EMPTY: Catalog = {
   products: [],
   testimonials: [],
   media: [],
+  failed: true,
 };
 
 export type PublicBundleProduct = {
@@ -193,6 +195,7 @@ export async function getCatalog(): Promise<Catalog> {
         kind: item.kind,
         year: item.year,
       })),
+      failed: false,
     };
   } catch {
     // Tanpa database halaman publik tetap tampil, hanya tanpa katalog.

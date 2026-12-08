@@ -72,30 +72,41 @@ function parseContent(content: string): Block[] {
 
 export default function ArticleBody({ content }: { content: string }) {
   const blocks = parseContent(content);
+  const leadIndex = blocks.findIndex((block) => block.type === "p");
 
   return (
-    <div className="max-w-[68ch]">
+    <div className="max-w-[64ch]">
       {blocks.map((block, index) => {
         if (block.type === "ul" || block.type === "ol") {
-          const items = block.items.map((item, itemIndex) => (
-            <li key={itemIndex} className="pl-1.5">
-              {item}
-            </li>
-          ));
+          const ordered = block.type === "ol";
 
-          return block.type === "ol" ? (
-            <ol
-              key={index}
-              className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-skin-body marker:text-skin-olive sm:text-base"
-            >
-              {items}
+          return ordered ? (
+            <ol key={index} className="mt-6 list-none border-t border-skin-line">
+              {block.items.map((item, itemIndex) => (
+                <li
+                  key={itemIndex}
+                  className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 border-b border-skin-line py-4"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-lg leading-7 italic text-skin-olive"
+                  >
+                    {String(itemIndex + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-base leading-7 text-skin-body">{item}</span>
+                </li>
+              ))}
             </ol>
           ) : (
-            <ul
-              key={index}
-              className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-skin-body marker:text-skin-olive sm:text-base"
-            >
-              {items}
+            <ul key={index} className="mt-6 list-none border-t border-skin-line">
+              {block.items.map((item, itemIndex) => (
+                <li
+                  key={itemIndex}
+                  className="relative border-b border-skin-line py-3.5 pl-5 text-base leading-7 text-skin-body before:absolute before:top-[1.55rem] before:left-0 before:size-1 before:rounded-full before:bg-skin-olive/60"
+                >
+                  {item}
+                </li>
+              ))}
             </ul>
           );
         }
@@ -104,7 +115,7 @@ export default function ArticleBody({ content }: { content: string }) {
           return (
             <h2
               key={index}
-              className="mt-10 font-display text-2xl leading-snug text-skin-olive first:mt-0 sm:text-3xl"
+              className="mt-12 border-t border-skin-line pt-5 font-display text-[1.7rem] leading-[1.15] tracking-[-0.01em] text-skin-olive first:mt-0 first:border-t-0 first:pt-0 sm:text-4xl"
             >
               {block.text}
             </h2>
@@ -112,8 +123,19 @@ export default function ArticleBody({ content }: { content: string }) {
         }
 
         if (block.type === "p") {
+          if (index === leadIndex) {
+            return (
+              <p
+                key={index}
+                className="font-display text-[1.55rem] leading-[1.45] text-pretty text-skin-ink first-letter:float-left first-letter:mr-3 first-letter:text-[4.5rem] first-letter:leading-[0.9] first-letter:text-skin-olive sm:text-[1.75rem] sm:first-letter:text-[5rem]"
+              >
+                {block.text}
+              </p>
+            );
+          }
+
           return (
-            <p key={index} className="mt-4 text-sm leading-relaxed text-skin-body sm:text-base">
+            <p key={index} className="mt-5 text-base leading-[1.85] text-pretty text-skin-body">
               {block.text}
             </p>
           );

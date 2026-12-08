@@ -43,3 +43,8 @@ next-env.d.ts
 
 # unggahan lokal (dev)
 /public/uploads/
+
+# debug artifacts
+.playwright-mcp/
+/*-produk*.png
+mobile-produk.png
