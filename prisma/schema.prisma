@@ -26,8 +26,29 @@ model Setting {
 model Category {
   id        String    @id @default(cuid())
   name      String    @unique
+  imageUrl  String?
   createdAt DateTime  @default(now())
   products  Product[]
+}
+
+/// Konten halaman publik yang bisa diubah dari dashboard: hero, navigasi,
+/// profil perusahaan, opsi konsultasi, dan teks pendukung.
+model ContentEntry {
+  id        String   @id @default(cuid())
+  section   String
+  position  Int      @default(0)
+  label     String   @default("")
+  title     String   @default("")
+  body      String   @default("")
+  href      String   @default("")
+  action    String   @default("")
+  imageUrl  String   @default("")
+  alt       String   @default("")
+  width     Int      @default(0)
+  height    Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@unique([section, position])
 }
 
 model SkinConcern {

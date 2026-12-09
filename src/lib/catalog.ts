@@ -160,7 +160,7 @@ async function loadCatalog(): Promise<Catalog> {
       orderBy: { createdAt: "asc" },
       take: 12,
       include: {
-        category: { select: { name: true } },
+        category: { select: { name: true, imageUrl: true } },
         concerns: { select: { name: true } },
       },
     }),
@@ -176,16 +176,20 @@ async function loadCatalog(): Promise<Catalog> {
     }),
   ]);
 
-  const mapped: CatalogProduct[] = products.map((product) => ({
-    id: product.id,
-    name: product.name,
-    description: product.description,
-    price: product.price,
-    imageUrl: product.imageUrl,
-    stock: product.stock,
-    category: product.category.name,
-    concerns: product.concerns.map((concern) => concern.name),
-  }));
+  const categoryImages = new Map<string, string | null>();
+  const mapped: CatalogProduct[] = products.map((product) => {
+    categoryImages.set(product.category.name, product.category.imageUrl);
+    return {
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      imageUrl: product.imageUrl,
+      stock: product.stock,
+      category: product.category.name,
+      concerns: product.concerns.map((concern) => concern.name),
+    };
+  });
 
   const categories = new Map<string, CatalogCategory>();
   for (const product of mapped) {
@@ -193,7 +197,7 @@ async function loadCatalog(): Promise<Catalog> {
     categories.set(product.category, {
       id: product.category,
       name: product.category,
-      imageUrl: product.imageUrl,
+      imageUrl: categoryImages.get(product.category) ?? null,
     });
   }
 
@@ -356,7 +360,7 @@ export async function getCatalogPage(filter: CatalogFilter = {}): Promise<Catalo
       skip: (page - 1) * CATALOG_PAGE_SIZE,
       take: CATALOG_PAGE_SIZE,
       include: {
-        category: { select: { name: true } },
+        category: { select: { name: true, imageUrl: true } },
         concerns: { select: { name: true } },
       },
     });

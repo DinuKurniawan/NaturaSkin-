@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { getContent, rowsOf } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 import ContactForm from "./contact-form";
 
@@ -19,8 +20,9 @@ const metaLabel = "text-[10px] font-medium uppercase tracking-[0.16em] text-skin
 const metaValue = "text-xs text-skin-body";
 
 export default async function KontakPage() {
-  const settings = await getSiteSettings();
+  const [settings, content] = await Promise.all([getSiteSettings(), getContent()]);
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
+  const tips = rowsOf(content, "contactTips").filter((row) => row.title);
 
   return (
     <div className="flex min-h-screen flex-col bg-skin-cream font-sans text-skin-ink">
@@ -142,23 +144,10 @@ export default async function KontakPage() {
                 </p>
 
                 <ul className="mt-7 divide-y divide-skin-line border-y border-skin-line">
-                  {[
-                    {
-                      label: "Nama produk",
-                      detail: "Sebutkan varian atau ukuran yang dimaksud.",
-                    },
-                    {
-                      label: "Nomor pesanan",
-                      detail: "Kalau ada, sertakan tanggal pemesanan.",
-                    },
-                    {
-                      label: "Pertanyaan spesifik",
-                      detail: "Stok, bahan, pengiriman, atau kerja sama.",
-                    },
-                  ].map((item) => (
-                    <li key={item.label} className="py-4">
-                      <p className="text-sm font-medium text-skin-olive">{item.label}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-skin-body">{item.detail}</p>
+                  {tips.map((item) => (
+                    <li key={item.title} className="py-4">
+                      <p className="text-sm font-medium text-skin-olive">{item.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-skin-body">{item.body}</p>
                     </li>
                   ))}
                 </ul>

@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Setting: 'Setting',
   Category: 'Category',
+  ContentEntry: 'ContentEntry',
   SkinConcern: 'SkinConcern',
   Product: 'Product',
   Bundle: 'Bundle',
@@ -108,10 +109,30 @@ export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeo
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  imageUrl: 'imageUrl',
   createdAt: 'createdAt'
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ContentEntryScalarFieldEnum = {
+  id: 'id',
+  section: 'section',
+  position: 'position',
+  label: 'label',
+  title: 'title',
+  body: 'body',
+  href: 'href',
+  action: 'action',
+  imageUrl: 'imageUrl',
+  alt: 'alt',
+  width: 'width',
+  height: 'height',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContentEntryScalarFieldEnum = (typeof ContentEntryScalarFieldEnum)[keyof typeof ContentEntryScalarFieldEnum]
 
 
 export const SkinConcernScalarFieldEnum = {

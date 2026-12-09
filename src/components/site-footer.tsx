@@ -1,22 +1,12 @@
 import Link from "next/link";
 import BrandMark from "@/components/brand-mark";
+import { getContent, rowsOf } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 
-const links = [
-  { href: "/#beranda", label: "Beranda" },
-  { href: "/produk", label: "Produk" },
-  { href: "/paket", label: "Paket" },
-  { href: "/panduan", label: "Panduan" },
-  { href: "/testimoni", label: "Testimoni" },
-  { href: "/testimoni#media", label: "Media" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/konsultasi", label: "Konsultasi" },
-  { href: "/kontak", label: "Kontak" },
-];
-
 export default async function SiteFooter() {
-  const settings = await getSiteSettings();
+  const [settings, content] = await Promise.all([getSiteSettings(), getContent()]);
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
+  const links = rowsOf(content, "footer").filter((link) => link.label && link.href);
 
   return (
     <footer className="mt-auto bg-skin-sand">

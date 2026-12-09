@@ -92,6 +92,18 @@ const items = [
     ),
   },
   {
+    href: "/dashboard/konten",
+    path: "/dashboard/konten",
+    roles: ["super_admin", "content_writer"],
+    label: "Konten",
+    icon: (
+      <>
+        <path d="M5 4h14v16H5z" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
+      </>
+    ),
+  },
+  {
     href: "/dashboard/pesan",
     path: "/dashboard/pesan",
     roles: ["super_admin", "admin_katalog"],

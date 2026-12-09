@@ -7,7 +7,7 @@ import ProductCard from "@/components/product-card";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { getBundles, getCatalog } from "@/lib/catalog";
-import { CATEGORY_PHOTOS } from "@/lib/category-photos";
+import { getContent, rowsOf } from "@/lib/content";
 import { formatRupiah } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -31,47 +31,36 @@ export const metadata: Metadata = {
   },
 };
 
-const GUIDE_LINKS = [
-  {
-    title: "Komposisi dan nomor izin",
-    detail: "Daftar bahan lengkap dan nomor izin tercantum di setiap halaman produk.",
-    href: "/produk",
-    action: "Cek katalog",
-  },
-  {
-    title: "Panduan urutan pakai",
-    detail: "Langkah pagi dan malam disusun berdasarkan tekstur paling ringan.",
-    href: "/panduan",
-    action: "Baca panduan",
-  },
-  {
-    title: "Konsultasi kecocokan bahan",
-    detail: "Pilih keluhan kulit untuk melihat rekomendasi produk yang relevan.",
-    href: "/konsultasi",
-    action: "Isi konsultasi",
-  },
-  {
-    title: "Pertanyaan stok dan pesanan",
-    detail: "Kirim pertanyaan langsung lewat formulir kontak atau WhatsApp.",
-    href: "/kontak",
-    action: "Kirim pesan",
-  },
-];
-
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive";
 
 export default async function Home() {
-  const [{ categories, products, testimonials, media, failed }, { bundles }] =
-    await Promise.all([getCatalog(), getBundles()]);
+  const [{ categories, products, testimonials, media, failed }, { bundles }, content] =
+    await Promise.all([getCatalog(), getBundles(), getContent()]);
   const featuredBundle = bundles.find((bundle) => bundle.kind === "STARTER_KIT") ?? bundles[0];
+
+  const slides = rowsOf(content, "homeHero")
+    .filter((row) => row.title && row.imageUrl)
+    .map((row) => ({
+      eyebrow: row.label,
+      title: row.title,
+      body: row.body,
+      image: row.imageUrl,
+      alt: row.alt || row.title,
+      cta: row.action,
+      href: row.href || "/produk",
+    }));
+  const guideLinks = rowsOf(content, "homeGuide").filter((row) => row.title && row.href);
+  const promo = rowsOf(content, "promo")[0];
+  const promoPhotos = rowsOf(content, "promoPhotos").filter((row) => row.imageUrl);
+  const promoPercent = Number.parseInt(promo?.title ?? "", 10);
 
   return (
     <div className="flex min-h-screen flex-col bg-skin-cream font-sans text-skin-ink">
       <SiteHeader />
 
       <main className="flex-1">
-        <HeroSlider />
+        <HeroSlider slides={slides} />
 
         {categories.length > 0 && (
           <section
@@ -101,9 +90,8 @@ export default async function Home() {
 
               <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
                 {categories.slice(0, 4).map((category) => {
-                  const stock = CATEGORY_PHOTOS[category.name];
-                  const imageSrc = stock?.src ?? category.imageUrl;
-                  const imageAlt = stock?.alt ?? `Kategori ${category.name}`;
+                  const imageSrc = category.imageUrl;
+                  const imageAlt = `Foto kategori ${category.name}`;
 
                   return (
                     <li key={category.id}>
@@ -243,7 +231,7 @@ export default async function Home() {
               <div className="grid overflow-hidden rounded-3xl bg-skin-cream text-skin-ink shadow-2xl shadow-skin-olive-deep/30 sm:grid-cols-[1fr_auto]">
                 <div className="flex flex-col justify-center p-6 sm:p-8">
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-                    <CopyCode code="NATURA15" />
+                    <CopyCode code={promo?.label ?? ""} />
                     {featuredBundle && (
                       <div className="sm:border-l sm:border-skin-line sm:pl-6 sm:text-right">
                         <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-skin-muted">
@@ -265,8 +253,7 @@ export default async function Home() {
                     )}
                   </div>
                   <p className="mt-5 max-w-sm border-t border-skin-line pt-4 text-xs leading-relaxed text-skin-body">
-                    Berlaku untuk paket pilihan selama stok tersedia. Situs demo ini belum
-                    memproses pembayaran langsung.
+                    {promo?.body}
                   </p>
                 </div>
 
@@ -280,7 +267,7 @@ export default async function Home() {
                     className="absolute -top-3 -right-3 size-6 rounded-full bg-skin-olive-deep sm:top-auto sm:right-auto sm:-bottom-3 sm:-left-3"
                   />
                   <span className="font-display text-5xl leading-none text-skin-olive sm:text-6xl">
-                    15%
+                    {Number.isFinite(promoPercent) && promoPercent > 0 ? promoPercent : 0}%
                   </span>
                   <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-skin-body">
                     potongan
@@ -289,14 +276,10 @@ export default async function Home() {
               </div>
 
               <div className="grid grid-cols-3 gap-1 overflow-hidden rounded-3xl bg-skin-olive-deep">
-                {[
-                  { src: "/images/stock/cat-cleanser.jpg", alt: "Botol pembersih wajah NaturaSkin" },
-                  { src: "/images/stock/cat-serum.jpg", alt: "Botol serum pipet NaturaSkin" },
-                  { src: "/images/stock/cat-moisturizer.jpg", alt: "Jar pelembap NaturaSkin" },
-                ].map((image) => (
-                  <div key={image.src} className="relative aspect-[3/4] lg:aspect-auto">
+                {promoPhotos.map((image) => (
+                  <div key={image.imageUrl} className="relative aspect-[3/4] lg:aspect-auto">
                     <Image
-                      src={image.src}
+                      src={image.imageUrl}
                       alt={image.alt}
                       fill
                       sizes="(min-width: 1024px) 11vw, 33vw"
@@ -338,14 +321,14 @@ export default async function Home() {
             </div>
 
             <ul className="divide-y divide-skin-line border-y border-skin-line bg-skin-shell/60 px-6 rounded-2xl">
-              {GUIDE_LINKS.map((item) => (
+              {guideLinks.map((item) => (
                 <li
                   key={item.href}
                   className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="max-w-md">
                     <h3 className="font-display text-2xl text-skin-ink">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-skin-body">{item.detail}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-skin-body">{item.body}</p>
                   </div>
                   <Link
                     href={item.href}

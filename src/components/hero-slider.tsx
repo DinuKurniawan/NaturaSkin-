@@ -4,37 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const slides = [
-  {
-    eyebrow: "Rutinitas pagi",
-    title: "Kulit tenang, dimulai dari langkah pertama.",
-    body: "Tiga langkah dasar: bersihkan, lembapkan, lindungi. Tidak perlu banyak produk untuk mulai.",
-    image: "/images/stock/promo-wide.jpg",
-    alt: "Empat botol kaca amber NaturaSkin di atas nampan kayu dengan kain linen",
-    cta: "Lihat katalog",
-    href: "/produk",
-  },
-  {
-    eyebrow: "Serum",
-    title: "Satu tetes, dipakai setiap hari.",
-    body: "Tekstur ringan yang cepat meresap. Komposisi lengkap tercantum di setiap halaman produk.",
-    image: "/images/stock/cat-serum.jpg",
-    alt: "Botol serum pipet NaturaSkin di atas permukaan batu terang",
-    cta: "Telusuri serum",
-    href: "/produk?kategori=Serum",
-  },
-  {
-    eyebrow: "Rutinitas malam",
-    title: "Malam yang lebih pelan.",
-    body: "Bersihkan sisa hari, lalu tutup dengan pelembap. Urutan pemakaian ada di tiap produk.",
-    image: "/images/stock/cat-moisturizer.jpg",
-    alt: "Jar pelembap NaturaSkin dengan tutup kayu di atas permukaan terang",
-    cta: "Baca panduan",
-    href: "/panduan",
-  },
-];
+export type HeroSlide = {
+  eyebrow: string;
+  title: string;
+  body: string;
+  image: string;
+  alt: string;
+  cta: string;
+  href: string;
+};
 
-export default function HeroSlider() {
+export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = slides.length;
@@ -42,11 +22,13 @@ export default function HeroSlider() {
   const go = (next: number) => setIndex(((next % total) + total) % total);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || total === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setTimeout(() => setIndex((i) => (i + 1) % total), 4000);
     return () => clearTimeout(id);
-  }, [index, paused]);
+  }, [index, paused, total]);
+
+  if (total === 0) return null;
 
   return (
     <section
@@ -150,7 +132,7 @@ export default function HeroSlider() {
         </div>
 
         <p className="sr-only" aria-live="polite">
-          Sorotan {index + 1} dari {total}: {slides[index].title}
+          Sorotan {index + 1} dari {total}: {slides[index]?.title ?? ""}
         </p>
       </div>
     </section>

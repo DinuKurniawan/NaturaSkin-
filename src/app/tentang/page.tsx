@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { copyOf, getContent, rowsOf } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Tentang kami · NaturaSkin",
@@ -16,76 +17,6 @@ const focus =
 
 const sectionLabel = "font-display text-2xl italic leading-none text-skin-body";
 
-const contents = [
-  { href: "#cerita", number: "01", label: "Cerita" },
-  { href: "#prinsip", number: "02", label: "Prinsip" },
-  { href: "#proses", number: "03", label: "Proses" },
-  { href: "#tim", number: "04", label: "Tim" },
-];
-
-const values = [
-  {
-    title: "Komposisi ditulis apa adanya",
-    body: "Setiap halaman produk memuat bahan utama, komposisi, dan cara pakai. Tidak ada bahan yang disembunyikan di balik istilah pemasaran.",
-  },
-  {
-    title: "Rutinitas sesederhana mungkin",
-    body: "Kami mulai dari pembersih, pelembap, dan tabir surya. Produk tambahan hanya masuk bila ada alasan yang bisa dijelaskan.",
-  },
-  {
-    title: "Kemasan yang tidak dibuang percuma",
-    body: "Botol kaca dan wadah isi ulang dipilih agar bisa dipakai lagi. Klaim lingkungan di situs ini masih contoh dan belum diaudit pihak ketiga.",
-  },
-];
-
-const steps = [
-  {
-    step: "01",
-    title: "Mulai dari kebutuhan harian",
-    body: "Brief formulasi dibuat dari pertanyaan yang paling sering muncul di formulir kontak: kulit kering, kulit berminyak, dan rutinitas pemula.",
-  },
-  {
-    step: "02",
-    title: "Pilih bahan yang bisa dijelaskan",
-    body: "Setiap bahan punya alasan pemakaian dan kadar yang dicantumkan. Bila alasannya lemah, bahan itu tidak dipakai.",
-  },
-  {
-    step: "03",
-    title: "Uji tekstur dan cara pakai",
-    body: "Uji pemakaian di tim demo menilai tekstur, aroma, dan kemudahan mengikuti urutan pemakaian, bukan janji hasil medis.",
-  },
-  {
-    step: "04",
-    title: "Tulis petunjuk yang bisa diikuti",
-    body: "Label dan halaman produk memakai kalimat sederhana: berapa banyak, kapan, dan setelah produk apa.",
-  },
-];
-
-const mission = [
-  "Menulis komposisi dan kadar bahan utama di setiap halaman produk.",
-  "Menyusun urutan pemakaian yang bisa diikuti pemula tanpa istilah rumit.",
-  "Membuka jalur tanya lewat formulir konsultasi umum, dengan batas yang jelas.",
-  "Memakai kemasan yang bisa dipakai ulang selama biayanya masuk akal.",
-];
-
-const team = [
-  {
-    name: "Alya Prameswari",
-    role: "Pendiri dan penulis formulasi",
-    bio: "Latar contoh: kimia kosmetik dan penulisan komposisi. Menulis setiap daftar bahan yang tayang di katalog demo.",
-  },
-  {
-    name: "Bimo Hartono",
-    role: "Kepala produksi",
-    bio: "Latar contoh: produksi kosmetik skala kecil. Mengurus batch, kemasan isi ulang, dan catatan produksi.",
-  },
-  {
-    name: "Citra Larasati",
-    role: "Edukasi pelanggan",
-    bio: "Latar contoh: apoteker dan edukasi perawatan kulit. Menyusun panduan pemakaian dan jawaban konsultasi umum.",
-  },
-];
-
 const initials = (name: string) =>
   name
     .split(" ")
@@ -93,7 +24,16 @@ const initials = (name: string) =>
     .map((part) => part[0])
     .join("");
 
-export default function TentangPage() {
+export default async function TentangPage() {
+  const content = await getContent();
+  const aboutCopy = rowsOf(content, "aboutCopy");
+  const t = (key: string) => copyOf(aboutCopy, key);
+  const contents = rowsOf(content, "aboutIndex").filter((row) => row.label && row.href);
+  const values = rowsOf(content, "aboutValues").filter((row) => row.title);
+  const steps = rowsOf(content, "aboutSteps").filter((row) => row.title);
+  const mission = rowsOf(content, "aboutMission").filter((row) => row.body);
+  const team = rowsOf(content, "aboutTeam").filter((row) => row.title);
+
   return (
     <div className="flex min-h-screen flex-col bg-skin-cream font-sans text-skin-ink">
       <SiteHeader />
@@ -131,9 +71,7 @@ export default function TentangPage() {
                   <span className="italic">NaturaSkin.</span>
                 </h1>
                 <p className="mt-9 max-w-xl border-l-2 border-skin-olive pl-5 text-lg leading-relaxed text-skin-body sm:text-xl">
-                  NaturaSkin adalah perusahaan profil dan katalog demo. Kami menulis bahan,
-                  ukuran, dan cara pakai secara terbuka, lalu membiarkan pembaca memutuskan
-                  sendiri produk yang masuk rutinitasnya.
+                  {t("intro")}
                 </p>
               </div>
 
@@ -172,7 +110,7 @@ export default function TentangPage() {
 
           <nav aria-label="Isi halaman" className="border-t border-skin-line">
             <ol className="grid grid-cols-2 lg:grid-cols-4">
-              {contents.map((item) => (
+              {contents.map((item, index) => (
                 <li
                   key={item.href}
                   className="border-r border-b border-skin-line lg:border-b-0"
@@ -182,7 +120,7 @@ export default function TentangPage() {
                     className={`flex min-h-16 items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-skin-shell ${focus}`}
                   >
                     <span className="font-display text-lg italic text-skin-muted">
-                      {item.number}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-sm font-medium text-skin-ink">{item.label}</span>
                   </Link>
@@ -204,7 +142,7 @@ export default function TentangPage() {
                 id="cerita-judul"
                 className="mt-4 max-w-md font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl"
               >
-                Bermula dari daftar bahan yang sulit dibaca.
+                {t("storyTitle")}
               </h2>
 
               <figure className="mt-10 max-w-[280px]">
@@ -224,28 +162,16 @@ export default function TentangPage() {
 
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="font-display text-2xl leading-snug text-skin-olive first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[5rem] first-letter:leading-[0.72] sm:text-3xl">
-                Cerita demo ini dimulai dari satu keluhan sederhana: daftar bahan di kemasan
-                terlalu kecil, terlalu panjang, dan terlalu banyak singkatan. Pembeli akhirnya
-                menebak-nebak sendiri produk mana yang cocok.
+                {t("storyLead")}
               </p>
 
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-skin-body sm:text-base">
-                <p>
-                  NaturaSkin mengambil arah sebaliknya. Komposisi ditulis utuh, kadar utama
-                  dicantumkan, dan setiap produk punya halaman cara pakai sendiri. Bahasa
-                  pemasaran dibuat seminimal mungkin agar informasi yang tersisa bisa diperiksa.
-                </p>
-                <p>
-                  Sampai di sini, semuanya masih berupa situs contoh. Tidak ada pabrik, tim,
-                  atau produk nyata di balik nama NaturaSkin. Ganti seluruh isi halaman ini
-                  dengan profil perusahaan yang sebenarnya sebelum dipakai publik.
-                </p>
+                <p>{t("storyBody1")}</p>
+                <p>{t("storyBody2")}</p>
               </div>
 
               <p className="mt-8 border-t border-skin-line pt-4 text-xs leading-relaxed text-skin-muted">
-                Nama, tokoh, angka, dan foto di halaman ini adalah data contoh untuk
-                memperlihatkan bentuk situs. Tidak ada sertifikasi, izin edar, atau hasil uji
-                nyata di baliknya.
+                {t("storyNote")}
               </p>
             </div>
           </div>
@@ -262,13 +188,10 @@ export default function TentangPage() {
                 id="prinsip-judul"
                 className="font-display text-4xl leading-[0.98] sm:text-5xl lg:col-span-8 lg:text-6xl"
               >
-                Tiga hal yang
-                <br />
-                <span className="italic">tidak kami tawar.</span>
+                {t("valuesTitle")}
               </h2>
               <p className="max-w-sm text-sm leading-relaxed text-skin-cream/70 lg:col-span-3 lg:col-start-10">
-                Prinsip ini yang kami pakai untuk memutuskan produk mana yang dibuat dan
-                kalimat mana yang tidak perlu dimuat.
+                {t("valuesLead")}
               </p>
             </div>
 
@@ -301,11 +224,10 @@ export default function TentangPage() {
                 id="visi-judul"
                 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.02] text-skin-olive"
               >
-                Perawatan kulit yang bisa dipahami sebelum dibeli.
+                {t("visionTitle")}
               </h2>
               <p className="mt-6 max-w-xl text-sm leading-relaxed text-skin-body sm:text-base">
-                Kami ingin informasi produk yang lengkap menjadi standar, bukan keunggulan.
-                Pembeli tidak perlu menebak isi kemasan atau cara pakai.
+                {t("visionBody")}
               </p>
             </div>
 
@@ -317,13 +239,13 @@ export default function TentangPage() {
               <ol className="mt-6">
                 {mission.map((item, index) => (
                   <li
-                    key={item}
+                    key={item.body}
                     className="grid grid-cols-[2.25rem_1fr] gap-3 border-t border-skin-line py-4 text-sm leading-relaxed text-skin-body"
                   >
                     <span className="font-display text-lg italic text-skin-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span>{item}</span>
+                    <span>{item.body}</span>
                   </li>
                 ))}
               </ol>
@@ -359,22 +281,21 @@ export default function TentangPage() {
                 id="proses-judul"
                 className="mt-4 font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl"
               >
-                Dari brief sampai petunjuk pakai.
+                {t("processTitle")}
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-skin-body">
-                Alur di bawah menggambarkan proses yang ingin kami tampilkan. Angka dan
-                tahapan adalah contoh, bukan catatan produksi nyata.
+                {t("processIntro")}
               </p>
             </div>
 
             <ol className="lg:col-span-7 lg:col-start-6">
-              {steps.map((step) => (
+              {steps.map((step, index) => (
                 <li
-                  key={step.step}
+                  key={step.title}
                   className="group grid gap-3 border-t border-skin-line py-6 sm:grid-cols-[4rem_1fr] sm:gap-6 lg:py-8"
                 >
                   <span className="font-display text-2xl italic text-skin-muted transition-colors group-hover:text-skin-olive">
-                    {step.step}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <h3 className="font-display text-2xl leading-snug text-skin-ink">
@@ -403,15 +324,14 @@ export default function TentangPage() {
                 </h2>
               </div>
               <p className="max-w-sm border-l border-skin-line pl-4 text-xs leading-relaxed text-skin-body lg:col-span-4 lg:col-start-9">
-                Nama, peran, dan latar belakang di bawah adalah profil contoh. Ganti dengan tim
-                nyata sebelum situs dipakai publik.
+                {t("teamNote")}
               </p>
             </div>
 
             <ol className="mt-12 border-b border-skin-line">
               {team.map((person, index) => (
                 <li
-                  key={person.name}
+                  key={person.title}
                   className="group border-t border-skin-line transition-colors hover:bg-skin-shell"
                 >
                   <div className="grid gap-5 px-2 py-7 sm:px-4 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.2fr)_4rem] md:items-start md:gap-8">
@@ -420,19 +340,19 @@ export default function TentangPage() {
                     </span>
                     <div>
                       <h3 className="font-display text-3xl leading-none text-skin-olive">
-                        {person.name}
+                        {person.title}
                       </h3>
                       <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-skin-muted">
-                        {person.role}
+                        {person.label}
                       </p>
                     </div>
-                    <p className="text-sm leading-relaxed text-skin-body">{person.bio}</p>
+                    <p className="text-sm leading-relaxed text-skin-body">{person.body}</p>
                     <div className="md:justify-self-end">
                       <span
                         aria-hidden="true"
                         className="flex size-14 items-center justify-center border border-skin-line bg-skin-cream font-display text-xl text-skin-olive"
                       >
-                        {initials(person.name)}
+                        {initials(person.title)}
                       </span>
                     </div>
                   </div>
@@ -447,10 +367,10 @@ export default function TentangPage() {
             <div>
               <p className={sectionLabel}>Lanjut</p>
               <h2 className="mt-4 font-display text-4xl leading-[1.04] text-skin-olive sm:text-5xl">
-                Kenali produknya dulu.
+                {t("ctaTitle")}
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-skin-body">
-                Baca komposisi dan cara pakai, lalu tulis pertanyaan yang masih tersisa.
+                {t("ctaBody")}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -471,8 +391,7 @@ export default function TentangPage() {
         </section>
 
         <p className="mx-auto max-w-7xl px-4 pb-12 text-xs leading-relaxed text-skin-muted sm:px-6">
-          Halaman ini bagian dari situs demo NaturaSkin. Profil, cerita, tim, dan klaim di
-          dalamnya adalah data contoh, bukan pernyataan perusahaan nyata.
+          {t("footnote")}
         </p>
       </main>
 

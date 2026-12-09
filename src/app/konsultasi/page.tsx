@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { getContent, rowsOf } from "@/lib/content";
 import ConsultationForm from "./consultation-form";
 
 export const metadata: Metadata = {
@@ -21,14 +22,19 @@ const focusLight =
 const note =
   "border border-skin-line bg-skin-shell shadow-[0_30px_80px_-50px_rgba(32,42,24,0.55)]";
 
-const helps = [
-  "Jenis kulit saat ini dan perubahannya akhir-akhir ini.",
-  "Keluhan utama: jerawat, kusam, kekeringan, atau kemerahan.",
-  "Produk yang sudah dipakai, dari pembersih sampai tabir surya.",
-  "Reaksi yang pernah muncul setelah memakai produk tertentu.",
-];
+export default async function KonsultasiPage() {
+  const content = await getContent();
+  const skinTypes = rowsOf(content, "consultSkinTypes")
+    .map((row) => row.title)
+    .filter(Boolean);
+  const concerns = rowsOf(content, "consultConcerns")
+    .map((row) => row.title)
+    .filter(Boolean);
+  const helps = rowsOf(content, "consultHelps")
+    .map((row) => row.body)
+    .filter(Boolean);
+  const links = rowsOf(content, "consultLinks").filter((row) => row.label && row.href);
 
-export default function KonsultasiPage() {
   return (
     <div className="flex min-h-screen flex-col bg-skin-cream font-sans text-skin-ink">
       <SiteHeader />
@@ -194,7 +200,7 @@ export default function KonsultasiPage() {
                   Isi data yang kamu nyaman membagikannya. Jawaban masuk ke dashboard situs demo.
                 </p>
 
-                <ConsultationForm />
+                <ConsultationForm skinTypes={skinTypes} concerns={concerns} />
               </section>
 
               <p className="mt-5 max-w-2xl px-1 text-xs leading-relaxed text-skin-muted">
@@ -219,11 +225,7 @@ export default function KonsultasiPage() {
 
               <nav aria-label="Bacaan sebelum konsultasi">
                 <ul className="divide-y divide-skin-olive/20 border-y border-skin-olive/20">
-                  {[
-                    { href: "/produk", label: "Lihat semua produk", detail: "Bahan, nomor izin, cara pakai" },
-                    { href: "/panduan", label: "Baca panduan pagi dan malam", detail: "Urutan produk dari tekstur paling ringan" },
-                    { href: "/kontak", label: "Kirim pertanyaan lain", detail: "Stok, pesanan, atau kerja sama" },
-                  ].map((link) => (
+                  {links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
@@ -233,7 +235,7 @@ export default function KonsultasiPage() {
                           <span className="block text-base font-medium text-skin-olive transition-colors group-hover:text-skin-olive-deep">
                             {link.label}
                           </span>
-                          <span className="mt-1 block text-sm text-skin-body">{link.detail}</span>
+                          <span className="mt-1 block text-sm text-skin-body">{link.body}</span>
                         </span>
                         <svg
                           viewBox="0 0 24 24"

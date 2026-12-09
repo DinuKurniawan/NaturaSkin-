@@ -688,18 +688,6 @@ export type ProductCreatetextureUrlsInput = {
   set: string[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumStockStatusFieldUpdateOperationsInput = {
   set?: $Enums.StockStatus
 }

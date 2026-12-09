@@ -1,6 +1,6 @@
 "use server";
 
-import { SKIN_CONCERNS, SKIN_TYPES } from "@/lib/consultation-options";
+import { getContent, rowsOf } from "@/lib/content";
 import { getPrisma } from "@/lib/prisma";
 
 export type ConsultationState = { error?: string; success?: boolean };
@@ -33,10 +33,14 @@ export async function sendConsultation(
   if (phone && (phone.length < 6 || phone.length > MAX_PHONE)) {
     return { error: "Nomor telepon 6 sampai 30 karakter, atau kosongkan." };
   }
-  if (!SKIN_TYPES.includes(skinType as (typeof SKIN_TYPES)[number])) {
+  const content = await getContent();
+  const skinTypes = rowsOf(content, "consultSkinTypes").map((row) => row.title);
+  const concerns = rowsOf(content, "consultConcerns").map((row) => row.title);
+
+  if (!skinTypes.includes(skinType)) {
     return { error: "Pilih jenis kulit." };
   }
-  if (!SKIN_CONCERNS.includes(concern as (typeof SKIN_CONCERNS)[number])) {
+  if (!concerns.includes(concern)) {
     return { error: "Pilih keluhan utama." };
   }
   if (message.length < 10) return { error: "Ceritakan kondisi kulit minimal 10 karakter." };

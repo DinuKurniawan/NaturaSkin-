@@ -11,6 +11,7 @@
 export type * from './models/User'
 export type * from './models/Setting'
 export type * from './models/Category'
+export type * from './models/ContentEntry'
 export type * from './models/SkinConcern'
 export type * from './models/Product'
 export type * from './models/Bundle'

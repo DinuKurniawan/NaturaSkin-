@@ -2,12 +2,20 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hash } from "bcryptjs";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { CONTENT_DEFAULTS } from "../src/lib/content-config";
 
 const PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_MAX_LENGTH = 72;
 
 const CATEGORIES = ["Pembersih", "Serum", "Pelembap", "Tabir Surya"];
 const CONCERNS = ["Acne", "Brightening", "Anti-Aging", "Basic Care"];
+
+const CATEGORY_IMAGES: Record<string, string> = {
+  Pembersih: "/images/stock/cat-cleanser.jpg",
+  Serum: "/images/stock/cat-serum.jpg",
+  Pelembap: "/images/stock/cat-moisturizer.jpg",
+  "Tabir Surya": "/images/stock/cat-suncare.jpg",
+};
 
 type DemoProduct = {
   name: string;
@@ -379,6 +387,13 @@ async function seedDemo(prisma: PrismaClient) {
       create: { name },
     });
     categories.set(name, category.id);
+    const imageUrl = CATEGORY_IMAGES[name];
+    if (imageUrl) {
+      await prisma.category.updateMany({
+        where: { name, imageUrl: null },
+        data: { imageUrl },
+      });
+    }
   }
 
   for (const name of CONCERNS) {
@@ -481,6 +496,10 @@ async function seedDemo(prisma: PrismaClient) {
     await prisma.article.createMany({
       data: ARTICLES.map((item) => ({ ...item, published: true })),
     });
+  }
+
+  if ((await prisma.contentEntry.count()) === 0) {
+    await prisma.contentEntry.createMany({ data: CONTENT_DEFAULTS });
   }
 }
 

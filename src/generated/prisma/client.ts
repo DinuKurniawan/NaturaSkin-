@@ -57,6 +57,12 @@ export type Setting = Prisma.SettingModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model ContentEntry
+ * Konten halaman publik yang bisa diubah dari dashboard: hero, navigasi,
+ * profil perusahaan, opsi konsultasi, dan teks pendukung.
+ */
+export type ContentEntry = Prisma.ContentEntryModel
+/**
  * Model SkinConcern
  * 
  */

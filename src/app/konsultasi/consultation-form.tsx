@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { SKIN_CONCERNS, SKIN_TYPES } from "@/lib/consultation-options";
 import { sendConsultation, type ConsultationState } from "./actions";
 
 const field =
@@ -36,7 +35,13 @@ function SubmitButton() {
   );
 }
 
-export default function ConsultationForm() {
+export default function ConsultationForm({
+  skinTypes,
+  concerns,
+}: {
+  skinTypes: string[];
+  concerns: string[];
+}) {
   const [state, formAction] = useActionState<ConsultationState, FormData>(
     sendConsultation,
     {},
@@ -142,7 +147,7 @@ export default function ConsultationForm() {
               <option value="" disabled>
                 Pilih jenis kulit
               </option>
-              {SKIN_TYPES.map((type) => (
+              {skinTypes.map((type) => (
                 <option key={type} value={type}>
                   {type}
                 </option>
@@ -159,7 +164,7 @@ export default function ConsultationForm() {
               <option value="" disabled>
                 Pilih keluhan
               </option>
-              {SKIN_CONCERNS.map((concern) => (
+              {concerns.map((concern) => (
                 <option key={concern} value={concern}>
                   {concern}
                 </option>

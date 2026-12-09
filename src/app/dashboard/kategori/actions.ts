@@ -46,6 +46,24 @@ export async function deleteCategory(id: string) {
   redirect("/dashboard/kategori");
 }
 
+export async function updateCategoryImage(formData: FormData) {
+  await requireRole("super_admin", "admin_katalog");
+
+  const id = String(formData.get("id") ?? "").trim();
+  const imageUrl = String(formData.get("imageUrl") ?? "").trim();
+  if (!id) redirect("/dashboard/kategori");
+  if (imageUrl && (!imageUrl.startsWith("/") || imageUrl.length > 300)) {
+    redirect("/dashboard/kategori?error=foto");
+  }
+
+  await getPrisma().category.update({
+    where: { id },
+    data: { imageUrl: imageUrl || null },
+  });
+  invalidateCatalog();
+  redirect("/dashboard/kategori");
+}
+
 export async function createConcern(
   _prev: FormState,
   formData: FormData,

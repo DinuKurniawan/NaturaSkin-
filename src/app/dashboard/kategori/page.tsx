@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ConfirmSubmit from "@/app/dashboard/confirm-submit";
 import { requireRole } from "@/lib/auth-guard";
-import { CATEGORY_PHOTOS } from "@/lib/category-photos";
 import { getPrisma } from "@/lib/prisma";
-import { createCategory, createConcern, deleteCategory, deleteConcern } from "./actions";
+import {
+  createCategory,
+  createConcern,
+  deleteCategory,
+  deleteConcern,
+  updateCategoryImage,
+} from "./actions";
 import NameForm from "./name-form";
 
 export const metadata: Metadata = {
@@ -26,6 +31,7 @@ const errorText: Record<string, string> = {
     "Kategori masih dipakai produk. Pindahkan produknya dulu sebelum menghapus.",
   "concern-dipakai":
     "Skin concern masih dipakai produk. Lepaskan concern itu dari produk dulu sebelum menghapus.",
+  foto: "URL foto harus diawali garis miring, misalnya /images/stock/cat-serum.jpg.",
 };
 
 function TrashIcon() {
@@ -84,6 +90,7 @@ export default async function KategoriPage({
       select: {
         id: true,
         name: true,
+        imageUrl: true,
         _count: { select: { products: true } },
       },
     }),
@@ -169,7 +176,7 @@ export default async function KategoriPage({
           )}
 
           {categories.map((category, index) => {
-            const photo = CATEGORY_PHOTOS[category.name];
+            const photo = category.imageUrl;
             const canDelete = category._count.products === 0;
 
             return (
@@ -181,14 +188,13 @@ export default async function KategoriPage({
                 <figure className={pinCard}>
                   {photo ? (
                     <>
-                      <div className="relative overflow-hidden rounded-[18px] bg-dash-canvas">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-dash-canvas">
                         <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          width={photo.width}
-                          height={photo.height}
+                          src={photo}
+                          alt={`Foto kategori ${category.name}`}
+                          fill
                           sizes={pinSizes}
-                          className="block h-auto w-full"
+                          className="object-cover"
                         />
                         {canDelete && (
                           <div className="absolute right-3 top-3 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100">
@@ -253,6 +259,26 @@ export default async function KategoriPage({
                     </div>
                   )}
                 </figure>
+
+                <form
+                  action={updateCategoryImage}
+                  className="mt-2 flex gap-2 px-2"
+                >
+                  <input type="hidden" name="id" value={category.id} />
+                  <input
+                    name="imageUrl"
+                    defaultValue={category.imageUrl ?? ""}
+                    placeholder="/images/stock/cat-serum.jpg"
+                    aria-label={`URL foto kategori ${category.name}`}
+                    className="h-9 min-w-0 flex-1 rounded-full border border-dash-border bg-white px-3 text-xs text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20"
+                  />
+                  <button
+                    type="submit"
+                    className="flex h-9 shrink-0 items-center rounded-full border border-dash-teal-600/30 px-3 text-xs font-medium text-dash-teal-700 transition-colors hover:bg-dash-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+                  >
+                    Foto
+                  </button>
+                </form>
               </li>
             );
           })}

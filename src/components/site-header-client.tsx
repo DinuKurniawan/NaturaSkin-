@@ -6,15 +6,6 @@ import BrandMark from "@/components/brand-mark";
 import type { OfficialStoreLink } from "@/lib/store-links";
 import { PLATFORM_LABELS } from "@/lib/store-platforms";
 
-const links = [
-  { href: "/produk", label: "Produk" },
-  { href: "/paket", label: "Paket" },
-  { href: "/panduan", label: "Panduan" },
-  { href: "/testimoni", label: "Testimoni" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/konsultasi", label: "Konsultasi" },
-];
-
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive";
 
@@ -23,9 +14,11 @@ const storeLinkClass = `flex min-h-11 items-center justify-between gap-3 rounded
 export default function SiteHeaderClient({
   storeLinks,
   whatsapp,
+  links,
 }: {
   storeLinks: OfficialStoreLink[];
   whatsapp: string;
+  links: { href: string; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
   const [storeOpen, setStoreOpen] = useState(false);
@@ -227,7 +220,7 @@ export default function SiteHeaderClient({
             className="absolute inset-x-0 top-full border-b border-skin-line bg-skin-shell shadow-sm lg:hidden"
           >
             <nav aria-label="Navigasi seluler" className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
-              {[...links, { href: "/kontak", label: "Kontak" }].map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

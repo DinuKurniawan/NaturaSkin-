@@ -31,6 +31,7 @@ SEO: setiap halaman publik punya metadata sendiri, `/sitemap.xml` memuat halaman
 - Setiap menu punya skeleton pemuatan dan batas galat dengan tombol Coba lagi.
 - Produk: tambah, ubah, hapus, stok, kategori, skin concern, bahan, cara pakai, nomor BPOM dan halal, serta tekstur.
 - Kategori, testimoni (terbit dan terhubung ke produk), media, paket bundling (`HEMAT` atau `STARTER_KIT`), dan skin guide.
+- Konten: hero beranda, navigasi header dan footer, promo, teks halaman tentang, foto kategori, foto testimoni, serta opsi konsultasi. Semua tersimpan di database dan langsung dipakai halaman publik.
 - Media: logo opsional bisa diganti atau dihapus.
 - Skin guide: tulis panduan atau artikel, atur slug, unggah gambar sampul, simpan sebagai draft, lalu terbitkan. Daftar tulisan dipaginasi 6 per halaman.
 - Toko: tautan Shopee, Tokopedia, TikTok Shop, dan WhatsApp, global atau per produk, dengan foto sampul opsional per tautan.
@@ -44,7 +45,7 @@ Peran yang tersedia:
 | --- | --- |
 | `super_admin` | Semua menu, termasuk pengaturan dan akun admin |
 | `admin_katalog` | Produk, kategori, paket bundling, tautan toko, pesan, dan konsultasi |
-| `content_writer` | Testimoni, media, dan skin guide |
+| `content_writer` | Testimoni, media, skin guide, dan konten halaman publik |
 
 ## Stack
 

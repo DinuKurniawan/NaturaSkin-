@@ -12,6 +12,7 @@ import {
   getRelatedArticles,
 } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
+import { getContent, rowsOf } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -48,18 +49,16 @@ export const instant = false;
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-skin-olive";
 
-const sideLinks = [
-  { href: "/produk", label: "Lihat katalog produk" },
-  { href: "/paket", label: "Mulai dari paket" },
-  { href: "/kontak", label: "Tanya lewat kontak" },
-];
-
 export default async function ArtikelPage({ params }: Params) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
-  const related = await getRelatedArticles(article.slug, article.kind);
+  const [related, content] = await Promise.all([
+    getRelatedArticles(article.slug, article.kind),
+    getContent(),
+  ]);
+  const sideLinks = rowsOf(content, "guideSideLinks").filter((row) => row.label && row.href);
   const publishedDate = formatDate(article.createdAt);
   const updatedDate = formatDate(article.updatedAt);
   const dateLine =

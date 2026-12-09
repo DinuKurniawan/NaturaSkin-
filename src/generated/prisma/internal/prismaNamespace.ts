@@ -400,6 +400,7 @@ export const ModelName = {
   User: 'User',
   Setting: 'Setting',
   Category: 'Category',
+  ContentEntry: 'ContentEntry',
   SkinConcern: 'SkinConcern',
   Product: 'Product',
   Bundle: 'Bundle',
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "setting" | "category" | "skinConcern" | "product" | "bundle" | "storeLink" | "contactMessage" | "consultation" | "pageView" | "productEvent" | "testimonial" | "article" | "mediaMention"
+    modelProps: "user" | "setting" | "category" | "contentEntry" | "skinConcern" | "product" | "bundle" | "storeLink" | "contactMessage" | "consultation" | "pageView" | "productEvent" | "testimonial" | "article" | "mediaMention"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -649,6 +650,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CategoryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ContentEntry: {
+      payload: Prisma.$ContentEntryPayload<ExtArgs>
+      fields: Prisma.ContentEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContentEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContentEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.ContentEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContentEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        findMany: {
+          args: Prisma.ContentEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>[]
+        }
+        create: {
+          args: Prisma.ContentEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        createMany: {
+          args: Prisma.ContentEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContentEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.ContentEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        update: {
+          args: Prisma.ContentEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContentEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContentEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContentEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContentEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContentEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.ContentEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContentEntry>
+        }
+        groupBy: {
+          args: Prisma.ContentEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContentEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContentEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContentEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -1530,10 +1605,30 @@ export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeo
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  imageUrl: 'imageUrl',
   createdAt: 'createdAt'
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ContentEntryScalarFieldEnum = {
+  id: 'id',
+  section: 'section',
+  position: 'position',
+  label: 'label',
+  title: 'title',
+  body: 'body',
+  href: 'href',
+  action: 'action',
+  imageUrl: 'imageUrl',
+  alt: 'alt',
+  width: 'width',
+  height: 'height',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContentEntryScalarFieldEnum = (typeof ContentEntryScalarFieldEnum)[keyof typeof ContentEntryScalarFieldEnum]
 
 
 export const SkinConcernScalarFieldEnum = {
@@ -2020,6 +2115,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   setting?: Prisma.SettingOmit
   category?: Prisma.CategoryOmit
+  contentEntry?: Prisma.ContentEntryOmit
   skinConcern?: Prisma.SkinConcernOmit
   product?: Prisma.ProductOmit
   bundle?: Prisma.BundleOmit

@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { getContent, rowsOf } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import {
   getTestimonialShowcase,
@@ -30,36 +31,13 @@ const mediaLabels: Record<string, string> = {
   AWARD: "Penghargaan",
 };
 
-const PHOTOS = [
-  {
-    src: "/images/stock/lifestyle-marble.jpg",
-    width: 1200,
-    height: 1800,
-    alt: "Dua botol serum dan spatula di atas meja marmer",
-    caption: "Meja rias, pagi",
-  },
-  {
-    src: "/images/stock/cat-serum.jpg",
-    width: 1200,
-    height: 901,
-    alt: "Botol serum dan jar krim di atas kain linen",
-    caption: "Kemasan yang dipajang",
-  },
-  {
-    src: "/images/stock/slide-02.jpg",
-    width: 1200,
-    height: 1598,
-    alt: "Botol serum dengan pipet di atas meja putih",
-    caption: "Rutinitas malam",
-  },
-  {
-    src: "/images/stock/promo-wide.jpg",
-    width: 1600,
-    height: 1067,
-    alt: "Botol kemasan amber di atas nampan kayu",
-    caption: "Detail bahan",
-  },
-];
+type BoardPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+};
 
 function Stars({ rating }: { rating: number | null }) {
   if (!rating) return null;
@@ -121,7 +99,7 @@ function QuotePin({ item, tint }: { item: PublicTestimonial; tint: "shell" | "sa
   );
 }
 
-function PhotoPin({ photo }: { photo: (typeof PHOTOS)[number] }) {
+function PhotoPin({ photo }: { photo: BoardPhoto }) {
   return (
     <figure className="rounded-[26px] bg-skin-shell p-3 shadow-[0_1px_2px_rgb(32_42_24_/_0.06)] ring-1 ring-skin-olive/10">
       <Image
@@ -191,7 +169,20 @@ function CreatorPin({ item, dark }: { item: PublicMediaMention; dark: boolean })
 }
 
 export default async function TestimoniPage() {
-  const { testimonials, media, failed } = await getTestimonialShowcase();
+  const [{ testimonials, media, failed }, content] = await Promise.all([
+    getTestimonialShowcase(),
+    getContent(),
+  ]);
+
+  const photoPins: BoardPhoto[] = rowsOf(content, "testimonialPhotos")
+    .filter((row) => row.imageUrl && row.width > 0 && row.height > 0)
+    .map((row) => ({
+      src: row.imageUrl,
+      alt: row.alt || row.label,
+      width: row.width,
+      height: row.height,
+      caption: row.label,
+    }));
 
   const photos = testimonials.filter(
     (item) => item.beforeUrl && item.afterUrl,
@@ -212,7 +203,7 @@ export default async function TestimoniPage() {
     board.push(
       <QuotePin key={`quote-${item.id}`} item={item} tint={index % 3 === 1 ? "sage" : "shell"} />,
     );
-    const photo = PHOTOS[index];
+    const photo = photoPins[index];
     if (photo) board.push(<PhotoPin key={`photo-${photo.src}`} photo={photo} />);
     const creator = influencers[index];
     if (creator) {
@@ -228,7 +219,7 @@ export default async function TestimoniPage() {
     );
   });
 
-  PHOTOS.slice(testimonials.length).forEach((photo) => {
+  photoPins.slice(testimonials.length).forEach((photo) => {
     board.push(<PhotoPin key={`photo-${photo.src}`} photo={photo} />);
   });
 
