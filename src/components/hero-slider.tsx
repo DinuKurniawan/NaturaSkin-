@@ -106,28 +106,20 @@ export default function HeroSlider() {
           </div>
 
           <div className="relative aspect-[7/5] w-full overflow-hidden rounded-2xl bg-skin-olive shadow-2xl ring-1 ring-skin-cream/15">
-            {slides.map((slide, i) => {
-              const active = i === index;
-              return (
-                <div
+            {slides.map((slide, i) =>
+              i === index ? (
+                <Image
                   key={slide.image}
-                  aria-hidden={!active}
-                  className={`absolute inset-0 transition-opacity duration-300 ${
-                    active ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    fill
-                    preload={i === 0}
-                    fetchPriority={i === 0 ? "high" : undefined}
-                    sizes="(min-width: 1280px) 680px, (min-width: 1024px) 54vw, 100vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              );
-            })}
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  preload={i === 0}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  sizes="(min-width: 1280px) 680px, (min-width: 1024px) 54vw, 100vw"
+                  className="skin-fade object-cover object-center"
+                />
+              ) : null,
+            )}
           </div>
         </div>
 
@@ -140,7 +132,7 @@ export default function HeroSlider() {
                 type="button"
                 onClick={() => go(i)}
                 aria-current={active}
-                className={`group flex flex-col items-start border-t-2 pt-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-cream ${
+                className={`group flex flex-col items-start border-t-2 pt-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-cream ${
                   active
                     ? "border-skin-cream text-skin-cream"
                     : "border-transparent text-skin-cream/55 hover:border-skin-cream/40 hover:text-skin-cream/85"

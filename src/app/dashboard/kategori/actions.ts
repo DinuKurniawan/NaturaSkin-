@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth-guard";
+import { invalidateCatalog } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
 
 export type FormState = { error?: string };
@@ -29,6 +30,7 @@ export async function createCategory(
   if (existing) return { error: "Kategori itu sudah ada." };
 
   await prisma.category.create({ data: { name: parsed.name } });
+  invalidateCatalog();
   redirect("/dashboard/kategori");
 }
 
@@ -40,6 +42,7 @@ export async function deleteCategory(id: string) {
   if (used > 0) redirect("/dashboard/kategori?error=kategori-dipakai");
 
   await prisma.category.delete({ where: { id } });
+  invalidateCatalog();
   redirect("/dashboard/kategori");
 }
 
@@ -57,6 +60,7 @@ export async function createConcern(
   if (existing) return { error: "Skin concern itu sudah ada." };
 
   await prisma.skinConcern.create({ data: { name: parsed.name } });
+  invalidateCatalog();
   redirect("/dashboard/kategori");
 }
 
@@ -68,5 +72,6 @@ export async function deleteConcern(id: string) {
   if (used > 0) redirect("/dashboard/kategori?error=concern-dipakai");
 
   await prisma.skinConcern.delete({ where: { id } });
+  invalidateCatalog();
   redirect("/dashboard/kategori");
 }

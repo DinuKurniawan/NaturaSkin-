@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import type { MediaKind } from "@/generated/prisma/client";
 import { requireRole } from "@/lib/auth-guard";
+import { invalidateCatalog } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
 import { deleteImage, saveImage } from "@/lib/upload";
 
@@ -86,6 +87,7 @@ export async function createMedia(
   if ("error" in logo) return logo;
 
   await getPrisma().mediaMention.create({ data: { ...parsed, logoUrl: logo.logoUrl } });
+  invalidateCatalog();
   redirect("/dashboard/media");
 }
 
@@ -115,6 +117,7 @@ export async function updateMedia(
   });
 
   if (logo.replaced) await deleteImage(logo.replaced);
+  invalidateCatalog();
   redirect("/dashboard/media");
 }
 
@@ -130,5 +133,6 @@ export async function deleteMedia(id: string) {
 
   await prisma.mediaMention.delete({ where: { id } });
   await deleteImage(media.logoUrl);
+  invalidateCatalog();
   redirect("/dashboard/media");
 }

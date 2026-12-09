@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     "Paket contoh NaturaSkin yang menyusun produk sesuai urutan pakai, lengkap dengan harga satuan, harga paket, dan selisihnya.",
 };
 
-// ponytail: halaman membaca database; rute tidak dijanjikan instan.
-export const instant = false;
-
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive";
 

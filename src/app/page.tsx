@@ -31,9 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ponytail: katalog dibaca langsung dari database; route diblokir sebentar alih-alih streaming.
-export const instant = false;
-
 const GUIDE_LINKS = [
   {
     title: "Komposisi dan nomor izin",

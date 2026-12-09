@@ -1,5 +1,14 @@
+import { cacheLife, cacheTag, updateTag } from "next/cache";
 import type { BundleKind, Prisma, StorePlatform } from "@/generated/prisma/client";
 import { getPrisma } from "@/lib/prisma";
+
+// Satu tag untuk seluruh data katalog/bundling. Semua aksi dashboard yang
+// mengubah salah satunya memanggil invalidateCatalog().
+const CATALOG_TAG = "catalog";
+
+export function invalidateCatalog() {
+  updateTag(CATALOG_TAG);
+}
 
 export type CatalogProduct = {
   id: string;
@@ -98,105 +107,120 @@ export type BundleList = {
   failed: boolean;
 };
 
+async function loadBundles(): Promise<PublicBundle[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+
+  const rows = await getPrisma().bundle.findMany({
+    orderBy: { createdAt: "asc" },
+    include: {
+      products: {
+        orderBy: { name: "asc" },
+        select: { id: true, name: true, price: true, imageUrl: true, stock: true },
+      },
+    },
+  });
+
+  return rows
+    .filter((bundle) => bundle.products.length >= 2)
+    .map((bundle) => {
+      const total = bundle.products.reduce((sum, product) => sum + product.price, 0);
+      return {
+        id: bundle.id,
+        name: bundle.name,
+        description: bundle.description,
+        kind: bundle.kind,
+        price: bundle.price,
+        total,
+        savings: Math.max(0, total - bundle.price),
+        products: bundle.products,
+      };
+    });
+}
+
 export async function getBundles(): Promise<BundleList> {
   try {
-    const rows = await getPrisma().bundle.findMany({
-      orderBy: { createdAt: "asc" },
-      include: {
-        products: {
-          orderBy: { name: "asc" },
-          select: { id: true, name: true, price: true, imageUrl: true, stock: true },
-        },
-      },
-    });
-
-    return {
-      failed: false,
-      bundles: rows
-        .filter((bundle) => bundle.products.length >= 2)
-        .map((bundle) => {
-          const total = bundle.products.reduce((sum, product) => sum + product.price, 0);
-          return {
-            id: bundle.id,
-            name: bundle.name,
-            description: bundle.description,
-            kind: bundle.kind,
-            price: bundle.price,
-            total,
-            savings: Math.max(0, total - bundle.price),
-            products: bundle.products,
-          };
-        }),
-    };
+    // Kegagalan database sengaja dilempar dari dalam loadBundles agar tidak ikut
+    // tersimpan di cache; di sini baru diubah jadi hasil kosong.
+    return { bundles: await loadBundles(), failed: false };
   } catch {
     return { bundles: [], failed: true };
   }
 }
 
+async function loadCatalog(): Promise<Catalog> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+
+  const prisma = getPrisma();
+  const [products, testimonials, media] = await Promise.all([
+    prisma.product.findMany({
+      orderBy: { createdAt: "asc" },
+      take: 12,
+      include: {
+        category: { select: { name: true } },
+        concerns: { select: { name: true } },
+      },
+    }),
+    prisma.testimonial.findMany({
+      where: { published: true },
+      orderBy: { createdAt: "asc" },
+      take: 3,
+    }),
+    prisma.mediaMention.findMany({
+      where: { published: true },
+      orderBy: [{ year: "desc" }, { createdAt: "asc" }],
+      take: 5,
+    }),
+  ]);
+
+  const mapped: CatalogProduct[] = products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    description: product.description,
+    price: product.price,
+    imageUrl: product.imageUrl,
+    stock: product.stock,
+    category: product.category.name,
+    concerns: product.concerns.map((concern) => concern.name),
+  }));
+
+  const categories = new Map<string, CatalogCategory>();
+  for (const product of mapped) {
+    if (categories.has(product.category)) continue;
+    categories.set(product.category, {
+      id: product.category,
+      name: product.category,
+      imageUrl: product.imageUrl,
+    });
+  }
+
+  return {
+    categories: [...categories.values()],
+    products: mapped.slice(0, 8),
+    testimonials: testimonials.map((item) => ({
+      id: item.id,
+      name: item.name,
+      detail: item.detail,
+      quote: item.quote,
+      rating: item.rating,
+    })),
+    media: media.map((item) => ({
+      id: item.id,
+      outlet: item.outlet,
+      title: item.title,
+      kind: item.kind,
+      year: item.year,
+    })),
+    failed: false,
+  };
+}
+
 export async function getCatalog(): Promise<Catalog> {
   try {
-    const prisma = getPrisma();
-    const [products, testimonials, media] = await Promise.all([
-      prisma.product.findMany({
-        orderBy: { createdAt: "asc" },
-        take: 12,
-        include: {
-          category: { select: { name: true } },
-          concerns: { select: { name: true } },
-        },
-      }),
-      prisma.testimonial.findMany({
-        where: { published: true },
-        orderBy: { createdAt: "asc" },
-        take: 3,
-      }),
-      prisma.mediaMention.findMany({
-        where: { published: true },
-        orderBy: [{ year: "desc" }, { createdAt: "asc" }],
-        take: 5,
-      }),
-    ]);
-
-    const mapped: CatalogProduct[] = products.map((product) => ({
-      id: product.id,
-      name: product.name,
-      description: product.description,
-      price: product.price,
-      imageUrl: product.imageUrl,
-      stock: product.stock,
-      category: product.category.name,
-      concerns: product.concerns.map((concern) => concern.name),
-    }));
-
-    const categories = new Map<string, CatalogCategory>();
-    for (const product of mapped) {
-      if (categories.has(product.category)) continue;
-      categories.set(product.category, {
-        id: product.category,
-        name: product.category,
-        imageUrl: product.imageUrl,
-      });
-    }
-
-    return {
-      categories: [...categories.values()],
-      products: mapped.slice(0, 8),
-      testimonials: testimonials.map((item) => ({
-        id: item.id,
-        name: item.name,
-        detail: item.detail,
-        quote: item.quote,
-        rating: item.rating,
-      })),
-      media: media.map((item) => ({
-        id: item.id,
-        outlet: item.outlet,
-        title: item.title,
-        kind: item.kind,
-        year: item.year,
-      })),
-      failed: false,
-    };
+    return await loadCatalog();
   } catch {
     // Tanpa database halaman publik tetap tampil, hanya tanpa katalog.
     return EMPTY;

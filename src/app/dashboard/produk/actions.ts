@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth-guard";
+import { invalidateCatalog } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
 import { deleteImage, saveImage } from "@/lib/upload";
 
@@ -179,6 +180,7 @@ export async function createProduct(
       concerns: { connect: parsed.concernIds.map((id) => ({ id })) },
     },
   });
+  invalidateCatalog();
   redirect("/dashboard/produk");
 }
 
@@ -248,6 +250,7 @@ export async function updateProduct(
   const deletedTextures = current.textureUrls.filter((url) => removed.has(url));
   await Promise.all(deletedTextures.map((url) => deleteImage(url)));
 
+  invalidateCatalog();
   redirect("/dashboard/produk");
 }
 
@@ -264,5 +267,6 @@ export async function deleteProduct(id: string) {
   await prisma.product.delete({ where: { id } });
   await deleteImage(product.imageUrl);
   await Promise.all(product.textureUrls.map((url) => deleteImage(url)));
+  invalidateCatalog();
   redirect("/dashboard/produk");
 }

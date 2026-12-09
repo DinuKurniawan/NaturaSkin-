@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import type { BundleKind } from "@/generated/prisma/client";
 import { requireRole } from "@/lib/auth-guard";
+import { invalidateCatalog } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
 
 export type FormState = { error?: string };
@@ -79,6 +80,7 @@ export async function createBundle(
       products: { connect: parsed.productIds.map((id) => ({ id })) },
     },
   });
+  invalidateCatalog();
   redirect("/dashboard/bundling");
 }
 
@@ -106,6 +108,7 @@ export async function updateBundle(
       products: { set: parsed.productIds.map((productId) => ({ id: productId })) },
     },
   });
+  invalidateCatalog();
   redirect("/dashboard/bundling");
 }
 
@@ -117,5 +120,6 @@ export async function deleteBundle(id: string) {
   if (!bundle) redirect("/dashboard/bundling");
 
   await prisma.bundle.delete({ where: { id } });
+  invalidateCatalog();
   redirect("/dashboard/bundling");
 }

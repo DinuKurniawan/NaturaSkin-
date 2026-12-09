@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth-guard";
+import { invalidateCatalog } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
 import { deleteImage, saveImage } from "@/lib/upload";
 
@@ -94,6 +95,7 @@ export async function createTestimonial(
   await getPrisma().testimonial.create({
     data: { ...parsed, beforeUrl: photos.beforeUrl, afterUrl: photos.afterUrl },
   });
+  invalidateCatalog();
   redirect("/dashboard/testimoni");
 }
 
@@ -123,6 +125,7 @@ export async function updateTestimonial(
   });
 
   await Promise.all(photos.replaced.map((url) => deleteImage(url)));
+  invalidateCatalog();
   redirect("/dashboard/testimoni");
 }
 
@@ -140,5 +143,6 @@ export async function deleteTestimonial(id: string) {
   await Promise.all(
     [testimonial.beforeUrl, testimonial.afterUrl].map((url) => deleteImage(url)),
   );
+  invalidateCatalog();
   redirect("/dashboard/testimoni");
 }
