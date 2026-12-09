@@ -10,7 +10,7 @@ function SubmitButton({ text }: { text: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 shrink-0 items-center rounded-lg bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
+      className="flex h-11 w-full items-center justify-center rounded-full bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Menyimpan..." : text}
     </button>
@@ -37,30 +37,26 @@ export default function NameForm({
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-2xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {state.error}
         </p>
       )}
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="flex-1 space-y-2">
-          <label htmlFor={fieldId} className="block text-sm font-medium text-dash-text">
-            {label}
-          </label>
-          <input
-            id={fieldId}
-            name="name"
-            required
-            minLength={2}
-            maxLength={60}
-            placeholder={placeholder}
-            className="h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
-          />
-        </div>
-        <div className="flex items-end">
-          <SubmitButton text={submitLabel} />
-        </div>
+      <div className="space-y-1.5">
+        <label htmlFor={fieldId} className="block text-xs font-medium text-dash-body">
+          {label}
+        </label>
+        <input
+          id={fieldId}
+          name="name"
+          required
+          minLength={2}
+          maxLength={60}
+          placeholder={placeholder}
+          className="h-11 w-full rounded-full border border-dash-border bg-white px-4 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+        />
       </div>
+      <SubmitButton text={submitLabel} />
     </form>
   );
 }

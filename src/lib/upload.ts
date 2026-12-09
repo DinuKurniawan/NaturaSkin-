@@ -9,7 +9,7 @@ const ALLOWED = new Map([
   ["image/webp", "webp"],
 ]);
 
-export type UploadFolder = "products" | "testimonials" | "media" | "articles";
+export type UploadFolder = "products" | "testimonials" | "media" | "articles" | "stores";
 
 type SaveResult = { url: string } | { error: string };
 
@@ -34,7 +34,14 @@ export async function deleteImage(url: string | null) {
   if (!url?.startsWith("/uploads/")) return;
   const relative = url.replace(/^\/uploads\//, "");
   const folder = relative.split("/")[0];
-  if (folder !== "products" && folder !== "testimonials" && folder !== "media" && folder !== "articles") return;
+  if (
+    folder !== "products" &&
+    folder !== "testimonials" &&
+    folder !== "media" &&
+    folder !== "articles" &&
+    folder !== "stores"
+  )
+    return;
 
   const file = path.join(
     process.cwd(),

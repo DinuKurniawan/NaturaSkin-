@@ -10,25 +10,42 @@ import { getPrisma } from "@/lib/prisma";
 import { PLATFORM_LABELS, STORE_PLATFORMS } from "@/lib/store-platforms";
 
 export const metadata: Metadata = {
-  title: "Ringkasan · Dashboard",
+  title: "Ringkasan studio · Dashboard",
 };
 
 // ponytail: ringkasan baca sesi + database per request; blocking lebih sederhana daripada Suspense.
 export const instant = false;
 
-const card = "rounded-xl border border-dash-border bg-white";
-
 const link =
-  "text-xs font-medium text-dash-teal-600 underline underline-offset-4 hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600";
+  "text-xs font-medium text-dash-teal-700 underline decoration-dash-teal-700/35 underline-offset-4 transition-colors hover:decoration-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dash-teal-600";
 
-type Tone = "mint" | "danger" | "teal" | "sky";
+const storePalette = ["#24430f", "#6f8a4e", "#b07a5a", "#c3c8ab"];
 
-const tones: Record<Tone, string> = {
-  mint: "bg-dash-success-bg text-dash-teal-700",
-  danger: "bg-dash-danger-bg text-dash-danger-text",
-  teal: "bg-dash-teal-50 text-dash-teal-600",
-  sky: "bg-dash-chip-bg/40 text-dash-chip-text",
-};
+const pinFrames = [
+  "aspect-[4/3]",
+  "aspect-[4/5]",
+  "aspect-square",
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+];
+
+function BottleMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 8h14l-1 12H6L5 8Z" />
+      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+    </svg>
+  );
+}
 
 export default async function DashboardPage({
   searchParams,
@@ -138,12 +155,24 @@ export default async function DashboardPage({
     count: clicksByPlatform.get(platform) ?? 0,
   }));
   const storeClickTotal = storeClickRowsChart.reduce((sum, row) => sum + row.count, 0);
-  const maxStoreClicks = Math.max(1, ...storeClickRowsChart.map((row) => row.count));
+  const storeSegments = storeClickRowsChart.map((row, index) => ({
+    ...row,
+    color: storePalette[index] ?? storePalette[storePalette.length - 1],
+    width: storeClickTotal > 0 ? (row.count / storeClickTotal) * 100 : 0,
+  }));
   const maxProductViews = Math.max(1, ...topViewed.map((row) => row.count));
 
   const displayName = session.user.name ?? session.user.email ?? "Admin";
   const email = session.user.email ?? "";
   const initial = displayName.charAt(0).toUpperCase();
+
+  const todayLabel = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date());
 
   const categoryChart = [...categories].sort(
     (a, b) => b._count.products - a._count.products || a.name.localeCompare(b.name),
@@ -185,393 +214,387 @@ export default async function DashboardPage({
       : "conic-gradient(var(--color-dash-border) 0% 100%)";
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-dash-strong">Ringkasan</h1>
-          <p className="mt-1 text-sm text-dash-body">
-            Pantau kunjungan, minat produk, dan pesan masuk. Angka diambil langsung dari database.
-          </p>
-        </div>
-
-        <div className="hidden items-center gap-3 sm:flex">
-          <div className="text-right">
-            <p className="text-sm font-medium text-dash-text">{displayName}</p>
-            <p className="text-xs text-dash-muted">{email || "Administrator"}</p>
+    <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
+      <div className="skin-fade">
+        <header className="flex flex-wrap items-start justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs text-dash-muted">{todayLabel}</p>
+            <h1 className="mt-3 font-display text-[clamp(2.6rem,5vw,3.9rem)] leading-[0.92] tracking-tight text-dash-strong">
+              Ringkasan studio.
+            </h1>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-dash-body">
+              Kunjungan, minat produk, dan pesan masuk. Angka diambil langsung dari database.
+            </p>
           </div>
-          <span
-            aria-hidden="true"
-            className="flex size-10 items-center justify-center rounded-full bg-dash-teal-500 text-sm font-semibold text-white"
+
+          <div className="flex items-center gap-3 sm:pt-1">
+            <div className="hidden text-right sm:block">
+              <p className="text-sm font-medium text-dash-text">{displayName}</p>
+              <p className="text-xs text-dash-muted">{email || "Administrator"}</p>
+            </div>
+            <span
+              aria-hidden="true"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dash-teal-600/20 bg-dash-mint text-sm font-semibold text-dash-teal-700"
+            >
+              {initial}
+            </span>
+          </div>
+        </header>
+
+        {akses === "ditolak" && (
+          <p
+            role="alert"
+            className="mt-6 border-l-2 border-dash-danger-text bg-dash-danger-bg/70 px-4 py-3 text-sm text-dash-danger-text"
           >
-            {initial}
-          </span>
-        </div>
+            Peran akun Anda tidak punya akses ke halaman itu.
+          </p>
+        )}
+
+        <dl
+          aria-label="Angka utama bulan ini"
+          className="mt-9 grid grid-cols-2 gap-y-7 border-y border-dash-border py-6 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-dash-border"
+        >
+          <div className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <dt className="text-xs text-dash-muted">Pengunjung hari ini</dt>
+            <dd className="mt-2 font-sans text-[2.5rem] font-light leading-none tabular-nums tracking-[-0.03em] text-dash-strong">
+              {formatNumber(todayVisitors.length)}
+            </dd>
+            <p className="mt-2 text-[11px] text-dash-muted">Kunjungan unik sejak 00.00 WIB</p>
+          </div>
+
+          <div className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <dt className="text-xs text-dash-muted">Pengunjung bulan ini</dt>
+            <dd className="mt-2 font-sans text-[2.5rem] font-light leading-none tabular-nums tracking-[-0.03em] text-dash-strong">
+              {formatNumber(monthVisitors.length)}
+            </dd>
+            <p className="mt-2 text-[11px] text-dash-muted">Kunjungan unik bulan berjalan</p>
+          </div>
+
+          <div className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <dt className="text-xs text-dash-muted">Klik pembelian</dt>
+            <dd className="mt-2 font-sans text-[2.5rem] font-light leading-none tabular-nums tracking-[-0.03em] text-dash-strong">
+              {formatNumber(storeClickTotal)}
+            </dd>
+            <p className="mt-2 text-[11px] text-dash-muted">Shopee, Tokopedia, TikTok, WhatsApp</p>
+          </div>
+
+          <div className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <dt className="text-xs text-dash-muted">Pesan baru</dt>
+            <dd className="mt-2 font-sans text-[2.5rem] font-light leading-none tabular-nums tracking-[-0.03em] text-dash-strong">
+              {formatNumber(unreadMessages)}
+            </dd>
+            <p className="mt-2 text-[11px] text-dash-muted">
+              {unreadMessages > 0 ? (
+                <Link href="/dashboard/pesan?status=unread" className={link}>
+                  Buka pesan belum dibaca
+                </Link>
+              ) : (
+                "Semua pesan sudah dibaca"
+              )}
+            </p>
+          </div>
+        </dl>
       </div>
 
-      {akses === "ditolak" && (
-        <p
-          role="alert"
-          className="mt-4 rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
-        >
-          Peran akun Anda tidak punya akses ke halaman itu.
-        </p>
-      )}
-
-      <dl className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Pengunjung hari ini</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.mint}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {formatNumber(todayVisitors.length)}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">Kunjungan unik · sejak 00.00 WIB</p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Pengunjung bulan ini</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.teal}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="4" y="5" width="16" height="15" rx="2" />
-                <path d="M8 3v4M16 3v4M4 10h16" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {formatNumber(monthVisitors.length)}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">Kunjungan unik bulan berjalan</p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Klik pembelian</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.sky}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5h2l2.2 10h9.6L20 8H7" />
-                <circle cx="9.5" cy="19" r="1.3" />
-                <circle cx="17" cy="19" r="1.3" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {formatNumber(storeClickTotal)}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">Bulan ini · Shopee, Tokopedia, TikTok, WA</p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Pesan baru</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
-                unreadMessages > 0 ? tones.danger : tones.mint
-              }`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {formatNumber(unreadMessages)}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">
-            {unreadMessages > 0 ? (
-              <Link href="/dashboard/pesan?status=unread" className={link}>
-                Buka pesan belum dibaca
-              </Link>
-            ) : (
-              "Semua pesan sudah dibaca"
-            )}
-          </p>
-        </div>
-      </dl>
-
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <section className={`${card} p-5 xl:col-span-2`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div className="mt-12 grid gap-10 xl:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] xl:gap-12">
+        <section aria-labelledby="papan-studio">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dash-border pb-4">
             <div>
-              <h2 className="text-sm font-semibold text-dash-strong">Produk paling banyak dilihat</h2>
-              <p className="mt-0.5 text-xs text-dash-muted">
-                {formatNumber(monthlyProductViews)} kali dilihat bulan ini.
+              <h2
+                id="papan-studio"
+                className="font-display text-3xl leading-none tracking-tight text-dash-strong"
+              >
+                Papan studio
+              </h2>
+              <p className="mt-2 text-xs text-dash-muted">
+                Produk terbaru dan arsip meja kerja NaturaSkin.
               </p>
             </div>
             <Link href="/dashboard/produk" className={link}>
-              Kelola produk
+              Semua produk
             </Link>
           </div>
 
-          {topViewed.length === 0 ? (
-            <div className="py-8">
-              <p className="text-sm font-medium text-dash-text">Belum ada kunjungan produk</p>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-dash-body">
-                Angka muncul setelah halaman produk publik dipasangi pelacakan dan mulai dikunjungi.
-              </p>
-            </div>
-          ) : (
-            <ul className="mt-5 space-y-3">
-              {topViewed.map((product) => {
-                const width = Math.max(4, (product.count / maxProductViews) * 100);
-                return (
-                  <li key={product.id}>
-                    <div className="flex items-baseline justify-between gap-3 text-sm">
-                      <Link
-                        href={`/dashboard/produk/${product.id}`}
-                        className="truncate text-dash-body hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
-                      >
-                        {product.name}
-                      </Link>
-                      <span className="shrink-0 font-medium tabular-nums text-dash-text">
-                        {formatNumber(product.count)}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-dash-teal-50">
-                      <div
-                        className="h-full rounded-full bg-dash-teal-500"
-                        style={{ width: `${width}%` }}
+          <div className="mt-4 columns-2 gap-3 lg:columns-3">
+            <figure className="mb-3 break-inside-avoid border border-dash-border bg-dash-paper p-2">
+              <Image
+                src="/images/stock/lifestyle-marble.jpg"
+                width={1200}
+                height={1800}
+                sizes="(min-width: 1280px) 22vw, 44vw"
+                alt="Susunan produk NaturaSkin di atas meja marmer terang"
+                className="h-auto w-full"
+              />
+              <figcaption className="px-1.5 pb-1 pt-2.5 text-[11px] text-dash-muted">
+                Arsip studio · meja rias, pagi ini
+              </figcaption>
+            </figure>
+
+            {latestProducts.map((product, index) => (
+              <figure
+                key={product.id}
+                className="mb-3 break-inside-avoid border border-dash-border bg-dash-paper transition-colors hover:border-dash-teal-600/45"
+              >
+                <Link
+                  href={`/dashboard/produk/${product.id}`}
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dash-teal-600"
+                >
+                  <div
+                    className={`relative ${pinFrames[index % pinFrames.length]} bg-dash-mint/55`}
+                  >
+                    {product.imageUrl ? (
+                      <Image
+                        src={product.imageUrl}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1280px) 22vw, 44vw"
+                        className="object-contain p-3"
                       />
+                    ) : (
+                      <span className="flex h-full items-center justify-center text-dash-teal-600">
+                        <BottleMark />
+                      </span>
+                    )}
+                  </div>
+                  <figcaption className="border-t border-dash-border px-3 py-3">
+                    <p className="font-display text-xl leading-tight text-dash-strong">
+                      {product.name}
+                    </p>
+                    <div className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-dash-muted">
+                      <span className="truncate">{product.category.name}</span>
+                      <span className="shrink-0 tabular-nums">{formatRupiah(product.price)}</span>
                     </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
+                    <div className="mt-2.5">
+                      <StockBadge stock={product.stock} />
+                    </div>
+                  </figcaption>
+                </Link>
+              </figure>
+            ))}
 
-        <section className={`${card} p-5`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              <h2 className="text-sm font-semibold text-dash-strong">Klik menuju toko</h2>
-              <p className="mt-0.5 text-xs text-dash-muted">
-                {formatNumber(storeClickTotal)} klik bulan ini.
-              </p>
-            </div>
-            <Link href="/dashboard/toko" className={link}>
-              Kanal toko
-            </Link>
+            <figure className="mb-3 break-inside-avoid border border-dash-border bg-dash-sage p-5">
+              <blockquote className="font-display text-2xl italic leading-[1.2] text-dash-teal-700">
+                “Kulit yang tenang datang dari ritual yang diulang.”
+              </blockquote>
+              <figcaption className="mt-4 text-[11px] text-dash-body">Tim NaturaSkin</figcaption>
+            </figure>
           </div>
 
-          {storeClickTotal === 0 ? (
-            <p className="py-8 text-sm leading-relaxed text-dash-body">
-              Belum ada klik tombol pembelian. Klik Shopee, Tokopedia, TikTok Shop, dan WhatsApp di
-              halaman produk publik akan tercatat di sini.
+          {latestProducts.length === 0 && (
+            <p className="mt-5 text-sm leading-relaxed text-dash-body">
+              Belum ada produk.{" "}
+              <Link href="/dashboard/produk" className={link}>
+                Tambah produk pertama
+              </Link>{" "}
+              untuk mulai mengisi papan.
             </p>
-          ) : (
-            <ul className="mt-5 space-y-3">
-              {storeClickRowsChart.map((row) => {
-                const width = row.count === 0 ? 0 : Math.max(4, (row.count / maxStoreClicks) * 100);
-                return (
-                  <li key={row.platform}>
-                    <div className="flex items-baseline justify-between gap-3 text-sm">
-                      <span className="text-dash-body">{row.label}</span>
-                      <span className="shrink-0 font-medium tabular-nums text-dash-text">
-                        {formatNumber(row.count)}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-dash-subpanel">
-                      <div
-                        className="h-full rounded-full bg-dash-sky"
-                        style={{ width: `${width}%` }}
-                      />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
           )}
         </section>
+
+        <aside className="border-t border-dash-border pt-7 xl:border-l xl:border-t-0 xl:pl-9 xl:pt-0">
+          <section aria-labelledby="paling-dilihat">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2
+                id="paling-dilihat"
+                className="font-display text-2xl leading-none tracking-tight text-dash-strong"
+              >
+                Paling dilihat
+              </h2>
+              <Link href="/dashboard/produk" className={link}>
+                Kelola produk
+              </Link>
+            </div>
+            <p className="mt-2 text-xs text-dash-muted">
+              {formatNumber(monthlyProductViews)} kali dilihat bulan ini.
+            </p>
+
+            {topViewed.length === 0 ? (
+              <p className="mt-5 text-sm leading-relaxed text-dash-body">
+                Belum ada kunjungan produk bulan ini.
+              </p>
+            ) : (
+              <ol className="mt-5 space-y-4">
+                {topViewed.map((product, index) => {
+                  const width = Math.max(4, (product.count / maxProductViews) * 100);
+                  return (
+                    <li key={product.id}>
+                      <div className="flex items-baseline gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="text-xs font-medium leading-none tabular-nums text-dash-muted"
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <Link
+                          href={`/dashboard/produk/${product.id}`}
+                          className="min-w-0 flex-1 truncate text-sm text-dash-body transition-colors hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+                        >
+                          {product.name}
+                        </Link>
+                        <span className="shrink-0 text-sm font-medium tabular-nums text-dash-text">
+                          {formatNumber(product.count)}
+                        </span>
+                      </div>
+                      <div className="ml-8 mt-2 h-[3px] bg-dash-teal-50">
+                        <div
+                          className="h-full bg-dash-teal-600"
+                          style={{ width: `${width}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </section>
+
+          <section aria-labelledby="klik-toko" className="mt-9 border-t border-dash-border pt-7">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2
+                id="klik-toko"
+                className="font-display text-2xl leading-none tracking-tight text-dash-strong"
+              >
+                Klik menuju toko
+              </h2>
+              <Link href="/dashboard/toko" className={link}>
+                Kanal toko
+              </Link>
+            </div>
+            <p className="mt-2 text-xs text-dash-muted">
+              {formatNumber(storeClickTotal)} klik bulan ini.
+            </p>
+
+            {storeClickTotal === 0 ? (
+              <p className="mt-5 text-sm leading-relaxed text-dash-body">
+                Belum ada klik tombol pembelian. Klik Shopee, Tokopedia, TikTok Shop, dan WhatsApp
+                di halaman produk publik akan tercatat di sini.
+              </p>
+            ) : (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="mt-5 flex h-2.5 overflow-hidden bg-dash-teal-50"
+                >
+                  {storeSegments.map((segment) =>
+                    segment.count > 0 ? (
+                      <span
+                        key={segment.platform}
+                        style={{
+                          width: `${segment.width}%`,
+                          backgroundColor: segment.color,
+                        }}
+                      />
+                    ) : null,
+                  )}
+                </div>
+                <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3">
+                  {storeSegments.map((segment) => (
+                    <li
+                      key={segment.platform}
+                      className="flex items-center justify-between gap-2 text-xs"
+                    >
+                      <span className="flex min-w-0 items-center gap-2 text-dash-body">
+                        <span
+                          aria-hidden="true"
+                          className="size-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: segment.color }}
+                        />
+                        <span className="truncate">{segment.label}</span>
+                      </span>
+                      <span className="shrink-0 font-medium tabular-nums text-dash-text">
+                        {formatNumber(segment.count)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+
+          <section
+            aria-labelledby="stok-habis-ringkas"
+            className="mt-9 border-t border-dash-border pt-7"
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <h2
+                id="stok-habis-ringkas"
+                className="font-display text-2xl leading-none tracking-tight text-dash-strong"
+              >
+                Perlu restock
+              </h2>
+              <Link href="/dashboard/produk" className={link}>
+                Lihat
+              </Link>
+            </div>
+            <p className="mt-2 text-xs text-dash-muted">
+              {soldOutCount > 0
+                ? `${soldOutCount} produk berstatus sold out.`
+                : "Semua stok tersedia."}
+            </p>
+
+            {soldOutProducts.length > 0 && (
+              <ul className="mt-4 divide-y divide-dash-border border-b border-dash-border">
+                {soldOutProducts.map((product) => (
+                  <li key={product.id}>
+                    <Link
+                      href={`/dashboard/produk/${product.id}`}
+                      className="flex items-center gap-3 py-3 transition-colors hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+                    >
+                      <span className="relative size-11 shrink-0 border border-dash-border bg-dash-mint/55">
+                        {product.imageUrl ? (
+                          <Image
+                            src={product.imageUrl}
+                            alt=""
+                            fill
+                            sizes="44px"
+                            className="object-contain p-1"
+                          />
+                        ) : (
+                          <span className="flex h-full items-center justify-center text-dash-teal-600">
+                            <BottleMark />
+                          </span>
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-dash-text">
+                          {product.name}
+                        </span>
+                        <span className="block truncate text-[11px] text-dash-muted">
+                          {product.category.name}
+                        </span>
+                      </span>
+                      <StockBadge stock="SOLD_OUT" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </aside>
       </div>
 
-      <h2 className="mt-8 text-sm font-semibold text-dash-strong">Katalog &amp; konten</h2>
-      <p className="mt-0.5 text-xs text-dash-muted">
-        Data master produk, stok, dan bukti sosial.
-      </p>
-
-      <dl className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Total produk</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.mint}`}
+      <div className="mt-12 grid gap-x-10 gap-y-10 lg:grid-cols-5">
+        <section
+          aria-labelledby="kategori"
+          className="border-t border-dash-border pt-5 lg:col-span-3"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h2
+              id="kategori"
+              className="font-display text-2xl leading-none tracking-tight text-dash-strong"
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 8h14l-1 12H6L5 8Z" />
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {totalProducts}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">
-            {categories.length} kategori
-          </p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Stok habis</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.danger}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4 3 20h18L12 4Z" />
-                <path d="M12 9v5M12 17v.5" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {soldOutCount}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">
-            {soldOutCount > 0 ? "Perlu ditambah stoknya" : "Semua stok tersedia"}
-          </p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Testimoni tayang</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.teal}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5h16v11H9l-5 4V5Z" />
-                <path d="M8 9h8M8 12h5" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {publishedTestimonials}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">
-            {draftTestimonials} draft menunggu tayang
-          </p>
-        </div>
-
-        <div className={`${card} p-4 sm:p-5`}>
-          <div className="flex items-start justify-between gap-3">
-            <dt className="text-sm text-dash-body">Media tayang</dt>
-            <span
-              aria-hidden="true"
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tones.sky}`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5h13v14H4zM17 9h3v7a3 3 0 0 1-3 3" />
-                <path d="M7 9h7M7 13h7M7 16h4" />
-              </svg>
-            </span>
-          </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-dash-strong">
-            {publishedMedia}
-          </dd>
-          <p className="mt-1 text-xs text-dash-muted">
-            {draftMedia} draft menunggu tayang
-          </p>
-        </div>
-      </dl>
-
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <section className={`${card} p-5 xl:col-span-2`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              <h2 className="text-sm font-semibold text-dash-strong">Produk per kategori</h2>
-              <p className="mt-0.5 text-xs text-dash-muted">
-                {totalProducts} produk dalam {categories.length} kategori.
-              </p>
-            </div>
+              Produk per kategori
+            </h2>
             <Link href="/dashboard/kategori" className={link}>
-              Kelola kategori
+              Kelola
             </Link>
           </div>
+          <p className="mt-2 text-xs text-dash-muted">
+            {totalProducts} produk dalam {categories.length} kategori.
+          </p>
 
           {totalProducts === 0 ? (
-            <p className="py-10 text-sm text-dash-body">
+            <p className="mt-5 text-sm leading-relaxed text-dash-body">
               Belum ada produk.{" "}
               <Link href="/dashboard/produk" className={link}>
                 Tambah produk
@@ -579,7 +602,7 @@ export default async function DashboardPage({
               untuk melihat sebaran kategori.
             </p>
           ) : (
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-3.5">
               {categoryChart.map((category) => {
                 const count = category._count.products;
                 const width = count === 0 ? 0 : Math.max(4, (count / maxProducts) * 100);
@@ -591,9 +614,9 @@ export default async function DashboardPage({
                         {count}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-dash-teal-50">
+                    <div className="mt-1.5 h-[3px] bg-dash-teal-50">
                       <div
-                        className="h-full rounded-full bg-dash-teal-500"
+                        className="h-full bg-dash-teal-600"
                         style={{ width: `${width}%` }}
                       />
                     </div>
@@ -604,227 +627,48 @@ export default async function DashboardPage({
           )}
         </section>
 
-        <section className={`${card} p-5`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-sm font-semibold text-dash-strong">Stok habis</h2>
-            <Link href="/dashboard/produk" className={link}>
-              Kelola produk
+        <section aria-labelledby="bukti-sosial" className="border-t border-dash-border pt-5 lg:col-span-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2
+              id="bukti-sosial"
+              className="font-display text-2xl leading-none tracking-tight text-dash-strong"
+            >
+              Bukti sosial
+            </h2>
+            <Link href="/dashboard/testimoni" className={link}>
+              Kelola
             </Link>
           </div>
-
-          {soldOutProducts.length === 0 ? (
-            <div className="py-8">
-              <p className="flex items-center gap-2 text-sm font-medium text-dash-text">
-                <span
-                  aria-hidden="true"
-                  className="flex size-6 items-center justify-center rounded-full bg-dash-success-bg text-dash-teal-700"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="size-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m5 12 4 4L19 6" />
-                  </svg>
-                </span>
-                {totalProducts === 0 ? "Belum ada produk" : "Tidak ada stok habis"}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-dash-body">
-                {totalProducts === 0
-                  ? "Tambahkan produk pertama supaya stok bisa dipantau."
-                  : "Semua produk berstatus ready."}
-              </p>
-            </div>
-          ) : (
-            <ul className="mt-3 divide-y divide-dash-border">
-              {soldOutProducts.map((product) => (
-                <li key={product.id}>
-                  <Link
-                    href={`/dashboard/produk/${product.id}`}
-                    className="flex items-center gap-3 py-3 transition-colors hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
-                  >
-                    {product.imageUrl ? (
-                      <Image
-                        src={product.imageUrl}
-                        alt=""
-                        width={40}
-                        height={40}
-                        className="size-10 shrink-0 rounded-md border border-dash-border object-cover"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex size-10 shrink-0 items-center justify-center rounded-md bg-dash-teal-50 text-dash-teal-600"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="size-5"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M5 8h14l-1 12H6L5 8Z" />
-                          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-                        </svg>
-                      </span>
-                    )}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-dash-text">
-                        {product.name}
-                      </span>
-                      <span className="block truncate text-xs text-dash-muted">
-                        {product.category.name}
-                      </span>
-                    </span>
-                    <StockBadge stock="SOLD_OUT" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
-
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <section className={`${card} p-5 xl:col-span-2`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              <h2 className="text-sm font-semibold text-dash-strong">Produk terbaru</h2>
-              <p className="mt-0.5 text-xs text-dash-muted">Tambahan terbaru di katalog.</p>
-            </div>
-            <Link href="/dashboard/produk" className={link}>
-              Lihat semua
-            </Link>
-          </div>
-
-          {latestProducts.length === 0 ? (
-            <p className="py-10 text-sm text-dash-body">
-              Belum ada produk.{" "}
-              <Link href="/dashboard/produk" className={link}>
-                Kelola produk
-              </Link>
-              .
-            </p>
-          ) : (
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-dash-border text-xs text-dash-muted">
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      Produk
-                    </th>
-                    <th scope="col" className="hidden py-2 pr-3 font-medium md:table-cell">
-                      Kategori
-                    </th>
-                    <th
-                      scope="col"
-                      className="hidden py-2 pr-3 text-right font-medium sm:table-cell"
-                    >
-                      Harga
-                    </th>
-                    <th scope="col" className="py-2 text-right font-medium">
-                      Status
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {latestProducts.map((product) => (
-                    <tr key={product.id} className="border-b border-dash-border last:border-0">
-                      <td className="py-3 pr-3">
-                        <Link
-                          href={`/dashboard/produk/${product.id}`}
-                          className="group flex items-center gap-3"
-                        >
-                          {product.imageUrl ? (
-                            <Image
-                              src={product.imageUrl}
-                              alt=""
-                              width={36}
-                              height={36}
-                              className="size-9 shrink-0 rounded-md border border-dash-border object-cover"
-                            />
-                          ) : (
-                            <span
-                              aria-hidden="true"
-                              className="flex size-9 shrink-0 items-center justify-center rounded-md bg-dash-teal-50 text-dash-teal-600"
-                            >
-                              <svg
-                                viewBox="0 0 24 24"
-                                className="size-4"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <path d="M5 8h14l-1 12H6L5 8Z" />
-                                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-                              </svg>
-                            </span>
-                          )}
-                          <span className="block max-w-[150px] truncate font-medium text-dash-text group-hover:text-dash-teal-700 sm:max-w-[220px]">
-                            {product.name}
-                          </span>
-                        </Link>
-                      </td>
-                      <td className="hidden truncate py-3 pr-3 text-dash-body md:table-cell">
-                        {product.category.name}
-                      </td>
-                      <td className="hidden whitespace-nowrap py-3 pr-3 text-right tabular-nums text-dash-body sm:table-cell">
-                        {formatRupiah(product.price)}
-                      </td>
-                      <td className="py-3 text-right">
-                        <StockBadge stock={product.stock} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-
-        <section className={`${card} p-5`}>
-          <h2 className="text-sm font-semibold text-dash-strong">Status bukti sosial</h2>
-          <p className="mt-0.5 text-xs text-dash-muted">
+          <p className="mt-2 text-xs text-dash-muted">
             {contentTotal} item di testimoni dan media.
           </p>
 
-          <div className="mt-5 flex flex-col items-center gap-5 sm:flex-row lg:flex-col xl:flex-row">
+          <div className="mt-5 flex items-center gap-5">
             <div
               aria-hidden="true"
-              className="flex size-36 shrink-0 items-center justify-center rounded-full"
+              className="size-28 shrink-0 rounded-full p-3.5"
               style={{ background: donutBackground }}
             >
-              <div className="flex size-24 flex-col items-center justify-center rounded-full bg-white">
-                <span className="text-2xl font-semibold tabular-nums text-dash-strong">
+              <div className="flex size-full flex-col items-center justify-center rounded-full bg-dash-canvas">
+                <span className="font-sans text-xl font-medium leading-none tabular-nums text-dash-strong">
                   {contentTotal}
                 </span>
-                <span className="text-xs text-dash-muted">item</span>
+                <span className="mt-0.5 text-[10px] text-dash-muted">item</span>
               </div>
             </div>
 
-            <ul className="w-full space-y-2.5">
+            <ul className="min-w-0 flex-1 space-y-2.5">
               {contentSegments.map((segment) => (
-                <li
-                  key={segment.label}
-                  className="flex items-center justify-between gap-3 text-sm"
-                >
-                  <span className="flex items-center gap-2 text-dash-body">
+                <li key={segment.label} className="flex items-center justify-between gap-3 text-xs">
+                  <span className="flex min-w-0 items-center gap-2 text-dash-body">
                     <span
                       aria-hidden="true"
-                      className="size-2.5 shrink-0 rounded-full"
+                      className="size-2 shrink-0 rounded-full"
                       style={{ backgroundColor: segment.color }}
                     />
-                    {segment.label}
+                    <span className="truncate">{segment.label}</span>
                   </span>
-                  <span className="font-medium tabular-nums text-dash-text">
+                  <span className="shrink-0 font-medium tabular-nums text-dash-text">
                     {segment.count}
                   </span>
                 </li>

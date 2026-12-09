@@ -29,6 +29,7 @@ export type StoreLinkMinAggregateOutputType = {
   platform: $Enums.StorePlatform | null
   label: string | null
   url: string | null
+  imageUrl: string | null
   productId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +40,7 @@ export type StoreLinkMaxAggregateOutputType = {
   platform: $Enums.StorePlatform | null
   label: string | null
   url: string | null
+  imageUrl: string | null
   productId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +51,7 @@ export type StoreLinkCountAggregateOutputType = {
   platform: number
   label: number
   url: number
+  imageUrl: number
   productId: number
   createdAt: number
   updatedAt: number
@@ -61,6 +64,7 @@ export type StoreLinkMinAggregateInputType = {
   platform?: true
   label?: true
   url?: true
+  imageUrl?: true
   productId?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +75,7 @@ export type StoreLinkMaxAggregateInputType = {
   platform?: true
   label?: true
   url?: true
+  imageUrl?: true
   productId?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +86,7 @@ export type StoreLinkCountAggregateInputType = {
   platform?: true
   label?: true
   url?: true
+  imageUrl?: true
   productId?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +170,7 @@ export type StoreLinkGroupByOutputType = {
   platform: $Enums.StorePlatform
   label: string | null
   url: string
+  imageUrl: string | null
   productId: string | null
   createdAt: Date
   updatedAt: Date
@@ -195,6 +202,7 @@ export type StoreLinkWhereInput = {
   platform?: Prisma.EnumStorePlatformFilter<"StoreLink"> | $Enums.StorePlatform
   label?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   url?: Prisma.StringFilter<"StoreLink"> | string
+  imageUrl?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   productId?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
@@ -206,6 +214,7 @@ export type StoreLinkOrderByWithRelationInput = {
   platform?: Prisma.SortOrder
   label?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -220,6 +229,7 @@ export type StoreLinkWhereUniqueInput = Prisma.AtLeast<{
   platform?: Prisma.EnumStorePlatformFilter<"StoreLink"> | $Enums.StorePlatform
   label?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   url?: Prisma.StringFilter<"StoreLink"> | string
+  imageUrl?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   productId?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
@@ -231,6 +241,7 @@ export type StoreLinkOrderByWithAggregationInput = {
   platform?: Prisma.SortOrder
   label?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -247,6 +258,7 @@ export type StoreLinkScalarWhereWithAggregatesInput = {
   platform?: Prisma.EnumStorePlatformWithAggregatesFilter<"StoreLink"> | $Enums.StorePlatform
   label?: Prisma.StringNullableWithAggregatesFilter<"StoreLink"> | string | null
   url?: Prisma.StringWithAggregatesFilter<"StoreLink"> | string
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"StoreLink"> | string | null
   productId?: Prisma.StringNullableWithAggregatesFilter<"StoreLink"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StoreLink"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StoreLink"> | Date | string
@@ -257,6 +269,7 @@ export type StoreLinkCreateInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutStoreLinksInput
@@ -267,6 +280,7 @@ export type StoreLinkUncheckedCreateInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -277,6 +291,7 @@ export type StoreLinkUpdateInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutStoreLinksNestedInput
@@ -287,6 +302,7 @@ export type StoreLinkUncheckedUpdateInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -297,6 +313,7 @@ export type StoreLinkCreateManyInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -307,6 +324,7 @@ export type StoreLinkUpdateManyMutationInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -316,6 +334,7 @@ export type StoreLinkUncheckedUpdateManyInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -336,6 +355,7 @@ export type StoreLinkCountOrderByAggregateInput = {
   platform?: Prisma.SortOrder
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -346,6 +366,7 @@ export type StoreLinkMaxOrderByAggregateInput = {
   platform?: Prisma.SortOrder
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -356,6 +377,7 @@ export type StoreLinkMinOrderByAggregateInput = {
   platform?: Prisma.SortOrder
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -412,6 +434,7 @@ export type StoreLinkCreateWithoutProductInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -421,6 +444,7 @@ export type StoreLinkUncheckedCreateWithoutProductInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -459,6 +483,7 @@ export type StoreLinkScalarWhereInput = {
   platform?: Prisma.EnumStorePlatformFilter<"StoreLink"> | $Enums.StorePlatform
   label?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   url?: Prisma.StringFilter<"StoreLink"> | string
+  imageUrl?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   productId?: Prisma.StringNullableFilter<"StoreLink"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StoreLink"> | Date | string
@@ -469,6 +494,7 @@ export type StoreLinkCreateManyProductInput = {
   platform: $Enums.StorePlatform
   label?: string | null
   url: string
+  imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -478,6 +504,7 @@ export type StoreLinkUpdateWithoutProductInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -487,6 +514,7 @@ export type StoreLinkUncheckedUpdateWithoutProductInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -496,6 +524,7 @@ export type StoreLinkUncheckedUpdateManyWithoutProductInput = {
   platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -507,6 +536,7 @@ export type StoreLinkSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   platform?: boolean
   label?: boolean
   url?: boolean
+  imageUrl?: boolean
   productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -518,6 +548,7 @@ export type StoreLinkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   platform?: boolean
   label?: boolean
   url?: boolean
+  imageUrl?: boolean
   productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -529,6 +560,7 @@ export type StoreLinkSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   platform?: boolean
   label?: boolean
   url?: boolean
+  imageUrl?: boolean
   productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -540,12 +572,13 @@ export type StoreLinkSelectScalar = {
   platform?: boolean
   label?: boolean
   url?: boolean
+  imageUrl?: boolean
   productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StoreLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "label" | "url" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["storeLink"]>
+export type StoreLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "label" | "url" | "imageUrl" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["storeLink"]>
 export type StoreLinkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.StoreLink$productArgs<ExtArgs>
 }
@@ -566,6 +599,7 @@ export type $StoreLinkPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     platform: $Enums.StorePlatform
     label: string | null
     url: string
+    imageUrl: string | null
     productId: string | null
     createdAt: Date
     updatedAt: Date
@@ -997,6 +1031,7 @@ export interface StoreLinkFieldRefs {
   readonly platform: Prisma.FieldRef<"StoreLink", 'StorePlatform'>
   readonly label: Prisma.FieldRef<"StoreLink", 'String'>
   readonly url: Prisma.FieldRef<"StoreLink", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"StoreLink", 'String'>
   readonly productId: Prisma.FieldRef<"StoreLink", 'String'>
   readonly createdAt: Prisma.FieldRef<"StoreLink", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StoreLink", 'DateTime'>

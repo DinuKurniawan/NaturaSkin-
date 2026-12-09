@@ -16,11 +16,16 @@ export default async function PengaturanLayout({
   await requireSuperAdmin();
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-      <h1 className="text-2xl font-semibold tracking-tight text-dash-strong">Pengaturan</h1>
-      <p className="mt-1 text-sm text-dash-body">
-        Data kontak publik, akses tim, dan integrasi mesin pencari.
-      </p>
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:py-12">
+      <header className="skin-fade">
+        <p className="text-xs text-dash-muted">Meja kerja · pengaturan</p>
+        <h1 className="mt-3 font-display text-[clamp(2.6rem,5vw,3.9rem)] leading-[0.92] tracking-tight text-dash-strong">
+          Pengaturan.
+        </h1>
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-dash-body">
+          Data kontak publik, akses tim, dan integrasi mesin pencari.
+        </p>
+      </header>
 
       <SettingsNav />
 

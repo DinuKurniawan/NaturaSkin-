@@ -22,7 +22,7 @@ type BundleDefaults = {
 };
 
 const field =
-  "h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600";
+  "h-11 w-full rounded-xl border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600";
 
 const label = "block text-sm font-medium text-dash-text";
 
@@ -32,7 +32,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 items-center rounded-lg bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
+      className="flex h-11 items-center rounded-xl bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Menyimpan..." : "Simpan paket"}
     </button>
@@ -54,7 +54,7 @@ export default function BundleForm({
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {state.error}
         </p>
@@ -127,7 +127,7 @@ export default function BundleForm({
           maxLength={2000}
           defaultValue={bundle?.description ?? ""}
           placeholder="Untuk siapa paket ini dan apa urutan pemakaiannya."
-          className="w-full rounded-lg border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+          className="w-full rounded-xl border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
         />
       </div>
 
@@ -135,7 +135,7 @@ export default function BundleForm({
         <legend className="text-sm font-semibold text-dash-strong">Produk dalam paket</legend>
         <p className="text-xs text-dash-muted">Pilih minimal 2 produk.</p>
 
-        <ul className="divide-y divide-dash-border overflow-hidden rounded-lg border border-dash-border">
+        <ul className="divide-y divide-dash-border overflow-hidden rounded-xl border border-dash-border">
           {products.map((product) => (
             <li key={product.id}>
               <label className="flex min-h-11 items-center gap-3 px-3 py-2 text-sm text-dash-text">
@@ -160,7 +160,7 @@ export default function BundleForm({
         <SubmitButton />
         <Link
           href="/dashboard/bundling"
-          className="flex h-11 items-center rounded-lg px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+          className="flex h-11 items-center rounded-xl px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
         >
           Batal
         </Link>

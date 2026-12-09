@@ -7,6 +7,7 @@ import ProductCard from "@/components/product-card";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { getBundles, getCatalog } from "@/lib/catalog";
+import { CATEGORY_PHOTOS } from "@/lib/category-photos";
 import { formatRupiah } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -32,25 +33,6 @@ export const metadata: Metadata = {
 
 // ponytail: katalog dibaca langsung dari database; route diblokir sebentar alih-alih streaming.
 export const instant = false;
-
-const CATEGORY_PHOTOS: Record<string, { src: string; alt: string }> = {
-  Pembersih: {
-    src: "/images/stock/cat-cleanser.jpg",
-    alt: "Botol pembersih wajah gel NaturaSkin",
-  },
-  Serum: {
-    src: "/images/stock/cat-serum.jpg",
-    alt: "Botol serum pipet NaturaSkin",
-  },
-  Pelembap: {
-    src: "/images/stock/cat-moisturizer.jpg",
-    alt: "Jar pelembap NaturaSkin dengan tutup kayu",
-  },
-  "Tabir Surya": {
-    src: "/images/stock/cat-suncare.jpg",
-    alt: "Tube tabir surya SPF 50 NaturaSkin",
-  },
-};
 
 const GUIDE_LINKS = [
   {

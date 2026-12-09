@@ -23,10 +23,10 @@ const KIND_LABELS: Record<string, string> = {
 };
 
 const field =
-  "h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
+  "h-11 w-full rounded-xl border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
 
 const area =
-  "w-full rounded-lg border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
+  "w-full rounded-xl border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
 
 const label = "block text-sm font-medium text-dash-text";
 
@@ -36,7 +36,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 items-center rounded-lg bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
+      className="flex h-11 items-center rounded-xl bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Menyimpan..." : "Simpan tulisan"}
     </button>
@@ -52,7 +52,7 @@ export default function ArticleForm({ article }: { article?: ArticleDefaults }) 
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {state.error}
         </p>
@@ -158,7 +158,7 @@ export default function ArticleForm({ article }: { article?: ArticleDefaults }) 
             alt=""
             width={320}
             height={180}
-            className="h-32 w-56 rounded-md border border-dash-border bg-dash-canvas object-cover"
+            className="h-32 w-56 rounded-xl border border-dash-border bg-dash-canvas object-contain"
           />
         )}
         <input
@@ -166,7 +166,7 @@ export default function ArticleForm({ article }: { article?: ArticleDefaults }) 
           name="image"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          className="block w-full cursor-pointer rounded-lg border border-dash-border bg-white px-3 py-2 text-sm text-dash-body file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-dash-teal-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-dash-teal-700"
+          className="block w-full cursor-pointer rounded-xl border border-dash-border bg-white px-3 py-2 text-sm text-dash-body file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-dash-teal-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-dash-teal-700"
         />
         <p className="text-xs text-dash-muted">
           JPG, PNG, atau WebP, maksimal 5 MB. Pakai foto sendiri, bukan gambar berhak cipta.
@@ -187,7 +187,7 @@ export default function ArticleForm({ article }: { article?: ArticleDefaults }) 
         <SubmitButton />
         <Link
           href="/dashboard/panduan"
-          className="flex h-11 items-center rounded-lg px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+          className="flex h-11 items-center rounded-xl px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
         >
           Batal
         </Link>

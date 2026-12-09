@@ -29,30 +29,39 @@ export default async function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-dash-canvas font-sans text-dash-text [color-scheme:light] lg:pl-64">
-      <aside className="border-b border-dash-border bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-b-0">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 lg:py-5">
+      <aside className="border-b border-dash-border bg-dash-paper lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-b-0">
+        <div className="flex items-center justify-between gap-3 border-dash-border px-4 py-4 sm:px-5 lg:border-b lg:py-6">
           <Link
             href="/dashboard"
-            className="flex min-h-11 min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+            className="flex min-h-11 min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dash-teal-600"
           >
             <span
               aria-hidden="true"
-              className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-dash-teal-500 text-sm font-semibold text-white"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dash-teal-600/25 bg-dash-mint text-dash-teal-700"
             >
-              CP
+              <svg
+                viewBox="0 0 24 24"
+                className="size-5"
+                fill="currentColor"
+              >
+                <path d="M12 22C12 15 16 10 22 8c0 7-3 12-10 14Z" />
+                <path d="M12 22C12 15 8 10 2 8c0 7 3 12 10 14Z" opacity=".55" />
+              </svg>
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold text-dash-strong">
-                Company Profile
+              <span className="block truncate font-display text-[26px] leading-none tracking-tight text-dash-strong">
+                NaturaSkin
               </span>
-              <span className="block text-xs text-dash-muted">Panel admin</span>
+              <span className="mt-1 block font-display text-[13px] italic leading-none text-dash-muted">
+                Meja kerja
+              </span>
             </span>
           </Link>
 
           <form action={handleSignOut} className="lg:hidden">
             <button
               type="submit"
-              className="flex h-11 items-center rounded-lg border border-dash-border px-3 text-sm font-medium text-dash-text transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+              className="flex h-11 items-center border border-dash-border px-3 text-sm font-medium text-dash-text transition-colors hover:border-dash-teal-600 hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
             >
               Keluar
             </button>
@@ -61,11 +70,11 @@ export default async function DashboardLayout({
 
         <DashboardNav role={role} />
 
-        <div className="hidden border-t border-dash-border p-3 lg:block">
-          <div className="flex items-center gap-3 rounded-xl border border-dash-border p-2">
+        <div className="hidden border-t border-dash-border px-4 py-4 lg:block">
+          <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-dash-mint text-sm font-semibold text-dash-teal-700"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dash-teal-600/20 bg-dash-mint text-sm font-semibold text-dash-teal-700"
             >
               {initial}
             </span>
@@ -78,7 +87,7 @@ export default async function DashboardLayout({
                 type="submit"
                 title="Keluar"
                 aria-label="Keluar"
-                className="flex size-11 items-center justify-center rounded-lg text-dash-body transition-colors hover:bg-dash-teal-50 hover:text-dash-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+                className="flex size-11 items-center justify-center text-dash-body transition-colors hover:text-dash-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
               >
                 <svg
                   viewBox="0 0 24 24"

@@ -1,6 +1,6 @@
 # NaturaSkin
 
-Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan Next.js App Router, Prisma, dan PostgreSQL, lengkap dengan panel admin untuk mengelola produk, paket bundling, skin guide, ulasan, media, pesan, konsultasi, dan pengaturan situs.
+Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan Next.js App Router, Prisma, dan PostgreSQL, lengkap dengan panel admin untuk mengelola produk, paket bundling, skin guide, ulasan, media, pesan, konsultasi, dan pengaturan situs. Dashboard disusun sebagai papan kerja: daftar konten tampil sebagai pin pada kolom masonry, bukan tabel.
 
 > **Situs demo.** Produk, harga, foto, ulasan, liputan media, nomor BPOM, nomor halal, dan artikel di repositori ini adalah data contoh. Tidak ada izin edar atau sertifikasi halal yang nyata, dan tautan toko bukan penawaran aktif. Ganti seluruh data sebelum dipakai publik.
 
@@ -9,7 +9,7 @@ Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan N
 ### Halaman publik
 
 - Beranda: pengantar, bahan, cara pakai, testimoni terbit, dan liputan media.
-- `/produk`: katalog dengan filter kategori, skin concern, dan rentang harga, plus paginasi.
+- `/produk`: katalog dengan filter kategori, skin concern, dan rentang harga, chip filter aktif, serta paginasi bernomor 6 produk per halaman.
 - `/produk/[id]`: galeri foto dan tekstur, harga, stok, bahan utama, komposisi, cara pakai, nomor BPOM dan halal contoh, ulasan terkait, serta tombol WhatsApp dan toko.
 - `/paket`: daftar paket hemat dan starter kit, isi paket, harga satuan, harga paket, dan selisih hemat.
 - `/panduan`: daftar panduan dan artikel edukasi, dipisah menurut jenis tulisan.
@@ -23,18 +23,20 @@ Situs profil perusahaan dan katalog skincare untuk NaturaSkin. Dibangun dengan N
 
 Tidak ada checkout. Pembelian diarahkan ke tautan toko atau WhatsApp yang diatur di dashboard.
 
-SEO: setiap halaman publik punya metadata sendiri, `/sitemap.xml` memuat halaman statis, produk, dan artikel, `/robots.txt` menutup dashboard dan API.
+SEO: setiap halaman publik punya metadata sendiri, `/sitemap.xml` memuat halaman statis, produk, dan artikel, `/robots.txt` menutup dashboard dan API. Rute produk, detail panduan, testimoni, tentang, dan konsultasi menampilkan skeleton saat data dimuat.
 
 ### Dashboard
 
 - Ringkasan kunjungan halaman, tampilan produk, klik toko per platform, pesan belum dibaca, stok habis, dan jumlah konten.
+- Setiap menu punya skeleton pemuatan dan batas galat dengan tombol Coba lagi.
 - Produk: tambah, ubah, hapus, stok, kategori, skin concern, bahan, cara pakai, nomor BPOM dan halal, serta tekstur.
 - Kategori, testimoni (terbit dan terhubung ke produk), media, paket bundling (`HEMAT` atau `STARTER_KIT`), dan skin guide.
-- Skin guide: tulis panduan atau artikel, atur slug, unggah gambar sampul, simpan sebagai draft, lalu terbitkan.
-- Toko: tautan Shopee, Tokopedia, TikTok Shop, dan WhatsApp, global atau per produk.
+- Media: logo opsional bisa diganti atau dihapus.
+- Skin guide: tulis panduan atau artikel, atur slug, unggah gambar sampul, simpan sebagai draft, lalu terbitkan. Daftar tulisan dipaginasi 6 per halaman.
+- Toko: tautan Shopee, Tokopedia, TikTok Shop, dan WhatsApp, global atau per produk, dengan foto sampul opsional per tautan.
 - Pesan masuk dari formulir kontak.
 - Inbox Konsultasi: daftar, detail, tandai dibaca, balas lewat email, dan hapus kiriman formulir konsultasi.
-- Pengaturan kontak, SEO, ID analytics, dan akun admin.
+- Pengaturan kontak dengan pratinjau langsung isian footer, SEO, ID analytics, dan akun admin.
 
 Peran yang tersedia:
 
@@ -103,7 +105,7 @@ Buka `http://localhost:3000`. Masuk ke `http://localhost:3000/dashboard` memakai
 Catatan seed:
 
 - Akun admin di-`upsert`, jadi menjalankan seed lagi akan mengembalikan kata sandinya ke nilai `ADMIN_PASSWORD`.
-- Data demo hanya dibuat saat tabelnya masih kosong. Seed tidak menimpa produk, ulasan, atau tautan toko yang sudah diisi pengguna. Entri media contoh yang belum ada akan ditambahkan tanpa menghapus entri lain.
+- Data demo hanya dibuat saat tabelnya masih kosong. Seed tidak menimpa produk, ulasan, atau tautan toko yang sudah diisi pengguna. Entri media contoh yang belum ada akan ditambahkan tanpa menghapus entri lain. Tautan toko contoh diberi foto sampul stok; ganti lewat menu Toko sebelum produksi.
 - Nomor BPOM dan halal pada seed sengaja memakai format contoh.
 - Artikel seed adalah materi edukasi umum. Tidak ada klaim medis atau hasil uji. Ganti sebelum dipakai publik.
 - Konsultasi yang dikirim lewat formulir publik hanya tersimpan di database demo. Tidak ada notifikasi email dan tidak ada janji waktu balasan.
@@ -198,19 +200,20 @@ src/
     kontak/ login/       Formulir kontak, masuk admin
     dashboard/           Panel admin: produk, kategori, bundling, panduan,
                          testimoni, media, toko, pesan, konsultasi,
-                         pengaturan, akun admin
+                         pengaturan, akun admin, plus loading/error per menu
     api/auth/            Handler NextAuth
     api/track/           Pelacakan kunjungan dan klik toko
     sitemap.ts           Sitemap dinamis
     robots.ts            Aturan crawler
   components/            Komponen publik dan dashboard
-  lib/                   Prisma, auth, peran, akses data, format, upload
+  lib/                   Prisma, auth, peran, katalog, paginasi, format, upload
   generated/prisma/      Prisma Client hasil generate, ikut di repositori
 public/
   assets/                Aset desain: layout, moments, motion, ui,
                          home.css, system.css, system.js
   images/stock/          Foto stok pengganti, bukan foto produk asli
-  uploads/               Gambar unggahan dashboard, tidak di-commit
+  uploads/               Gambar unggahan dashboard: produk, testimoni, media,
+                         artikel, dan toko. Tidak di-commit.
 DESIGN.md                Arah visual dan alasan token desain
 ```
 
@@ -219,7 +222,7 @@ Rute utama:
 | Rute | Keterangan |
 | --- | --- |
 | `/` | Beranda |
-| `/produk`, `/produk/[id]` | Katalog dan detail produk |
+| `/produk`, `/produk/[id]` | Katalog 6 produk per halaman dan detail produk |
 | `/paket` | Paket hemat dan starter kit |
 | `/panduan`, `/panduan/[slug]` | Skin guide dan isi artikel |
 | `/testimoni` | Ulasan, galeri sebelum-sesudah, beauty creator, dan media |
@@ -287,6 +290,7 @@ erDiagram
     enum platform "SHOPEE, TOKOPEDIA, TIKTOK_SHOP, WHATSAPP"
     string label
     string url
+    string imageUrl "opsional"
     string productId FK
     datetime createdAt
     datetime updatedAt
@@ -395,7 +399,7 @@ Catatan:
 
 ## Data dan privasi
 
-- Foto di `public/images/stock/` adalah foto stok pengganti. Ganti dengan foto produk sendiri sebelum produksi.
+- Foto di `public/images/stock/` adalah foto stok pengganti, termasuk foto sampul tautan toko contoh. Ganti dengan foto produk sendiri sebelum produksi.
 - Ulasan, media, dan angka pada data demo tidak boleh dipakai sebagai bukti sosial nyata.
 - Artikel contoh bukan nasihat medis. Jangan terbitkan klaim kesehatan tanpa sumber dan peninjauan yang jelas.
 - Kiriman formulir konsultasi adalah pertanyaan umum, bukan rekam medis. Jangan meminta atau menyimpan diagnosis, resep, atau foto kondisi kulit sensitif.
@@ -421,6 +425,7 @@ Gunakan `AUTH_SECRET` yang sama di semua instance. Jangan menjalankan seed otoma
 npx tsc --noEmit
 npm run lint
 npm run build
+npx tsx --test src/lib/pagination.test.ts
 ```
 
-Belum ada test suite otomatis. Pemeriksaan dilakukan lewat typecheck, lint, build, dan pengujian manual di browser pada 1440, 1024, 390, dan 320 piksel.
+`src/lib/pagination.test.ts` menguji jendela paginasi bernomor: daftar penuh sampai tujuh halaman, pengisian celah satu halaman, elipsis di kedua sisi, dan halaman terakhir. Pemeriksaan lain dilakukan lewat typecheck, lint, build, dan pengujian manual di browser pada 1440, 1024, 390, dan 320 piksel.

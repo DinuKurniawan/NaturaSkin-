@@ -6,7 +6,7 @@ import type { SiteSettings } from "@/lib/settings";
 import { saveSeo, type FormState } from "./actions";
 
 const input =
-  "h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
+  "h-12 w-full rounded-xl border border-dash-border bg-white px-3.5 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
 const label = "block text-sm font-medium text-dash-text";
 const hint = "mt-1 text-xs text-dash-muted";
 
@@ -16,7 +16,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 items-center rounded-lg bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
+      className="inline-flex h-12 items-center justify-center rounded-xl bg-dash-teal-500 px-6 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Menyimpan..." : "Simpan pengaturan"}
     </button>
@@ -31,7 +31,7 @@ export default function SeoForm({ defaults }: { defaults: SiteSettings }) {
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {state.error}
         </p>
@@ -39,7 +39,7 @@ export default function SeoForm({ defaults }: { defaults: SiteSettings }) {
       {state.success && (
         <p
           role="status"
-          className="rounded-lg border border-dash-success/40 bg-dash-success-bg px-4 py-3 text-sm font-medium text-dash-teal-700"
+          className="rounded-xl border border-dash-success/40 bg-dash-success-bg px-4 py-3 text-sm font-medium text-dash-teal-700"
         >
           {state.success}
         </p>

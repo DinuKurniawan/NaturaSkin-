@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import ConfirmSubmit from "@/app/dashboard/confirm-submit";
 import { requireRole } from "@/lib/auth-guard";
+import { CATEGORY_PHOTOS } from "@/lib/category-photos";
 import { getPrisma } from "@/lib/prisma";
 import { createCategory, createConcern, deleteCategory, deleteConcern } from "./actions";
 import NameForm from "./name-form";
@@ -11,8 +13,13 @@ export const metadata: Metadata = {
 
 export const instant = false;
 
-const deleteButton =
-  "flex h-11 items-center rounded-lg px-3 text-sm font-medium text-dash-danger-text transition-colors hover:bg-dash-danger-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600";
+const deletePill =
+  "flex h-11 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-xs font-medium text-dash-danger-text shadow-sm ring-1 ring-dash-danger-text/20 backdrop-blur transition-colors hover:bg-dash-danger-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-danger-text";
+
+const pinCard =
+  "group rounded-[26px] bg-white p-2 shadow-[0_18px_40px_-30px_rgba(9,13,12,0.45)] ring-1 ring-dash-border/70 transition-transform duration-300 motion-safe:hover:-translate-y-1";
+
+const pinSizes = "(min-width: 1280px) 380px, (min-width: 640px) 45vw, 100vw";
 
 const errorText: Record<string, string> = {
   "kategori-dipakai":
@@ -20,6 +27,47 @@ const errorText: Record<string, string> = {
   "concern-dipakai":
     "Skin concern masih dipakai produk. Lepaskan concern itu dari produk dulu sebelum menghapus.",
 };
+
+function TrashIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" />
+    </svg>
+  );
+}
+
+function BoardHeading({
+  id,
+  title,
+  detail,
+  count,
+}: {
+  id: string;
+  title: string;
+  detail: string;
+  count: string;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dash-border pb-3">
+      <div>
+        <h2 id={id} className="font-display text-3xl leading-none text-dash-strong">
+          {title}
+        </h2>
+        <p className="mt-2 text-xs leading-relaxed text-dash-muted">{detail}</p>
+      </div>
+      <p className="text-xs font-medium text-dash-muted">{count}</p>
+    </div>
+  );
+}
 
 export default async function KategoriPage({
   searchParams,
@@ -49,133 +97,238 @@ export default async function KategoriPage({
     }),
   ]);
 
+  const totalProducts = categories.reduce(
+    (sum, category) => sum + category._count.products,
+    0,
+  );
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <h1 className="text-2xl font-semibold tracking-tight text-dash-strong">
-        Kategori &amp; skin concern
-      </h1>
-      <p className="mt-1 text-sm text-dash-body">
-        Kategori mengelompokkan jenis produk. Skin concern mengelompokkan kebutuhan kulit.
-      </p>
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <header className="max-w-2xl">
+        <h1 className="font-display text-4xl leading-[1.02] text-dash-strong sm:text-5xl">
+          Kategori &amp; skin concern
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-dash-body">
+          Papan pengelompokan katalog. Setiap pin mewakili satu jenis produk atau
+          kebutuhan kulit, lengkap dengan jumlah produk di dalamnya.
+        </p>
+      </header>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded-full border border-dash-border bg-white px-3 py-1.5 font-medium text-dash-body">
+          {categories.length} kategori
+        </span>
+        <span className="rounded-full border border-dash-border bg-white px-3 py-1.5 font-medium text-dash-body">
+          {concerns.length} skin concern
+        </span>
+        <span className="rounded-full bg-dash-teal-500 px-3 py-1.5 font-medium text-white">
+          {totalProducts} produk terkategori
+        </span>
+      </div>
 
       {error && errorText[error] && (
         <p
           role="alert"
-          className="mt-6 rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="mt-6 rounded-2xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {errorText[error]}
         </p>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-lg border border-dash-border bg-white p-5 sm:p-6">
-          <h2 className="text-sm font-semibold text-dash-strong">Kategori produk</h2>
-          <p className="mt-1 text-xs text-dash-muted">
-            Jenis produk, misalnya Serum, Cleanser, atau Moisturizer.
-          </p>
+      <section aria-labelledby="kategori-heading" className="mt-10">
+        <BoardHeading
+          id="kategori-heading"
+          title="Kategori produk"
+          detail="Jenis produk, misalnya Serum, Pelembap, atau Tabir Surya."
+          count={`${categories.length} pin`}
+        />
 
-          <div className="mt-4">
-            <NameForm
-              action={createCategory}
-              fieldId="category-name"
-              label="Nama kategori"
-              placeholder="Contoh: Serum"
-              submitLabel="Tambah kategori"
-            />
-          </div>
+        <ul className="mt-5 columns-1 gap-5 sm:columns-2 xl:columns-3">
+          <li className="mb-5 break-inside-avoid">
+            <div className="skin-pin-drop rounded-[26px] bg-dash-mint p-5 ring-1 ring-dash-teal-500/15 sm:p-6">
+              <h3 className="font-display text-3xl leading-none text-dash-strong">Pin baru</h3>
+              <p className="mt-2 text-xs leading-relaxed text-dash-body">
+                Simpan jenis produk baru ke papan kategori.
+              </p>
+              <div className="mt-4">
+                <NameForm
+                  action={createCategory}
+                  fieldId="category-name"
+                  label="Nama kategori"
+                  placeholder="Contoh: Toner"
+                  submitLabel="Tambahkan"
+                />
+              </div>
+            </div>
+          </li>
 
-          <ul className="mt-6 divide-y divide-dash-border border-t border-dash-border">
-            {categories.length === 0 ? (
-              <li className="py-6 text-center text-sm text-dash-body">
-                Belum ada kategori.
-              </li>
-            ) : (
-              categories.map((category) => (
-                <li
-                  key={category.id}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-dash-text">
-                      {category.name}
-                    </p>
-                    <p className="text-xs text-dash-muted">
-                      {category._count.products} produk
-                    </p>
-                  </div>
+          {categories.length === 0 && (
+            <li className="mb-5 break-inside-avoid rounded-[26px] bg-white/60 p-6 text-center text-sm text-dash-body ring-1 ring-dash-border/70">
+              Belum ada pin kategori.
+            </li>
+          )}
 
-                  {category._count.products === 0 ? (
-                    <form action={deleteCategory.bind(null, category.id)}>
-                      <ConfirmSubmit
-                        message={`Hapus kategori "${category.name}"?`}
-                        className={deleteButton}
-                      >
-                        Hapus
-                      </ConfirmSubmit>
-                    </form>
+          {categories.map((category, index) => {
+            const photo = CATEGORY_PHOTOS[category.name];
+            const canDelete = category._count.products === 0;
+
+            return (
+              <li
+                key={category.id}
+                className="skin-pin-drop mb-5 break-inside-avoid"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <figure className={pinCard}>
+                  {photo ? (
+                    <>
+                      <div className="relative overflow-hidden rounded-[18px] bg-dash-canvas">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes={pinSizes}
+                          className="block h-auto w-full"
+                        />
+                        {canDelete && (
+                          <div className="absolute right-3 top-3 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100">
+                            <form action={deleteCategory.bind(null, category.id)}>
+                              <ConfirmSubmit
+                                message={`Hapus kategori "${category.name}"?`}
+                                className={deletePill}
+                              >
+                                <TrashIcon />
+                                Hapus
+                              </ConfirmSubmit>
+                            </form>
+                          </div>
+                        )}
+                      </div>
+
+                      <figcaption className="flex items-end justify-between gap-3 px-2 pb-1.5 pt-3">
+                        <div className="min-w-0">
+                          <p className="truncate font-display text-[22px] leading-tight text-dash-strong">
+                            {category.name}
+                          </p>
+                          <p className="mt-0.5 text-xs text-dash-muted">
+                            {category._count.products} produk
+                          </p>
+                        </div>
+                        {!canDelete && (
+                          <p className="shrink-0 pb-0.5 text-[11px] text-dash-muted">
+                            Tidak bisa dihapus
+                          </p>
+                        )}
+                      </figcaption>
+                    </>
                   ) : (
-                    <span className="text-xs text-dash-muted">Tidak bisa dihapus</span>
+                    <div className="relative p-3">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1.5 size-1.5 -translate-x-1/2 rounded-full bg-dash-teal-600/25"
+                      />
+                      <div className="rounded-[18px] bg-dash-canvas px-5 py-8">
+                        <p className="font-display text-3xl leading-tight text-dash-strong">
+                          {category.name}
+                        </p>
+                        <p className="mt-1 text-xs text-dash-muted">
+                          {category._count.products} produk
+                        </p>
+                      </div>
+                      <div className="flex min-h-11 items-center justify-end px-2 pt-2">
+                        {canDelete ? (
+                          <form action={deleteCategory.bind(null, category.id)}>
+                            <ConfirmSubmit
+                              message={`Hapus kategori "${category.name}"?`}
+                              className={deletePill}
+                            >
+                              <TrashIcon />
+                              Hapus
+                            </ConfirmSubmit>
+                          </form>
+                        ) : (
+                          <p className="text-[11px] text-dash-muted">Tidak bisa dihapus</p>
+                        )}
+                      </div>
+                    </div>
                   )}
-                </li>
-              ))
-            )}
-          </ul>
-        </section>
-
-        <section className="rounded-lg border border-dash-border bg-white p-5 sm:p-6">
-          <h2 className="text-sm font-semibold text-dash-strong">Skin concern</h2>
-          <p className="mt-1 text-xs text-dash-muted">
-            Kebutuhan kulit, misalnya Acne, Brightening, Anti-Aging, atau Basic Care.
-          </p>
-
-          <div className="mt-4">
-            <NameForm
-              action={createConcern}
-              fieldId="concern-name"
-              label="Nama skin concern"
-              placeholder="Contoh: Acne"
-              submitLabel="Tambah concern"
-            />
-          </div>
-
-          <ul className="mt-6 divide-y divide-dash-border border-t border-dash-border">
-            {concerns.length === 0 ? (
-              <li className="py-6 text-center text-sm text-dash-body">
-                Belum ada skin concern.
+                </figure>
               </li>
-            ) : (
-              concerns.map((concern) => (
-                <li
-                  key={concern.id}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-dash-text">
-                      {concern.name}
-                    </p>
-                    <p className="text-xs text-dash-muted">
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="concern-heading" className="mt-10">
+        <BoardHeading
+          id="concern-heading"
+          title="Skin concern"
+          detail="Kebutuhan kulit, misalnya Acne, Brightening, Anti-Aging, atau Basic Care."
+          count={`${concerns.length} pin`}
+        />
+
+        <ul className="mt-5 columns-1 gap-5 sm:columns-2 xl:columns-3">
+          <li className="mb-5 break-inside-avoid">
+            <div className="skin-pin-drop rounded-[26px] bg-dash-mint p-5 ring-1 ring-dash-teal-500/15">
+              <h3 className="font-display text-2xl leading-none text-dash-strong">Pin baru</h3>
+              <p className="mt-2 text-xs leading-relaxed text-dash-body">
+                Simpan kebutuhan kulit baru ke papan concern.
+              </p>
+              <div className="mt-4">
+                <NameForm
+                  action={createConcern}
+                  fieldId="concern-name"
+                  label="Nama skin concern"
+                  placeholder="Contoh: Barrier"
+                  submitLabel="Tambahkan"
+                />
+              </div>
+            </div>
+          </li>
+
+          {concerns.length === 0 && (
+            <li className="mb-5 break-inside-avoid rounded-[26px] bg-white/60 p-6 text-center text-sm text-dash-body ring-1 ring-dash-border/70">
+              Belum ada pin skin concern.
+            </li>
+          )}
+
+          {concerns.map((concern, index) => {
+            const canDelete = concern._count.products === 0;
+
+            return (
+              <li
+                key={concern.id}
+                className="skin-pin-drop mb-5 break-inside-avoid"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <div className="rounded-[26px] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(9,13,12,0.45)] ring-1 ring-dash-border/70 transition-transform duration-300 motion-safe:hover:-translate-y-1">
+                  <p className="font-display text-[26px] leading-tight text-dash-strong">
+                    {concern.name}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-dash-teal-50 px-2.5 py-1 text-[11px] font-medium text-dash-teal-700">
                       {concern._count.products} produk
-                    </p>
+                    </span>
+                    {canDelete ? (
+                      <form action={deleteConcern.bind(null, concern.id)}>
+                        <ConfirmSubmit
+                          message={`Hapus skin concern "${concern.name}"?`}
+                          className={deletePill}
+                        >
+                          <TrashIcon />
+                          Hapus
+                        </ConfirmSubmit>
+                      </form>
+                    ) : (
+                      <span className="text-[11px] text-dash-muted">Tidak bisa dihapus</span>
+                    )}
                   </div>
-
-                  {concern._count.products === 0 ? (
-                    <form action={deleteConcern.bind(null, concern.id)}>
-                      <ConfirmSubmit
-                        message={`Hapus skin concern "${concern.name}"?`}
-                        className={deleteButton}
-                      >
-                        Hapus
-                      </ConfirmSubmit>
-                    </form>
-                  ) : (
-                    <span className="text-xs text-dash-muted">Tidak bisa dihapus</span>
-                  )}
-                </li>
-              ))
-            )}
-          </ul>
-        </section>
-      </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </main>
   );
 }

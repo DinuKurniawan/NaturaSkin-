@@ -6,6 +6,7 @@ import type { StorePlatform } from "@/generated/prisma/client";
 import { requireRole } from "@/lib/auth-guard";
 import { getPrisma } from "@/lib/prisma";
 import { STORE_PLATFORMS } from "@/lib/store-platforms";
+import { deleteImage, saveImage } from "@/lib/upload";
 
 export type FormState = { error?: string };
 
@@ -18,6 +19,11 @@ type Parsed = {
   url: string;
   productId: string | null;
 };
+
+function readImage(formData: FormData) {
+  const image = formData.get("image");
+  return image instanceof File && image.size > 0 ? image : null;
+}
 
 async function parseStoreLink(formData: FormData): Promise<Parsed | { error: string }> {
   const platformRaw = String(formData.get("platform") ?? "");
@@ -63,7 +69,15 @@ export async function createStoreLink(
   const parsed = await parseStoreLink(formData);
   if ("error" in parsed) return parsed;
 
-  await getPrisma().storeLink.create({ data: parsed });
+  const image = readImage(formData);
+  let imageUrl: string | null = null;
+  if (image) {
+    const saved = await saveImage(image, "stores");
+    if ("error" in saved) return saved;
+    imageUrl = saved.url;
+  }
+
+  await getPrisma().storeLink.create({ data: { ...parsed, imageUrl } });
   updateTag("store-links");
   redirect("/dashboard/toko");
 }
@@ -76,13 +90,29 @@ export async function updateStoreLink(
   await requireRole("super_admin", "admin_katalog");
 
   const prisma = getPrisma();
-  const current = await prisma.storeLink.findUnique({ where: { id }, select: { id: true } });
+  const current = await prisma.storeLink.findUnique({
+    where: { id },
+    select: { id: true, imageUrl: true },
+  });
   if (!current) return { error: "Tautan tidak ditemukan." };
 
   const parsed = await parseStoreLink(formData);
   if ("error" in parsed) return parsed;
 
-  await prisma.storeLink.update({ where: { id }, data: parsed });
+  const image = readImage(formData);
+  const removeImage = formData.get("removeImage") === "1";
+  let imageUrl = current.imageUrl;
+
+  if (image) {
+    const saved = await saveImage(image, "stores");
+    if ("error" in saved) return saved;
+    imageUrl = saved.url;
+  } else if (removeImage) {
+    imageUrl = null;
+  }
+
+  await prisma.storeLink.update({ where: { id }, data: { ...parsed, imageUrl } });
+  if ((image || removeImage) && current.imageUrl) await deleteImage(current.imageUrl);
   updateTag("store-links");
   redirect("/dashboard/toko");
 }
@@ -90,7 +120,14 @@ export async function updateStoreLink(
 export async function deleteStoreLink(id: string) {
   await requireRole("super_admin", "admin_katalog");
 
-  await getPrisma().storeLink.deleteMany({ where: { id } });
+  const prisma = getPrisma();
+  const current = await prisma.storeLink.findUnique({
+    where: { id },
+    select: { imageUrl: true },
+  });
+
+  await prisma.storeLink.deleteMany({ where: { id } });
+  if (current?.imageUrl) await deleteImage(current.imageUrl);
   updateTag("store-links");
   redirect("/dashboard/toko");
 }

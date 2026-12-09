@@ -143,9 +143,9 @@ export default function DashboardNav({ role }: { role: Role }) {
   return (
     <nav
       aria-label="Navigasi dashboard"
-      className="border-t border-dash-border px-3 py-2 lg:flex-1 lg:border-t-0 lg:px-3 lg:pt-1"
+      className="border-t border-dash-border px-3 py-3 lg:flex-1 lg:overflow-y-auto lg:border-t-0 lg:px-3 lg:py-5"
     >
-      <ul className="flex flex-wrap gap-1 lg:flex-col lg:gap-0.5">
+      <ul className="flex flex-wrap gap-1 lg:flex-col lg:gap-0">
         {visible.map((item) => {
           const active =
             item.path === "/dashboard"
@@ -156,19 +156,19 @@ export default function DashboardNav({ role }: { role: Role }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-11 items-center gap-3 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 ${
+                className={`flex h-10 items-center gap-3 whitespace-nowrap border-l-2 px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 ${
                   active
-                    ? "bg-dash-mint text-dash-teal-700"
-                    : "text-dash-body hover:bg-dash-teal-50 hover:text-dash-text"
+                    ? "border-dash-teal-700 bg-dash-mint/70 font-medium text-dash-teal-700"
+                    : "border-transparent text-dash-body hover:bg-dash-mint/40 hover:text-dash-strong"
                 }`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
-                  className="size-5 shrink-0"
+                  className="size-[18px] shrink-0"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.7"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >

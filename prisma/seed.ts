@@ -164,9 +164,21 @@ const TESTIMONIALS = [
 ];
 
 const STORE_LINKS = [
-  { platform: "SHOPEE" as const, url: "https://shopee.co.id/" },
-  { platform: "TOKOPEDIA" as const, url: "https://www.tokopedia.com/" },
-  { platform: "TIKTOK_SHOP" as const, url: "https://www.tiktok.com/shop" },
+  {
+    platform: "SHOPEE" as const,
+    url: "https://shopee.co.id/",
+    imageUrl: "/images/stock/promo-wide.jpg",
+  },
+  {
+    platform: "TOKOPEDIA" as const,
+    url: "https://www.tokopedia.com/",
+    imageUrl: "/images/stock/lifestyle-marble.jpg",
+  },
+  {
+    platform: "TIKTOK_SHOP" as const,
+    url: "https://www.tiktok.com/shop",
+    imageUrl: "/images/stock/slide-01.jpg",
+  },
 ];
 
 const BUNDLES = [

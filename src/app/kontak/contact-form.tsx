@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendContactMessage, type ContactState } from "./actions";
 
 const field =
-  "h-11 w-full rounded-lg border border-skin-body/60 bg-skin-shell px-3 text-sm text-skin-ink outline-none transition placeholder:text-skin-muted focus:border-skin-olive focus:ring-2 focus:ring-skin-olive/20";
+  "h-12 w-full rounded-none border border-skin-line bg-skin-cream/50 px-4 text-base text-skin-ink outline-none transition placeholder:text-skin-muted focus:border-skin-olive focus:bg-skin-shell focus:ring-1 focus:ring-skin-olive/20";
 
-const labelClass = "block text-sm font-medium text-skin-ink";
+const labelClass = "block text-[13px] font-medium text-skin-ink";
+
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -15,7 +19,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 items-center rounded-lg bg-skin-olive px-5 text-sm font-medium text-skin-cream transition-colors hover:bg-skin-olive-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive disabled:cursor-not-allowed disabled:opacity-70"
+      className={`inline-flex h-12 items-center rounded-full bg-skin-olive px-7 text-sm font-medium text-skin-cream transition-colors hover:bg-skin-olive-deep disabled:cursor-not-allowed disabled:opacity-70 ${focus}`}
     >
       {pending ? "Mengirim..." : "Kirim pesan"}
     </button>
@@ -30,43 +34,29 @@ export default function ContactForm() {
 
   if (state.success) {
     return (
-      <div role="status" className="py-6 text-center">
-        <span
-          aria-hidden="true"
-          className="mx-auto flex size-12 items-center justify-center rounded-full bg-skin-sage text-skin-olive"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m5 12 4 4L19 6" />
-          </svg>
-        </span>
-        <h2 className="mt-4 text-lg font-semibold text-skin-ink">Pesan tercatat</h2>
-        <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-skin-body">
+      <div role="status" className="mt-8 border-t border-skin-line pt-8">
+        <p className="font-display text-3xl leading-tight text-skin-olive sm:text-4xl">
+          Pesan sudah tercatat.
+        </p>
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-skin-body">
           Pesanmu masuk ke dashboard situs demo ini. Belum ada email balasan otomatis.
         </p>
-        <a
+        <Link
           href="/kontak"
-          className="mt-5 inline-flex h-11 items-center rounded-lg border border-skin-line px-4 text-sm font-medium text-skin-olive transition-colors hover:bg-skin-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-olive"
+          className={`mt-6 inline-flex min-h-12 items-center rounded-full border border-skin-olive/30 px-6 text-sm font-medium text-skin-olive transition-colors hover:bg-skin-sage ${focus}`}
         >
           Kirim pesan lain
-        </a>
+        </Link>
       </div>
     );
   }
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="mt-7 space-y-5">
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-skin-danger/25 bg-skin-shell px-4 py-3 text-sm text-skin-danger"
+          className="border-l-2 border-skin-danger bg-skin-sand px-4 py-3 text-sm text-skin-danger"
         >
           {state.error}
         </p>
@@ -134,7 +124,7 @@ export default function ContactForm() {
           maxLength={4000}
           rows={6}
           placeholder="Tulis pertanyaan tentang produk, stok, atau pesanan."
-          className="w-full rounded-lg border border-skin-body/60 bg-skin-shell px-3 py-2 text-sm text-skin-ink outline-none transition placeholder:text-skin-muted focus:border-skin-olive focus:ring-2 focus:ring-skin-olive/20"
+          className="w-full resize-y rounded-none border border-skin-line bg-skin-cream/50 px-4 py-3 text-base leading-relaxed text-skin-ink outline-none transition placeholder:text-skin-muted focus:border-skin-olive focus:bg-skin-shell focus:ring-1 focus:ring-skin-olive/20"
         />
       </div>
 

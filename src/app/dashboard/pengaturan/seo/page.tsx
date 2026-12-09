@@ -12,9 +12,11 @@ export default async function SeoPage() {
   const settings = await getSiteSettings();
 
   return (
-    <section className="rounded-lg border border-dash-border bg-white p-5 sm:p-6">
-      <h2 className="text-sm font-semibold text-dash-strong">SEO &amp; analytics</h2>
-      <p className="mt-0.5 text-xs text-dash-muted">
+    <section className="mx-auto max-w-3xl rounded-[26px] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(9,13,12,0.45)] ring-1 ring-dash-border/70 sm:p-6">
+      <h2 className="font-display text-2xl leading-none text-dash-strong">
+        SEO &amp; analytics
+      </h2>
+      <p className="mt-2 text-xs leading-relaxed text-dash-muted">
         Mengatur judul dan deskripsi situs untuk Google, plus kode pelacakan iklan.
       </p>
 

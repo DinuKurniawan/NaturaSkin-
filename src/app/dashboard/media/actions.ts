@@ -61,7 +61,11 @@ function readLogo(formData: FormData) {
 
 async function saveLogo(formData: FormData, current?: string | null) {
   const logo = readLogo(formData);
-  if (!logo) return { logoUrl: current ?? null, replaced: null };
+  if (!logo) {
+    const remove = formData.get("removeLogo") === "on";
+    if (remove && current) return { logoUrl: null, replaced: current };
+    return { logoUrl: current ?? null, replaced: null };
+  }
 
   const saved = await saveImage(logo, "media");
   if ("error" in saved) return saved;

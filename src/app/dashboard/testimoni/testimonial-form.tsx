@@ -18,12 +18,12 @@ type TestimonialDefaults = {
 };
 
 const field =
-  "h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
+  "h-11 w-full rounded-xl border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
 
 const label = "block text-sm font-medium text-dash-text";
 
 const fileField =
-  "block w-full cursor-pointer rounded-lg border border-dash-border bg-white px-3 py-2 text-sm text-dash-body file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-dash-teal-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-dash-teal-700";
+  "block w-full cursor-pointer rounded-xl border border-dash-border bg-white px-3 py-2 text-sm text-dash-body file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-dash-teal-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-dash-teal-700";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -31,7 +31,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex h-11 items-center rounded-lg bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
+      className="flex h-11 items-center rounded-xl bg-dash-teal-500 px-5 text-sm font-medium text-white transition-colors hover:bg-dash-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Menyimpan..." : "Simpan testimoni"}
     </button>
@@ -53,7 +53,7 @@ export default function TestimonialForm({
       {state.error && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {state.error}
         </p>
@@ -104,7 +104,7 @@ export default function TestimonialForm({
           rows={5}
           defaultValue={testimonial?.quote}
           placeholder="Tulis testimoni apa adanya dari pengulas."
-          className="w-full rounded-lg border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20"
+          className="w-full rounded-xl border border-dash-border bg-white px-3 py-2 text-sm text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20"
         />
         <p className="text-xs text-dash-muted">
           Maksimal 1000 karakter. Jangan mengarang isi atau menambah klaim produk.
@@ -143,7 +143,7 @@ export default function TestimonialForm({
                 alt=""
                 width={96}
                 height={96}
-                className="size-24 rounded-md border border-dash-border object-cover"
+                className="size-24 rounded-xl border border-dash-border bg-dash-canvas object-contain"
               />
             )}
             <input
@@ -165,7 +165,7 @@ export default function TestimonialForm({
                 alt=""
                 width={96}
                 height={96}
-                className="size-24 rounded-md border border-dash-border object-cover"
+                className="size-24 rounded-xl border border-dash-border bg-dash-canvas object-contain"
               />
             )}
             <input
@@ -196,7 +196,7 @@ export default function TestimonialForm({
         <SubmitButton />
         <Link
           href="/dashboard/testimoni"
-          className="flex h-11 items-center rounded-lg px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+          className="flex h-11 items-center rounded-xl px-4 text-sm font-medium text-dash-body transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
         >
           Batal
         </Link>

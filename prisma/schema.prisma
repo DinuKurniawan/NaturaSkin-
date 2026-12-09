@@ -83,6 +83,7 @@ model StoreLink {
   platform  StorePlatform
   label     String?
   url       String
+  imageUrl  String?
   productId String?
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt

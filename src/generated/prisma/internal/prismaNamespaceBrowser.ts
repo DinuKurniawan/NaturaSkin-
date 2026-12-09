@@ -161,6 +161,7 @@ export const StoreLinkScalarFieldEnum = {
   platform: 'platform',
   label: 'label',
   url: 'url',
+  imageUrl: 'imageUrl',
   productId: 'productId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

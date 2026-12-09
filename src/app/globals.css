@@ -25,6 +25,14 @@
   --color-skin-line: #e4e5da;
   --color-skin-danger: #9a3b2f;
 
+  /* Katalog /produk: indeks katalog hitam-putih dengan aksen kobalt. */
+  --color-cat-ink: #0e0f0c;
+  --color-cat-paper: #ffffff;
+  --color-cat-fog: #f0f1ec;
+  --color-cat-line: #dcded6;
+  --color-cat-muted: #6b6e63;
+  --color-cat-cobalt: #2436e0;
+
   --color-pub-indigo-50: #eeeff6;
   --color-pub-indigo-100: #d9daeb;
   --color-pub-indigo-200: #b6b7d9;
@@ -42,28 +50,32 @@
   --color-pub-surface: #fafafa;
   --color-pub-price-aa: #c4393b;
 
-  --color-dash-teal-50: #ecf1f3;
-  --color-dash-teal-500: #0c5464;
-  --color-dash-teal-600: #0a4755;
-  --color-dash-teal-700: #083944;
-  --color-dash-subpanel: #f4f8fb;
-  --color-dash-canvas: #f4f7f3;
-  --color-dash-mint: #e9f3ee;
-  --color-dash-mint-strong: #d7ebe1;
-  --color-dash-sky: #27a2cb;
-  --color-dash-neutral: #c3c8cb;
-  --color-dash-warning-bg: #fdf3dd;
-  --color-dash-border: #e2ebf2;
-  --color-dash-text: #121619;
-  --color-dash-strong: #090d0c;
-  --color-dash-body: #52575b;
-  --color-dash-muted: #6b7782;
-  --color-dash-success: #44b795;
-  --color-dash-success-bg: #ddf2ec;
-  --color-dash-chip-bg: #c4f4fc;
-  --color-dash-chip-text: #0e6c8f;
-  --color-dash-danger-bg: #fff2f0;
-  --color-dash-danger-text: #8f2f31;
+  /* Dashboard memakai lidah visual yang sama dengan situs publik: kertas hangat, zaitun, sage. */
+  --color-dash-teal-50: #eef1e4;
+  --color-dash-teal-500: #24430f;
+  --color-dash-teal-600: #1f3a0c;
+  --color-dash-teal-700: #1a3208;
+  --color-dash-subpanel: #f3f3e9;
+  --color-dash-canvas: #f6f5ed;
+  --color-dash-paper: #fffdf8;
+  --color-dash-sage: #e9edda;
+  --color-dash-clay: #b07a5a;
+  --color-dash-mint: #e9edda;
+  --color-dash-mint-strong: #dce4c8;
+  --color-dash-sky: #b07a5a;
+  --color-dash-neutral: #b9beaa;
+  --color-dash-warning-bg: #f6edd9;
+  --color-dash-border: #e3e4d7;
+  --color-dash-text: #202a18;
+  --color-dash-strong: #16210e;
+  --color-dash-body: #4c5244;
+  --color-dash-muted: #666b58;
+  --color-dash-success: #4f7a36;
+  --color-dash-success-bg: #e6efd8;
+  --color-dash-chip-bg: #eadac9;
+  --color-dash-chip-text: #7a4a2f;
+  --color-dash-danger-bg: #f7e7e1;
+  --color-dash-danger-text: #8a3a2d;
 }
 
 body {

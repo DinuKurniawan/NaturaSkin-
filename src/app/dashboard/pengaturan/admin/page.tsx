@@ -20,7 +20,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const select =
-  "h-11 w-full rounded-lg border border-dash-border bg-white px-3 text-sm text-dash-text outline-none transition focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
+  "h-11 w-full rounded-xl border border-dash-border bg-white px-3.5 text-sm text-dash-text outline-none transition focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20";
 
 export default async function AdminSettingsPage({
   searchParams,
@@ -39,19 +39,19 @@ export default async function AdminSettingsPage({
   const errorMessage = error ? ERROR_MESSAGES[error] : undefined;
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-3xl space-y-5">
       {errorMessage && (
         <p
           role="alert"
-          className="rounded-lg border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
+          className="rounded-xl border border-dash-danger-text/25 bg-dash-danger-bg px-4 py-3 text-sm text-dash-danger-text"
         >
           {errorMessage}
         </p>
       )}
 
-      <section className="rounded-lg border border-dash-border bg-white p-5 sm:p-6">
-        <h2 className="text-sm font-semibold text-dash-strong">Tambah akun tim</h2>
-        <ul className="mt-2 space-y-1 text-xs text-dash-muted">
+      <section className="rounded-[26px] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(9,13,12,0.45)] ring-1 ring-dash-border/70 sm:p-6">
+        <h2 className="font-display text-2xl leading-none text-dash-strong">Tambah akun tim</h2>
+        <ul className="mt-3 space-y-1 text-xs leading-relaxed text-dash-muted">
           <li>Super Admin: semua data dan pengaturan.</li>
           <li>Admin Katalog: produk dan kategori.</li>
           <li>Content Writer: testimoni dan media.</li>
@@ -62,10 +62,10 @@ export default async function AdminSettingsPage({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-dash-border bg-white">
-        <div className="border-b border-dash-border px-4 py-3 sm:px-5">
-          <h2 className="text-sm font-semibold text-dash-strong">Akun tim</h2>
-          <p className="mt-0.5 text-xs text-dash-muted">{users.length} akun</p>
+      <section className="overflow-hidden rounded-[26px] bg-white ring-1 ring-dash-border/70">
+        <div className="border-b border-dash-border px-5 py-4">
+          <h2 className="font-display text-2xl leading-none text-dash-strong">Akun tim</h2>
+          <p className="mt-1 text-xs text-dash-muted">{users.length} akun</p>
         </div>
 
         {users.length === 0 ? (
@@ -127,7 +127,7 @@ export default async function AdminSettingsPage({
                       <button
                         type="submit"
                         disabled={isSelf}
-                        className="flex h-11 items-center rounded-lg border border-dash-border px-4 text-sm font-medium text-dash-text transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-11 items-center rounded-full border border-dash-border px-4 text-sm font-medium text-dash-text transition-colors hover:bg-dash-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Simpan
                       </button>
@@ -137,7 +137,7 @@ export default async function AdminSettingsPage({
                       <form action={deleteUser.bind(null, user.id)}>
                         <ConfirmSubmit
                           message={`Hapus akun ${user.email}?`}
-                          className="flex h-11 items-center rounded-lg px-3 text-sm font-medium text-dash-danger-text transition-colors hover:bg-dash-danger-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
+                          className="flex h-11 items-center rounded-full px-3 text-sm font-medium text-dash-danger-text transition-colors hover:bg-dash-danger-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-teal-600"
                         >
                           Hapus
                         </ConfirmSubmit>
