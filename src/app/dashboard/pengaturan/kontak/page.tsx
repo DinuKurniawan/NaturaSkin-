@@ -40,7 +40,7 @@ export default async function KontakPage() {
 
           <div className="relative m-3 min-h-[240px] overflow-hidden rounded-2xl bg-dash-sage lg:min-h-[300px]">
             <Image
-              src="/images/stock/slide-03.jpg"
+              src="/images/stock/slide-03.webp"
               alt="Produk perawatan kulit NaturaSkin di atas kain linen"
               fill
               sizes="308px"

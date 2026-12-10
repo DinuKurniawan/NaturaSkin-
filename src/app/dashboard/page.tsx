@@ -318,7 +318,7 @@ export default async function DashboardPage({
           <div className="mt-4 columns-2 gap-3 lg:columns-3">
             <figure className="mb-3 break-inside-avoid border border-dash-border bg-dash-paper p-2">
               <Image
-                src="/images/stock/lifestyle-marble.jpg"
+                src="/images/stock/lifestyle-marble.webp"
                 width={1200}
                 height={1800}
                 sizes="(min-width: 1280px) 22vw, 44vw"

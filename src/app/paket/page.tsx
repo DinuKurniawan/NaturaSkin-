@@ -24,15 +24,15 @@ const focusCream =
 
 // Ukuran asli foto contoh. Dipakai agar gambar tampil utuh dengan rasio aslinya.
 const STOCK_PHOTO_SIZE: Record<string, { width: number; height: number }> = {
-  "/images/stock/cat-cleanser.jpg": { width: 1200, height: 800 },
-  "/images/stock/cat-moisturizer.jpg": { width: 1200, height: 901 },
-  "/images/stock/cat-serum.jpg": { width: 1200, height: 901 },
-  "/images/stock/cat-suncare.jpg": { width: 1200, height: 901 },
-  "/images/stock/lifestyle-marble.jpg": { width: 1200, height: 1800 },
-  "/images/stock/promo-wide.jpg": { width: 1600, height: 1067 },
-  "/images/stock/slide-01.jpg": { width: 1200, height: 1800 },
-  "/images/stock/slide-02.jpg": { width: 1200, height: 1598 },
-  "/images/stock/slide-03.jpg": { width: 1200, height: 1598 },
+  "/images/stock/cat-cleanser.webp": { width: 1200, height: 800 },
+  "/images/stock/cat-moisturizer.webp": { width: 1200, height: 901 },
+  "/images/stock/cat-serum.webp": { width: 1200, height: 901 },
+  "/images/stock/cat-suncare.webp": { width: 1200, height: 901 },
+  "/images/stock/lifestyle-marble.webp": { width: 1200, height: 1800 },
+  "/images/stock/promo-wide.webp": { width: 1600, height: 1067 },
+  "/images/stock/slide-01.webp": { width: 1200, height: 1800 },
+  "/images/stock/slide-02.webp": { width: 1200, height: 1598 },
+  "/images/stock/slide-03.webp": { width: 900, height: 1198 },
 };
 
 const kindLabel = (kind: PublicBundle["kind"]) =>
@@ -275,7 +275,7 @@ export default async function PaketPage() {
               <figure className="md:col-span-5 md:col-start-8 md:mt-10 lg:col-span-4 lg:col-start-9 lg:mt-24">
                 <div className="border border-skin-line bg-skin-sand p-2 sm:p-3">
                   <Image
-                    src="/images/stock/slide-02.jpg"
+                    src="/images/stock/slide-02.webp"
                     alt="Botol serum contoh dengan pipet di atas kain dan bunga kering"
                     width={1200}
                     height={1598}

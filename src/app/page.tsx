@@ -20,14 +20,14 @@ export const metadata: Metadata = {
       "Katalog pembersih, serum, pelembap, dan tabir surya dengan daftar bahan tertulis lengkap.",
     type: "website",
     locale: "id_ID",
-    images: [{ url: "/images/stock/slide-01.jpg", width: 1600, height: 1066 }],
+    images: [{ url: "/images/stock/slide-01.webp", width: 1600, height: 1066 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "NaturaSkin: Perawatan kulit harian untuk rutinitas pagi dan malam",
     description:
       "Katalog pembersih, serum, pelembap, dan tabir surya dengan daftar bahan tertulis lengkap.",
-    images: ["/images/stock/slide-01.jpg"],
+    images: ["/images/stock/slide-01.webp"],
   },
 };
 
@@ -311,7 +311,7 @@ export default async function Home() {
 
               <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl bg-skin-mist">
                 <Image
-                  src="/images/stock/lifestyle-marble.jpg"
+                  src="/images/stock/lifestyle-marble.webp"
                   alt="Susunan botol perawatan kulit NaturaSkin di atas meja marmer terang"
                   fill
                   sizes="(min-width: 1024px) 42vw, 100vw"

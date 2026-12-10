@@ -31,7 +31,7 @@ const errorText: Record<string, string> = {
     "Kategori masih dipakai produk. Pindahkan produknya dulu sebelum menghapus.",
   "concern-dipakai":
     "Skin concern masih dipakai produk. Lepaskan concern itu dari produk dulu sebelum menghapus.",
-  foto: "URL foto harus diawali garis miring, misalnya /images/stock/cat-serum.jpg.",
+  foto: "URL foto harus diawali garis miring, misalnya /images/stock/cat-serum.webp.",
 };
 
 function TrashIcon() {
@@ -268,7 +268,7 @@ export default async function KategoriPage({
                   <input
                     name="imageUrl"
                     defaultValue={category.imageUrl ?? ""}
-                    placeholder="/images/stock/cat-serum.jpg"
+                    placeholder="/images/stock/cat-serum.webp"
                     aria-label={`URL foto kategori ${category.name}`}
                     className="h-9 min-w-0 flex-1 rounded-full border border-dash-border bg-white px-3 text-xs text-dash-text outline-none transition placeholder:text-dash-muted focus:border-dash-teal-500 focus:ring-2 focus:ring-dash-teal-500/20"
                   />

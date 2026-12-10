@@ -286,7 +286,7 @@ export default async function KonsultasiDashboardPage({
           <figure className="rotate-[-1.2deg] bg-dash-paper p-2 pb-1 ring-1 ring-dash-border/70 shadow-[0_24px_50px_-34px_rgba(32,42,24,0.5)] transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none">
             {/* Rasio natural: foto tampil utuh, tidak dipotong. */}
             <Image
-              src="/images/stock/slide-03.jpg"
+              src="/images/stock/slide-03.webp"
               alt="Botol serum dan jar pelembap di atas kain linen, ditemani ranting kering"
               width={1200}
               height={1598}

@@ -99,7 +99,7 @@ export default async function KonsultasiPage() {
               <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:gap-7">
                 <figure className="skin-pin-drop mt-8 -rotate-2 bg-skin-cream p-2 pb-1 text-skin-ink shadow-[0_24px_50px_-30px_rgba(0,0,0,0.7)] transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none lg:mt-14">
                   <Image
-                    src="/images/stock/slide-02.jpg"
+                    src="/images/stock/slide-02.webp"
                     alt="Botol serum pipet di atas meja dengan bayangan dedaunan"
                     width={1200}
                     height={1598}
@@ -117,7 +117,7 @@ export default async function KonsultasiPage() {
                   style={{ animationDelay: "140ms" }}
                 >
                   <Image
-                    src="/images/stock/slide-01.jpg"
+                    src="/images/stock/slide-01.webp"
                     alt="Tiga botol kaca amber dengan latar kipas kertas"
                     width={1200}
                     height={1800}
@@ -151,7 +151,7 @@ export default async function KonsultasiPage() {
 
               <figure className="mt-8 max-w-sm bg-skin-shell p-2 pb-1 shadow-[0_24px_60px_-45px_rgba(32,42,24,0.7)]">
                 <Image
-                  src="/images/stock/lifestyle-marble.jpg"
+                  src="/images/stock/lifestyle-marble.webp"
                   alt="Meja marmer dengan serum dan alat pijat wajah, seseorang duduk di belakangnya"
                   width={1200}
                   height={1800}

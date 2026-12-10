@@ -11,10 +11,10 @@ const CATEGORIES = ["Pembersih", "Serum", "Pelembap", "Tabir Surya"];
 const CONCERNS = ["Acne", "Brightening", "Anti-Aging", "Basic Care"];
 
 const CATEGORY_IMAGES: Record<string, string> = {
-  Pembersih: "/images/stock/cat-cleanser.jpg",
-  Serum: "/images/stock/cat-serum.jpg",
-  Pelembap: "/images/stock/cat-moisturizer.jpg",
-  "Tabir Surya": "/images/stock/cat-suncare.jpg",
+  Pembersih: "/images/stock/cat-cleanser.webp",
+  Serum: "/images/stock/cat-serum.webp",
+  Pelembap: "/images/stock/cat-moisturizer.webp",
+  "Tabir Surya": "/images/stock/cat-suncare.webp",
 };
 
 type DemoProduct = {
@@ -37,7 +37,7 @@ const PRODUCTS: DemoProduct[] = [
     name: "Pembersih Wajah Lembut",
     price: 89000,
     category: "Pembersih",
-    imageUrl: "/images/stock/cat-cleanser.jpg",
+    imageUrl: "/images/stock/cat-cleanser.webp",
     description:
       "Gel bening bertekstur ringan yang dibilas dengan air. Botol pump 100 ml.",
     ingredients: ["Aqua", "Glycerin", "Cocamidopropyl Betaine", "Panthenol"],
@@ -45,26 +45,26 @@ const PRODUCTS: DemoProduct[] = [
     concerns: ["Basic Care", "Acne"],
     bpomNumber: "NA00000000001",
     halalNumber: "ID000000000001",
-    textureUrls: ["/images/stock/slide-01.jpg", "/images/stock/promo-wide.jpg"],
+    textureUrls: ["/images/stock/slide-01.webp", "/images/stock/promo-wide.webp"],
   },
   {
     name: "Serum Hidrasi",
     price: 149000,
     category: "Serum",
-    imageUrl: "/images/stock/slide-02.jpg",
+    imageUrl: "/images/stock/slide-02.webp",
     description: "Cairan bening dalam botol pipet 30 ml, dipakai sebelum pelembap.",
     ingredients: ["Aqua", "Glycerin", "Sodium Hyaluronate", "Niacinamide", "Panthenol"],
     howToUse: "Teteskan 2–3 tetes ke telapak tangan, lalu tepuk perlahan ke wajah.",
     concerns: ["Basic Care", "Brightening"],
     bpomNumber: "NA00000000002",
     halalNumber: "ID000000000002",
-    textureUrls: ["/images/stock/cat-serum.jpg", "/images/stock/lifestyle-marble.jpg"],
+    textureUrls: ["/images/stock/cat-serum.webp", "/images/stock/lifestyle-marble.webp"],
   },
   {
     name: "Pelembap Malam",
     price: 179000,
     category: "Pelembap",
-    imageUrl: "/images/stock/cat-moisturizer.jpg",
+    imageUrl: "/images/stock/cat-moisturizer.webp",
     description:
       "Krim putih dalam jar 50 g dengan tutup kayu. Teksturnya lebih padat dari pelembap pagi.",
     ingredients: ["Aqua", "Squalane", "Glycerin", "Ceramide NP", "Tocopherol"],
@@ -73,39 +73,39 @@ const PRODUCTS: DemoProduct[] = [
     stock: "SOLD_OUT",
     bpomNumber: "NA00000000003",
     halalNumber: "ID000000000003",
-    textureUrls: ["/images/stock/slide-03.jpg", "/images/stock/promo-wide.jpg"],
+    textureUrls: ["/images/stock/slide-03.webp", "/images/stock/promo-wide.webp"],
   },
   {
     name: "Tabir Surya SPF 50",
     price: 159000,
     category: "Tabir Surya",
-    imageUrl: "/images/stock/cat-suncare.jpg",
+    imageUrl: "/images/stock/cat-suncare.webp",
     description: "Losion putih dalam tube 40 ml untuk pemakaian harian di luar ruangan.",
     ingredients: ["Aqua", "Zinc Oxide", "Glycerin", "Tocopherol"],
     howToUse: "Oleskan 15 menit sebelum keluar ruangan, ulangi setiap dua jam.",
     concerns: ["Basic Care", "Anti-Aging"],
     bpomNumber: "NA00000000004",
     halalNumber: "ID000000000004",
-    textureUrls: ["/images/stock/lifestyle-marble.jpg", "/images/stock/slide-02.jpg"],
+    textureUrls: ["/images/stock/lifestyle-marble.webp", "/images/stock/slide-02.webp"],
   },
   {
     name: "Serum Pagi",
     price: 139000,
     category: "Serum",
-    imageUrl: "/images/stock/cat-serum.jpg",
+    imageUrl: "/images/stock/cat-serum.webp",
     description: "Serum ringan dalam botol pipet 30 ml, dipakai sebelum tabir surya.",
     ingredients: ["Aqua", "Glycerin", "Niacinamide", "Sodium Hyaluronate"],
     howToUse: "Pakai setelah membersihkan wajah, sebelum pelembap dan tabir surya.",
     concerns: ["Brightening", "Basic Care"],
     bpomNumber: "NA00000000005",
     halalNumber: "ID000000000005",
-    textureUrls: ["/images/stock/slide-02.jpg", "/images/stock/promo-wide.jpg"],
+    textureUrls: ["/images/stock/slide-02.webp", "/images/stock/promo-wide.webp"],
   },
   {
     name: "Susu Pembersih",
     price: 99000,
     category: "Pembersih",
-    imageUrl: "/images/stock/slide-01.jpg",
+    imageUrl: "/images/stock/slide-01.webp",
     description:
       "Pembersih berbasis krim dalam botol 200 ml. Bisa diusap dengan kapas atau dibilas.",
     ingredients: ["Aqua", "Glycerin", "Caprylic/Capric Triglyceride"],
@@ -113,26 +113,26 @@ const PRODUCTS: DemoProduct[] = [
     concerns: ["Basic Care", "Acne"],
     bpomNumber: "NA00000000006",
     halalNumber: "ID000000000006",
-    textureUrls: ["/images/stock/cat-cleanser.jpg", "/images/stock/lifestyle-marble.jpg"],
+    textureUrls: ["/images/stock/cat-cleanser.webp", "/images/stock/lifestyle-marble.webp"],
   },
   {
     name: "Pelembap Pagi",
     price: 165000,
     category: "Pelembap",
-    imageUrl: "/images/stock/slide-03.jpg",
+    imageUrl: "/images/stock/slide-03.webp",
     description: "Krim ringan dalam jar 50 g yang dipakai sebelum makeup.",
     ingredients: ["Aqua", "Glycerin", "Squalane", "Panthenol"],
     howToUse: "Oleskan setelah serum, tunggu sebentar sebelum tabir surya.",
     concerns: ["Basic Care", "Brightening"],
     bpomNumber: "NA00000000007",
     halalNumber: "ID000000000007",
-    textureUrls: ["/images/stock/cat-moisturizer.jpg", "/images/stock/promo-wide.jpg"],
+    textureUrls: ["/images/stock/cat-moisturizer.webp", "/images/stock/promo-wide.webp"],
   },
   {
     name: "Tabir Surya Ringan SPF 35",
     price: 145000,
     category: "Tabir Surya",
-    imageUrl: "/images/stock/lifestyle-marble.jpg",
+    imageUrl: "/images/stock/lifestyle-marble.webp",
     description: "Losion cair dalam botol pump 50 ml dengan tekstur yang cepat menyerap.",
     ingredients: ["Aqua", "Zinc Oxide", "Glycerin"],
     howToUse: "Oleskan merata ke wajah dan leher sebelum beraktivitas di luar ruangan.",
@@ -140,7 +140,7 @@ const PRODUCTS: DemoProduct[] = [
     stock: "SOLD_OUT",
     bpomNumber: "NA00000000008",
     halalNumber: "ID000000000008",
-    textureUrls: ["/images/stock/cat-suncare.jpg", "/images/stock/slide-01.jpg"],
+    textureUrls: ["/images/stock/cat-suncare.webp", "/images/stock/slide-01.webp"],
   },
 ];
 
@@ -175,17 +175,17 @@ const STORE_LINKS = [
   {
     platform: "SHOPEE" as const,
     url: "https://shopee.co.id/",
-    imageUrl: "/images/stock/promo-wide.jpg",
+    imageUrl: "/images/stock/promo-wide.webp",
   },
   {
     platform: "TOKOPEDIA" as const,
     url: "https://www.tokopedia.com/",
-    imageUrl: "/images/stock/lifestyle-marble.jpg",
+    imageUrl: "/images/stock/lifestyle-marble.webp",
   },
   {
     platform: "TIKTOK_SHOP" as const,
     url: "https://www.tiktok.com/shop",
-    imageUrl: "/images/stock/slide-01.jpg",
+    imageUrl: "/images/stock/slide-01.webp",
   },
 ];
 
@@ -221,7 +221,7 @@ const ARTICLES = [
     kind: "PANDUAN" as const,
     excerpt:
       "Empat langkah pagi dan tiga langkah malam yang cukup untuk memulai, tanpa menumpuk produk.",
-    imageUrl: "/images/stock/slide-01.jpg",
+    imageUrl: "/images/stock/slide-01.webp",
     createdAt: new Date("2026-12-06T09:00:00Z"),
     content: `Rutinitas yang konsisten lebih berguna daripada banyak produk yang dipakai bergantian. Untuk memulai, cukup empat langkah pagi dan tiga langkah malam.
 
@@ -252,7 +252,7 @@ Urutan di atas adalah panduan umum, bukan resep medis. Kulit setiap orang berbed
     kind: "ARTIKEL" as const,
     excerpt:
       "Nama INCI, urutan bahan, dan klaim kemasan: apa yang benar-benar bisa dibaca dari daftar komposisi.",
-    imageUrl: "/images/stock/lifestyle-marble.jpg",
+    imageUrl: "/images/stock/lifestyle-marble.webp",
     createdAt: new Date("2026-12-02T09:00:00Z"),
     content: `Daftar bahan pada kemasan disusun dari konsentrasi tertinggi ke terendah. Nama yang sulit dibaca bukan tanda bahaya; banyak bahan memakai nama INCI, sebutan resmi yang dipakai lintas negara.
 
@@ -283,7 +283,7 @@ Daftar bahan adalah alat bantu, bukan diagnosis. Bila reaksi kulit menetap, hent
     kind: "ARTIKEL" as const,
     excerpt:
       "SPF bukan lama waktu perlindungan. Ini tanda tabir surya perlu diaplikasikan ulang dan jumlah yang sering kurang.",
-    imageUrl: "/images/stock/cat-suncare.jpg",
+    imageUrl: "/images/stock/cat-suncare.webp",
     createdAt: new Date("2026-11-26T09:00:00Z"),
     content: `Tabir surya bekerja selama lapisan di kulit masih cukup. Angka SPF menunjukkan perlindungan terhadap sinar UVB, bukan lama waktu yang bisa dijanjikan.
 
@@ -309,7 +309,7 @@ SPF tinggi bukan izin untuk lebih lama di bawah matahari. Lindungi juga dengan t
     kind: "PANDUAN" as const,
     excerpt:
       "Tiga langkah malam yang singkat, plus kebiasaan yang sebaiknya dihindari saat kulit terasa ketat.",
-    imageUrl: "/images/stock/cat-moisturizer.jpg",
+    imageUrl: "/images/stock/cat-moisturizer.webp",
     createdAt: new Date("2026-11-18T09:00:00Z"),
     content: `Kulit kering di malam hari bisa terasa lebih ketat setelah mencuci wajah. Rutinitas malam yang singkat dan pelembap yang cukup sering lebih membantu daripada banyak produk yang saling menumpuk.
 

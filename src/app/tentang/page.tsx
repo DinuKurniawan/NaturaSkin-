@@ -93,7 +93,7 @@ export default async function TentangPage() {
 
             <figure className="mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none lg:pt-8">
               <Image
-                src="/images/stock/lifestyle-marble.jpg"
+                src="/images/stock/lifestyle-marble.webp"
                 alt="Foto stok contoh: botol serum di atas meja marmer dengan seseorang di latar belakang"
                 width={1200}
                 height={1800}
@@ -147,7 +147,7 @@ export default async function TentangPage() {
 
               <figure className="mt-10 max-w-[280px]">
                 <Image
-                  src="/images/stock/slide-01.jpg"
+                  src="/images/stock/slide-01.webp"
                   alt="Foto stok contoh: tiga botol kaca kecokelatan dengan pompa dan pipet"
                   width={1200}
                   height={1800}
@@ -255,7 +255,7 @@ export default async function TentangPage() {
 
         <figure className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
           <Image
-            src="/images/stock/promo-wide.jpg"
+            src="/images/stock/promo-wide.webp"
             alt="Foto stok contoh: botol kaca dan wadah perawatan kulit di atas kain linen"
             width={1600}
             height={1067}
